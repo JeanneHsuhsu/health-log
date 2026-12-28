@@ -12,7 +12,7 @@ Or download [`index.html`](index.html) and open it from your own hard drive. Bot
 
 I started this log to manage my weight. I'm on a peptide, and I'm trying to build lean mass at the same time. That's why there are Training and Measurements pages: the scale alone can't tell you whether you're losing fat or muscle.
 
-That's my situation, not a recommendation. Yours will be different, so change the log to fit you.
+That's my situation, not a recommendation. Yours will be different, so change the log to fit you. If you're on one too, start with [If you're on a peptide](#if-youre-on-a-peptide).
 
 ---
 
@@ -20,31 +20,88 @@ That's my situation, not a recommendation. Yours will be different, so change th
 
 | | |
 |---|---|
-| **Daily** | Weight, food, calories, protein and exercise, with 7- and 14-day averages so you see the trend instead of the daily noise. 🤖 *Uses your AI* |
+| **Daily** | Weight, food, calories, protein and exercise, with 7- and 14-day averages so you see the trend instead of the daily noise. Type weight in kg or lb. Two small extras: 🧠 a brain huddle for stressful moments, and 🎲 a dice for small decisions. 🤖 *Uses your AI* |
 | **Menu** | Meal planning with protein and calorie targets, plus a grain reference table |
 | **Measurements** | Seven body sites with a figure showing where to measure, and ratios checked against real thresholds. Switch between female and male |
-| **Training** | A strength plan scaled to your own bodyweight. Add, remove or rewrite any exercise |
+| **Training** | An example strength plan. Have your AI design your own from your weight and goal, or edit any exercise by hand. 🤖 *Uses your AI* |
 | **Review** | This week against last week, and a full analysis of your log. 🤖 *Uses your AI* |
-| **Records** | Backup, medications and supplements, lab reports, doctor visits, and questions for your next visit |
+| **Records** | Backup, medications and supplements, lab reports, doctor visits, skincare routine, and questions for your next visit. 🤖 *Uses your AI* to read an uploaded file or a photo of your products |
 | **Timeline** | Everything in one list, newest first |
-| **Treasure box** | Podcasts, videos and quotes worth keeping, as notes you can use. Three examples are included; delete them whenever you like |
+| **Treasure box** | Podcasts, videos and quotes worth keeping, as notes you can use. Three examples are included; delete them whenever you like. 🤖 *Uses your AI* |
 | **Diary** | Free-text entries with tags, searchable |
 
 ---
 
-## Two sections need your AI
+## If you're on a peptide
 
-The page has no AI inside. For two things, you ask your own: ChatGPT, Claude, or whichever you use. It works the same way each time:
+This part is for people taking a GLP-1 or similar medicine for weight. It is not medical advice, and your prescriber has the last word.
 
-1. Tap **Copy for my AI**. This copies the instructions together with your entry.
-2. Paste it into your AI.
+**Why the scale isn't enough.** The number drops whether you lose fat or muscle. Pooled trials found that about [a quarter of the weight lost on these medicines was lean mass](https://pubmed.ncbi.nlm.nih.gov/39719170/). Bone matters too. In [a one-year trial of 195 adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC11200146/), the people on liraglutide alone lost more hip and spine bone density than the people who exercised without it. The people who did both lost the most weight and kept their bone density.
+
+**How to use this log for it:**
+
+| Track | Where | What to look for |
+|---|---|---|
+| Weight | Daily, each morning | The 7-day average, not one morning. Faster than about 1% a week is worth raising with your prescriber |
+| Waist, hips, arms, thighs | Measurements, every week or two | Waist going down while arms and thighs hold is a good sign. A tape can't tell muscle from fat for certain |
+| Protein and calories | Daily | Whether you still eat enough on low-appetite days. The energy availability line shows what is left after exercise |
+| Strength | Training | The same or heavier weights over time is a good sign that you're keeping muscle |
+| Doses | Records | Log each dose and each change. The analysis can then line them up with appetite, weight and mood |
+| Side effects | Daily note | Nausea, tiredness, hair shedding, dizziness, low mood. Bring them to your next visit |
+
+**What the guidance says.** [A 2025 joint advisory](https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/) from four US nutrition and obesity groups suggests strength training at least three times a week plus 150 minutes of moderate activity, and 80 to 120 g of protein a day for many people. The right amount for you can differ, especially with kidney disease, so ask first.
+
+### Worth stealing from Dr. Stephanie Estima
+
+From [her Diary of a CEO episode](https://www.youtube.com/watch?v=HwVn3WMv5oI), "Pilates alone won't protect your bones". She speaks mostly to women, but most of this applies to anyone losing weight.
+
+- **Ask what you can gain, not only what you can lose:** muscle, bone, stronger tendons. The medicine won't go to the gym or build a good plate for you.
+- **Lift three or four days a week** if you can, alternating upper and lower body. Two days still count.
+- **Aim for about 10 sets per muscle group a week,** stopping one to three reps before you can't do another. It doesn't have to be heavy to count, but it has to feel hard.
+- **You can't choose where fat comes off.** You can choose where to build.
+- **Pilates is good for core, control and endurance.** For bone and muscle, add weights. In [a trial of 101 postmenopausal women with low bone mass](https://research-repository.griffith.edu.au/items/6bafbb54-596c-40b9-959e-cc56d235031d), eight months of supervised heavy lifting and impact twice a week raised spine bone density by 2.9%. It fell 1.2% in the group doing light exercise at home.
+- **Build up impact slowly:** heel raises, then small hops, then jumps, only if your joints and bones allow it.
+- **Practise the everyday things:** getting up from the floor, stopping quickly, landing softly.
+- **Total protein over the day matters more** than drinking a shake within 15 minutes.
+- **Don't use cardio as punishment** for eating. Sleep comes first.
+- **Signs you may be eating too little:** missed periods, hair shedding, always feeling cold, workouts getting worse. Take these to your doctor.
+
+Her supplement doses and a few of her statistics are left out because they couldn't be confirmed. The full note is in the Treasure box, with a section on how much to trust it.
+
+**Check with a professional before you start lifting or jumping** if you have osteoporosis, a past fracture, an injury, a heart condition, or are pregnant. **Call your prescriber promptly** about severe or lasting stomach pain, vomiting that won't stop, fainting, or thoughts of harming yourself.
+
+---
+
+## Where your AI comes in
+
+The page has no AI inside, so it uses yours. There are two ways, and you can switch any time.
+
+### Connect it once (recommended)
+
+Tap **🤖 Connect my AI** at the top. Pick Gemini, Claude, ChatGPT, Grok, DeepSeek or Kimi, follow the two steps to get a key, and paste it in. Every section that uses AI has the same button, and you only do it once. After that:
+
+- Type your food and tap **Add**. The calories and protein fill in by themselves. Exercise works the same way.
+- The analysis, training plan and Treasure box notes each take one tap.
+- Reports and skincare photos are read as soon as you choose them.
+
+Good to know:
+
+- **It needs an API key, not your normal login.** This page can't sign in to your ChatGPT, Claude or other subscription.
+- **Cost:** Gemini has a free tier with daily limits. The others are paid as you go, separately from any subscription. A meal costs very little; a full analysis costs more, usually some cents.
+- **Privacy:** what you ask goes straight from the page to the company you picked. On Gemini's free tier, Google may use it to improve its products. DeepSeek's policy says data is stored in China and may be used to train its models. Read your company's policy, and think before you send a diary, meds or reports.
+- **The key works like a password.** It is saved only in your browser and is never part of a backup. Don't add one on a shared computer. Tap **Disconnect** to remove it.
+
+### Or copy and paste, with no setup
+
+1. Open **Or copy and paste, with no setup** and tap **Copy for my AI**. This copies the instructions together with your entry.
+2. Paste it into ChatGPT, Claude or whichever you use.
 3. Paste its answer back into the page. The log fills itself in.
 
-You don't have to write a prompt. The methods below are what the copied text asks for, in case you or your AI want to change them.
+You don't have to write a prompt either way. The methods below are what the page asks for, in case you or your AI want to change them.
 
 ### 1. Calories and protein (Daily page)
 
-Type what you ate, such as "2 eggs, toast with butter, latte", and tap **Copy for my AI**.
+Type what you ate, such as "2 eggs, toast with butter, latte", leave kcal blank and tap **Add**.
 
 The method:
 
@@ -74,9 +131,34 @@ The rules it follows:
 - No diagnosis, and no starting, stopping or changing a prescription. Those become questions for your doctor.
 - If you're near or under a healthy weight, or eating very little, say so plainly and don't encourage more weight loss.
 
-### Optional: Treasure box notes
+### 3. Your training plan (Training page)
+
+The plan you see first is only an example. Tap **Design my plan with my AI**, say what you want, how many days you have, your experience, your equipment, and any injuries. Your height, weight, targets and recent exercise from the log go along with it.
+
+The method:
+
+- Two alternating sessions that cover the whole body, plus about 10 minutes of easy daily moves.
+- About 6 to 10 hard sets per muscle group a week, fewer for a beginner, each stopping 1 to 3 reps short of failure.
+- Only the equipment you have, and a safer swap for anything your injuries rule out.
+- If the log shows you are under-eating or underweight, it says so and keeps the plan modest. It never designs a plan to burn calories.
+
+Check the plan with your doctor or trainer, especially if you are pregnant, injured or have a health condition.
+
+### Optional: reports, skincare and Treasure box notes
+
+On the Records page, choose a photo or PDF. With your AI connected, it is read and filed as a report, treatment or doctor visit. Without it, copy the instructions, give them to your AI with the file, and paste the answer back. Either way, check it against the original.
+
+The Skincare box works the same way. Tap **+ Add a photo or product**, then type a product or choose a photo of your shelf. The photo is only read, not kept.
 
 The Treasure box has the same button. Paste in a podcast or video transcript, and your AI writes a note like the three examples: why it's worth keeping, what to do with it, lines worth remembering, and how much to trust it.
+
+---
+
+## The brain huddle
+
+The 🧠 on the Daily page is a short pause for when you're stressed or stuck. It comes from Dr. Jill Bolte Taylor, a brain scientist who describes four "characters" in each of us: one plans, one worries, one plays, one stays calm. You breathe, notice which one is talking, and choose who should lead.
+
+Her talk is one of the three example notes in the Treasure box, and the two link to each other. The note explains the idea; the huddle is where you practise it. It is a helpful picture, not a map of the brain, and not a replacement for therapy.
 
 ---
 
@@ -93,7 +175,7 @@ Two tips:
 - Keep a copy of the old file, and download a backup first.
 - Your entries are stored in your browser, separately from the file. To keep them, open the new file the same way and from the same place as the old one, with the same name. If they don't show up, restore your backup on the Records page.
 
-**For your AI:** each page is a `<section id="tab-…">`, a link in `<nav id="nav">`, and a name in the `TABS` list. Take out all three to remove a page, along with any code that still refers to its elements. To connect an AI directly instead of copying and pasting, make `window.claude.use("sample")` return an object with a `json(prompt, options)` method that resolves to the parsed answer.
+**For your AI:** each page is a `<section id="tab-…">`, a link in `<nav id="nav">`, and a name in the `TABS` list. Take out all three to remove a page, along with any code that still refers to its elements. The AI connection is the block that starts with `var AIP=`; it asks each company which models your key can use, so there are no model names to update.
 
 ---
 
@@ -101,13 +183,14 @@ Two tips:
 
 This is the part worth checking rather than believing.
 
-The page makes **one** network request: fetching the HTML file itself. After that, nothing. No analytics, no fonts, no telemetry, no account to sign into. Your entries live in your browser's own storage, on your device. There is no server behind this.
+The page makes **one** network request: fetching the HTML file itself. After that, nothing, unless you use one of the exceptions below. No analytics, no fonts, no telemetry, no account to sign into. Your entries live in your browser's own storage, on your device. There is no server behind this.
 
 Open your browser's developer tools, go to the Network tab, and reload. You'll see it. Or read the source: it's one file, in this repository.
 
-Two exceptions:
+Three exceptions:
 
-- **When you paste into your AI,** that text goes to your AI company and its privacy rules apply. The page never sends it by itself. The diary is left out of the analysis unless you tick it.
+- **When you connect your AI,** what you ask it goes straight to that company. Nothing is sent until you add a key.
+- **When you paste into your AI,** that text, and any file you attach, goes to your AI company and its privacy rules apply. The page never sends it by itself. The diary is left out of the analysis unless you tick it.
 - **When you preview a PDF** inside the app, it loads a PDF library from the internet. Your file is not sent anywhere.
 
 ---
@@ -122,8 +205,8 @@ Please do this. Your entries exist only in this one browser, and clearing your b
 
 ## First five minutes
 
-1. On the Daily page, enter your weight, height and body fat estimate.
-2. Set your own calorie and protein targets. The ones already there are placeholders, not advice.
+1. On the Daily page, choose kg or lb, then enter your weight, height and body fat estimate.
+2. Set your own calorie and protein targets. The ones already there are placeholders, not advice. Consult your doctor or trainer to set the right ones for you.
 3. On the Measurements page, choose Female or Male. This also shows or hides period tracking.
 
 ---
@@ -132,7 +215,7 @@ Please do this. Your entries exist only in this one browser, and clearing your b
 
 Nothing here is medical advice, and that includes anything your AI writes. AI estimates and analyses can be wrong. No number in this tool replaces a real test or a real clinician, so if something in your data looks wrong, take it to someone qualified.
 
-If you're tracking weight and food, it's worth knowing that tracking can tip into something harder for some people. If that's you, the [National Alliance for Eating Disorders](https://www.allianceforeatingdisorders.com/) runs a free helpline staffed by licensed therapists: **866-662-1235**. No insurance needed.
+If you're tracking weight and food, it's worth knowing that tracking can tip into something harder for some people. If that's you, the [National Alliance for Eating Disorders](https://www.allianceforeatingdisorders.com/) runs a free helpline staffed by licensed therapists: **866-662-1235**. No insurance needed. If you're in the US and in crisis, call or text **988** any time.
 
 ---
 
