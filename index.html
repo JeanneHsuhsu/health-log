@@ -3086,7 +3086,7 @@ $("#in-note").addEventListener("change",function(e){var v=e.target.value.trim().
 function estErr(err){
   var why=aiWhy(err&&err.code);if(why)return why;
   return err&&err.code==="rate_limited"?"Too many estimates right now. Try again in a minute, or type the kcal.":
-    err&&(err.code==="not_granted"||err.code==="sampling_disabled")?"Claude estimates are turned off for this page. Type the calories in the kcal box.":
+    err&&(err.code==="not_granted"||err.code==="sampling_disabled")?"AI estimates are turned off for this page. Type the calories in the kcal box.":
     "The estimate failed. Try again, or type the kcal yourself.";
 }
 var FOOD_PROMPT='Estimate the calories and protein in the food described below, as eaten in one sitting. Use typical portion sizes when none is given. Reply with only a JSON array, one object per distinct food or drink: {"name": string, "portion": string, "kcal": number, "protein_g": number, "alcohol": boolean}. Set "alcohol" to true for any alcoholic drink (wine, beer, whiskey, cocktails and so on); treat an unspecified "drink" or "drinks" as alcoholic. Example: [{"name":"Scrambled eggs","portion":"2 large","kcal":180,"protein_g":12,"alcohol":false}]. If the text is not food or drink, reply [].\n\nFood: ';
@@ -3541,8 +3541,8 @@ function readErr(c){
     c==="type"?"Only photos and PDFs can be read. Add this one by hand below.":
     c==="image_rejected"?"That image is too large or an unsupported type. Try a JPEG or PNG.":
     c==="rate_limited"?"Too many requests right now. Try again in a minute.":
-    c==="not_granted"||c==="images_unavailable"||c==="sampling_disabled"?"Reading files with Claude is turned off here. Add the entry by hand below.":
-    c==="refused"?"Claude would not read this file. Add the entry by hand below.":
+    c==="not_granted"||c==="images_unavailable"||c==="sampling_disabled"?"Reading files with your AI is turned off here. Add the entry by hand below.":
+    c==="refused"?"Your AI would not read this file. Add the entry by hand below.":
     c==="dup"?"Everything in this document is already in your log, so nothing new was added.":
     c==="nothing"?"Couldn't tell what this document records. Add it by hand below; you can attach the file to a report.":
     "The file could not be read. Choose it again to retry, or add it by hand below.";
@@ -5062,6 +5062,8 @@ function showTab(){
   if(tab==="train")renderTrain();
 }
 window.addEventListener("hashchange",showTab);
+/* after the first entry, ask the browser not to clear this log by itself */
+document.addEventListener("submit",function(){try{var st=navigator.storage;if(st&&st.persist)st.persisted().then(function(y){if(!y)return st.persist()}).catch(function(){})}catch(e){}},{once:true,capture:true});
 
 /* ---------- start ---------- */
 S.date=today();S.mdate=today();S.ddate=today();S.today0=today();
@@ -5258,9 +5260,9 @@ $("#tr-sum").addEventListener("click",async function(){
   var text=$("#tr-text").value.trim(),msg=$("#tr-msg"),b=this,pend=(S.trPend||[]).map(function(p){return p.file});
   if(text.length<40&&!pend.length){msg.className="msg err";msg.textContent="Paste a longer text or attach a picture/PDF to summarize.";return}
   if(!S.sample){msg.className="msg err";msg.textContent="Summaries aren't available here.";return}
-  b.disabled=true;msg.className="msg";msg.textContent="Claude is reading it…";
+  b.disabled=true;msg.className="msg";msg.textContent=(aiCfg?AIP[aiCfg.p].n:"Your AI")+" is reading it…";
   try{var imgs=[];for(var i=0;i<pend.length&&imgs.length<6;i++){var f=pend[i];if(/^image\/(jpeg|png|gif|webp)$/.test(f.type))imgs.push(await shrinkImage(f));else if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){msg.textContent="Opening the PDF…";try{imgs=imgs.concat((await pdfToImages(f,6-imgs.length)).images)}catch(err){}}}
-    msg.textContent="Claude is reading it…";
+    msg.textContent=(aiCfg?AIP[aiCfg.p].n:"Your AI")+" is reading it…";
     var r=await S.sample.json((imgs.length?"The attached image(s) are part of what the user saved; read them too. ":"")+TR_PROMPT+(text||"(no text, only the attached images)").slice(0,30000),imgs.length?{images:imgs}:{modelTier:"quick"});
     S.trSum=Array.isArray(r.summary)?r.summary.slice(0,6).map(function(p){return String(p).slice(0,300)}):[];
     if(r.title&&!$("#tr-title").value)$("#tr-title").value=String(r.title).slice(0,120);

@@ -1,10 +1,38 @@
 # Health Log
 
-A personal health log that runs entirely on your own computer. One HTML file, no account, no server, no subscription.
+A free personal health log for weight, food, exercise, measurements, medicines and a diary. It is a web page. You open it and start typing.
 
-**[→ Open it](https://jeannehsuhsu.github.io/health-log/)**
+**[→ Open the log](https://jeannehsuhsu.github.io/health-log/)**
 
-Or download [`index.html`](index.html) and open it from your own hard drive. Both work the same way. It runs with the wifi off.
+Built with [Claude](https://claude.ai). It works with whichever AI you use, or none.
+
+---
+
+## New here? Read this first
+
+You don't need to be technical, and you don't need to know anything about AI.
+
+1. **[Open the link](https://jeannehsuhsu.github.io/health-log/)** and bookmark it. There is nothing to install and no account to make. **On an iPhone or iPad,** tap Share, then **Add to Home Screen**, and always open it from that icon.
+2. **On the Daily page,** choose kg or lb, then enter your weight. Add your height and body fat estimate if you like.
+3. **Set your own calorie and protein goals.** The ones already there are placeholders, not advice. Ask your doctor or trainer what is right for you.
+4. **On the Measurements page,** choose Female or Male. This also shows or hides period tracking.
+5. **Every week or two, tap 💾 Back up,** then **Download a full backup**, and keep that file somewhere safe.
+
+### Questions people ask
+
+**Can other people see what I type?** No. Everyone opens the same empty page, and what you type is saved only in your own browser. I can't see it either. It leaves your device only if you choose to send something to an AI.
+
+**Will it show up on my phone and my laptop?** No. Each browser on each device keeps its own log. Pick one to use every day. To move, download a backup on the old one, then **Restore from a backup** on the Records page of the new one.
+
+**Can I lose my entries?** Yes, if you clear your browser data or use a private window. Safari can also clear a website you haven't used for a week. Backing up protects you.
+
+**Do I need AI?** No. You can type everything yourself. With AI, the log can fill in calories, write your analysis and read reports for you. See [Where your AI comes in](#where-your-ai-comes-in).
+
+**What is an API key?** A long code, like a password, that lets this page use your own account with an AI company. The page shows you where to get one. It takes about two minutes, and Gemini has a free option.
+
+**Do I need to send these files to my AI, or get my own link?** No. The link above is all you need. Send the files to an AI only if you want to [change how the log looks or works](#make-it-yours).
+
+**Who is this README for?** You. An AI can read it too, but it doesn't have to.
 
 ---
 
@@ -166,14 +194,22 @@ Her talk is one of the three example notes in the Treasure box, and the two link
 
 **Add or remove any page or section.** Don't need Training? Take it out. Want a sleep page? Add one. You don't need my permission, and you don't need to know how to code.
 
-Give `index.html` to your AI and say what you want. For example:
+You only need this if you want the log itself to be different. To just use it, [open the link](https://jeannehsuhsu.github.io/health-log/).
 
-> Here is my health log, a single HTML file. Remove the Menu page and add a Sleep page where I log hours and quality. Make targeted edits, don't rewrite the file, and don't change how my existing data is stored.
+1. **Back up first.** In your log, tap **💾 Back up**, then **Download a full backup**.
+2. **Download two files** from this page: [`index.html`](index.html), which is the log, and [`README.md`](README.md). Open each one and tap the download button.
+3. **Give both to your AI** and say what you want. There's an example below.
+4. **Ask for the finished `index.html` as a file to download,** not a preview or a link. Saving may not work inside an AI's preview.
+5. **Open the new file on your computer** by double-clicking it. This is now your own copy.
+6. **Bring your entries over.** On the Records page, choose **Restore from a backup**. If you connected an AI, connect it again.
 
-Two tips:
+From then on, use your new file instead of the link. It is a separate log, and the two don't share entries. Keep the file in the same place with the same name.
 
-- Keep a copy of the old file, and download a backup first.
-- Your entries are stored in your browser, separately from the file. To keep them, open the new file the same way and from the same place as the old one, with the same name. If they don't show up, restore your backup on the Records page.
+What to say to your AI, for example:
+
+> Here is my health log, a single HTML file, and its README. Remove the Menu page and add a Sleep page where I log hours and quality. Make targeted edits, don't rewrite the file, and don't change how my existing data is stored.
+
+The file is long. If your AI says it is too big, try a tool made for editing files, such as Claude Code.
 
 **For your AI:** each page is a `<section id="tab-…">`, a link in `<nav id="nav">`, and a name in the `TABS` list. Take out all three to remove a page, along with any code that still refers to its elements. The AI connection is the block that starts with `var AIP=`; it asks each company which models your key can use, so there are no model names to update.
 
@@ -183,7 +219,7 @@ Two tips:
 
 This is the part worth checking rather than believing.
 
-The page makes **one** network request: fetching the HTML file itself. After that, nothing, unless you use one of the exceptions below. No analytics, no fonts, no telemetry, no account to sign into. Your entries live in your browser's own storage, on your device. There is no server behind this.
+For the technically curious: the page makes **one** network request: fetching the HTML file itself. After that, nothing, unless you use one of the exceptions below. No analytics, no fonts, no telemetry, no account to sign into. Your entries live in your browser's own storage, on your device. There is no server behind this.
 
 Open your browser's developer tools, go to the Network tab, and reload. You'll see it. Or read the source: it's one file, in this repository.
 
@@ -197,17 +233,9 @@ Three exceptions:
 
 ## Back it up
 
-Tap **💾 Back up** at the top of any page. It saves every entry and uploaded file, plus a readable index, into one zip you keep. The button turns orange if it has been more than two weeks.
+Tap **💾 Back up** at the top of any page, then **Download a full backup**. It saves every entry and uploaded file, plus a readable index, into one zip you keep. The button turns orange if it has been more than two weeks.
 
-Please do this. Your entries exist only in this one browser, and clearing your browser data deletes them. To move to a new computer or browser, use **Restore from a backup** on the Records page.
-
----
-
-## First five minutes
-
-1. On the Daily page, choose kg or lb, then enter your weight, height and body fat estimate.
-2. Set your own calorie and protein targets. The ones already there are placeholders, not advice. Consult your doctor or trainer to set the right ones for you.
-3. On the Measurements page, choose Female or Male. This also shows or hides period tracking.
+Please do this. Your entries exist only in this one browser, and clearing your browser data deletes them. If you use Safari and don't open the log for a week, Safari may clear it too. To move to a new computer or browser, use **Restore from a backup** on the Records page.
 
 ---
 
