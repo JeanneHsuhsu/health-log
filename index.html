@@ -533,8 +533,8 @@ button.grw:hover{background:var(--accent-soft)}
 .mhead2 .mouth{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
 .mvl{font:600 11px var(--display);fill:var(--muted);text-anchor:middle}
 .mfig{background:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mfig{background:var(--bg)}:root:not([data-theme="light"]) .mref{filter:invert(.88) hue-rotate(180deg)}}
-:root[data-theme="dark"] .mfig{background:var(--bg)}:root[data-theme="dark"] .mref{filter:invert(.88) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mfig{background:var(--bg)}:root:not([data-theme="light"]) .mref{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme="dark"] .mfig{background:var(--bg)}:root[data-theme="dark"] .mref{filter:invert(1);mix-blend-mode:screen}
 .mtime{margin-top:6px}
 .ea{display:flex;flex-direction:column;gap:2px;margin:10px 0 2px;padding:10px 13px;border-radius:12px;background:var(--accent-soft);border:1px solid transparent}.ea b{font-size:14px}.ea .eaf{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.ea .eah{font-size:12px;font-weight:600;margin-top:3px}.ea.ok .eah{color:hsl(150 45% 36%)}.ea.low{background:hsl(18 75% 55%/.10);border-color:hsl(18 75% 55%/.34)}.ea.low .eah{color:hsl(18 62% 42%)}.ea.na{color:var(--muted);font-size:12px;background:transparent;border-color:var(--line)}.mtrow{display:flex;align-items:center;gap:8px}
 .mtrow input[type=range]{flex:1;accent-color:var(--per)}
@@ -1027,13 +1027,31 @@ body.ro .w{display:none !important}
 .mnq a{margin-left:auto;color:var(--muted);font-size:12.5px}
 #tab-menu .mn-empty{text-align:center;padding:26px 16px;color:var(--muted);font-size:14px}
 #tab-menu .mn-empty b{display:block;font:700 18px var(--display);color:var(--ink);margin-bottom:4px}
+#docq-list .sub{color:var(--muted)}
+/* "ask your own AI" helpers, and the backup pill */
+.aibox{background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.aibox[hidden],.aiin[hidden],.hasai .aibox{display:none}
+.aibox ol,.aibox ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.aibox details ul{margin-top:8px}
+.aibox summary{cursor:pointer;font-weight:600}
+.airow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aiin{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
+.aiin textarea{min-height:76px;background:var(--surface)}
+.aichk{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.aichk label{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:400;color:var(--ink)}
+.aichk input{width:auto;margin:0}
+.aibox .msg:empty{min-height:0}.aibox .msg,.aibox .sub{color:var(--ink)}.aibox .msg.err{color:var(--crit)}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.bkpill{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+.bkpill:hover{border-color:var(--accent)}
+.bkpill.stale{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Health Log</h1>
-    <div class="sub" id="status">Loading your data…</div>
+    <div class="hdr"><div class="sub" id="status">Loading your data…</div><a class="bkpill" id="bk-pill" href="#records" data-act="jump-backup">💾 Back up</a></div>
   </header>
   <div class="banner" id="banner" hidden></div>
   <nav id="nav">
@@ -1106,14 +1124,19 @@ body.ro .w{display:none !important}
               <input id="in-food" type="text" placeholder="e.g. 2 eggs, toast with butter, latte" autocomplete="off">
             </label>
             <label>kcal
-              <input id="in-kcal" type="number" min="0" step="1" inputmode="numeric" placeholder="auto" style="width:84px">
+              <input id="in-kcal" type="number" min="0" step="1" inputmode="numeric" placeholder="kcal" style="width:84px">
             </label>
             <label>g protein
-              <input id="in-prot" type="number" min="0" step="1" inputmode="numeric" placeholder="auto" style="width:84px">
+              <input id="in-prot" type="number" min="0" step="1" inputmode="numeric" placeholder="g" style="width:84px">
             </label>
             <button class="primary" type="submit" id="btn-food">Add</button>
           </form>
-          <div class="msg" id="food-msg">Type the calories and protein yourself — the label, or a quick search, will have them. You can correct any number afterwards.</div>
+          <div class="msg" id="food-msg">Know the numbers? Type them in. You can correct any of them afterwards.</div>
+          <div class="aibox" id="ai-food">
+            <p><b>🤖 Don't know the calories or protein? Ask your AI.</b> This page has no AI built in. Type what you ate above, tap <b>Copy for my AI</b>, paste it into ChatGPT, Claude or whichever you use, then paste its answer back here.</p>
+            <div class="airow"><button type="button" id="ai-food-copy">Copy for my AI</button><button type="button" class="quiet" id="ai-food-open" aria-expanded="false" aria-controls="ai-food-in">Paste its answer</button><span class="msg" id="ai-food-msg" role="status"></span></div>
+            <div class="aiin" id="ai-food-in" hidden><textarea id="ai-food-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-food-add">Add to today</button></div>
+          </div>
           <div class="qchips w" id="quick"></div>
     </div>
 
@@ -1125,7 +1148,7 @@ body.ro .w{display:none !important}
           <input id="in-ex" type="text" placeholder="e.g. 1 hour tennis, 30 min morning stretching" autocomplete="off">
         </label>
         <label>kcal
-          <input id="in-exkcal" type="number" min="0" step="1" inputmode="numeric" placeholder="auto" style="width:84px">
+          <input id="in-exkcal" type="number" min="0" step="1" inputmode="numeric" placeholder="optional" style="width:84px">
         </label>
         <button class="primary" type="submit" id="btn-ex">Add</button>
       </form>
@@ -1199,7 +1222,7 @@ body.ro .w{display:none !important}
   <!-- TREASURES -->
   <section id="tab-treasure" hidden>
     <div class="card trhead">
-      <div class="between"><div><h2>Treasure box Treasures</h2><div class="sub">Things you love and want to come back to: a stretching video, a podcast, a line of a poem. Only you can see these.</div></div></div>
+      <div class="between"><div><h2>Treasure box</h2><div class="sub">Things you love and want to come back to: a stretching video, a podcast, a line of a poem. Only you can see these.</div></div></div>
       <form id="tr-form" class="trform" autocomplete="off">
         <textarea id="tr-text" rows="3" placeholder="Paste a link, a quote, a podcast script, a screenshot, or anything you want to keep…" aria-label="What to save"></textarea>
         <div class="trrow trattach"><label class="trup">📎 Add photo or file<input type="file" id="tr-file" multiple></label><span class="trhint">or paste / drop a screenshot here. Pictures, PDFs, any file up to 20 MB.</span></div>
@@ -1209,6 +1232,11 @@ body.ro .w{display:none !important}
           <select id="tr-type" aria-label="Type"><option value="">Auto type</option><option value="video">▶️ Video</option><option value="podcast">🎧 Podcast</option><option value="vidpod">▶️🎧 Video + Podcast</option><option value="quote">🪶 Quote / poem</option><option value="link">🔗 Link</option><option value="note">📝 Note</option><option value="image">🖼️ Picture</option><option value="file">📄 File</option></select>
           <label class="trchk"><input type="checkbox" id="tr-daily"> Every day</label>
           <label class="trchk">Do on <input type="date" id="tr-do"></label>
+        </div>
+        <div class="aibox" id="ai-tr">
+          <p><b>🤖 Want notes like the examples below?</b> Paste a podcast or video transcript above, tap <b>Copy for my AI</b>, and paste its answer back. The copied text explains how the examples were written.</p>
+          <div class="airow"><button type="button" id="ai-tr-copy">Copy for my AI</button><button type="button" class="quiet" id="ai-tr-open" aria-expanded="false" aria-controls="ai-tr-in">Paste its answer</button><span class="msg" id="ai-tr-msg" role="status"></span></div>
+          <div class="aiin" id="ai-tr-in" hidden><textarea id="ai-tr-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-tr-fill">Fill in the note</button></div>
         </div>
         <div class="trrow">
           <button type="submit" class="primary" id="tr-save">Save</button>
@@ -1245,7 +1273,7 @@ body.ro .w{display:none !important}
       </div>
     </div>
     <div class="card dyed">
-      <textarea id="dy-text" placeholder="What happened today… Write anything. It saves as you type.&#10;&#10;Each line starts as a bullet. Tap a tag below to mark a line as a to-do, a dream, tennis and so on."></textarea>
+      <textarea id="dy-text" placeholder="What happened today… Write anything. It saves as you type.&#10;&#10;Each line starts as a bullet. Tap a tag below to mark a line as a to-do, a dream, exercise and so on."></textarea>
       <div class="dytools">
         <div class="dytags" role="group" aria-label="Line type">
           <button type="button" class="tg" data-act="dy-todo"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 8.3l2.3 2.3 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>To-do</button>
@@ -1303,7 +1331,7 @@ body.ro .w{display:none !important}
       </div>
       <div class="mwrap">
         <div class="mfig">
-          <svg id="m-svg" viewBox="0 0 284 692" role="img" aria-label="Body figure drawn from your measurements; each numbered band marks where to measure"></svg>
+          <svg id="m-svg" viewBox="0 0 284 692" role="img" aria-label="Body figure; each numbered band marks where to measure"></svg>
           <div class="mtime" id="m-time"></div>
         </div>
         <form id="f-measure" class="mform">
@@ -1378,13 +1406,34 @@ body.ro .w{display:none !important}
     <div class="card rv">
       <div class="between">
         <div><h2>Analysis</h2><div class="sub" id="wk-when"></div></div>
-        <div class="row"><span class="msg" id="wk-msg"></span><button type="button" class="primary" id="btn-review" data-act="review" hidden>Write a fresh analysis</button></div>
+        <div class="row"><span class="msg" id="wk-msg"></span><button type="button" class="primary" id="btn-review" data-act="review" aria-expanded="false" aria-controls="ai-rev">Write a fresh analysis</button></div>
+      </div>
+      <div class="aibox" id="ai-rev" hidden>
+        <p><b>🤖 Ask your AI to write it.</b> This page has no AI built in, so your own AI does the reading. The copied text holds your log, the questions to ask and the answer format.</p>
+        <ol>
+          <li>Choose what to include. <span class="aichk"><label><input type="checkbox" id="ai-rev-med" checked> Meds, reports and doctor visits</label><label><input type="checkbox" id="ai-rev-dy"> Diary (needed for the mood and dream parts)</label></span></li>
+          <li><span class="airow"><button type="button" class="primary" id="ai-rev-copy">Copy for my AI</button><button type="button" id="ai-rev-file">Save as a file instead</button></span> Paste it into ChatGPT, Claude or whichever you use. If it is too long to paste, attach the file.</li>
+          <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-rev-text" rows="4" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-rev-save">Show my analysis</button></span></li>
+        </ol>
+        <div class="msg" id="ai-rev-msg" role="status"></div>
+        <p class="sub">Your log stays on this computer until you paste it somewhere. After that, your AI company's privacy rules apply to what you pasted.</p>
+        <details><summary>What a good analysis looks at</summary>
+          <ul>
+            <li><b>The whole picture:</b> the last 60 days of weight, food, protein, exercise, alcohol, period and notes, side by side, plus the last 7 days against the 7 before.</li>
+            <li><b>Timing:</b> what happens in the days after a dose, a drink, a bad night or a hard day, and what came before the best and worst days.</li>
+            <li><b>Eating enough:</b> protein against lean mass, energy left after exercise, BMI, and weight falling faster than about 1% a week.</li>
+            <li><b>Meds and supplements:</b> real interactions, timing clashes and side effects, marked as established or limited evidence.</li>
+            <li><b>Reports and visits:</b> results out of range or moving the wrong way, and follow-ups that are overdue.</li>
+            <li><b>Mood and dreams:</b> what lifts or drains you, using your own diary lines. A dream reading is one possible reading, not a fact.</li>
+            <li><b>Honesty:</b> every point needs dates or numbers, says how many days it rests on, and thin evidence is called thin.</li>
+          </ul>
+        </details>
       </div>
       <div class="tiles rvt" id="wk-tiles"></div>
       <div id="wk-out"></div>
       <details class="ctxbox"><summary>Things worth writing down for yourself</summary>
         <textarea id="ctx-text" placeholder="Things you already know and accept, so the analysis skips them. For example: my doctor knows about everything on my list."></textarea>
-        <div class="row"><span class="sub">Only you can see this. It is sent with each fresh analysis.</span><span class="msg" id="ctx-msg"></span></div>
+        <div class="row"><span class="sub">Only you can see this. It is included each time you copy your log for an analysis.</span><span class="msg" id="ctx-msg"></span></div>
       </details>
     </div>
     <details class="card rvmore" id="nt-card" hidden>
@@ -1402,6 +1451,18 @@ body.ro .w{display:none !important}
 
 <!-- RECORDS -->
   <section id="tab-records" hidden>
+    <div class="card bkcard" id="bk-card">
+      <div class="between"><h2>Backup</h2><span class="sub" id="bk-when"></span></div>
+      <p class="sub" id="bk-blurb">Everything in this log — records, diary and the original files — as one folder you keep. It opens on any computer with no account.</p>
+      <div class="bkrow">
+        <button type="button" class="primary" id="bk-go">Download a full backup</button>
+        <label class="quiet bkimp" for="bk-imp">Restore from a backup…</label>
+        <input type="file" id="bk-imp" accept=".zip" hidden>
+        <span class="msg" id="bk-msg"></span>
+      </div>
+      <p class="sub" id="bk-stats"></p>
+    </div>
+
     <div class="band">
       <div class="between">
         <div>
@@ -1422,18 +1483,6 @@ body.ro .w{display:none !important}
         <span class="sub">since <input id="sk-since" class="sksince" type="text" maxlength="24" aria-label="Started"></span>
       </div>
       <div class="msched" id="sk-grid"></div>
-    </div>
-
-    <div class="card bkcard" id="bk-card">
-      <div class="between"><h2>Backup</h2><span class="sub" id="bk-when"></span></div>
-      <p class="sub" id="bk-blurb">Everything in this log — records, diary and the original files — as one folder you keep. It opens on any computer with no account.</p>
-      <div class="bkrow">
-        <button type="button" class="primary" id="bk-go">Download a full backup</button>
-        <label class="quiet bkimp" for="bk-imp">Restore from a backup…</label>
-        <input type="file" id="bk-imp" accept=".zip" hidden>
-        <span class="msg" id="bk-msg"></span>
-      </div>
-      <p class="sub" id="bk-stats"></p>
     </div>
 
     <details class="remnote" id="docq">
@@ -1591,7 +1640,7 @@ body.ro .w{display:none !important}
     </div>
     <details class="mn-k" id="mn-sbox">
       <summary>🛒 Shopping list <span class="sub">· what to pick up next time</span></summary>
-      <textarea id="mn-shop" maxlength="2000" aria-label="Shopping list" placeholder="藜麦&#10;燕麦 (steel-cut)&#10;糙米"></textarea>
+      <textarea id="mn-shop" maxlength="2000" aria-label="Shopping list" placeholder="Quinoa&#10;Oats (steel-cut)&#10;Brown rice"></textarea>
       <div class="msg" id="mn-smsg"></div>
     </details>
     <div class="card msbox">
@@ -1740,18 +1789,18 @@ body.ro .w{display:none !important}
   <div class="trrd-back" data-rclose></div>
   <div class="trrd-panel" id="trr-panel"></div>
 </div>
-<button type="button" class="dicefab brfab" id="br-fab" aria-label="Brain huddle" title="Brain huddle 大脑开会">🧠</button>
+<button type="button" class="dicefab brfab" id="br-fab" aria-label="Brain huddle" title="Brain huddle">🧠</button>
 <div class="brd" id="br" hidden role="dialog" aria-label="Brain huddle"><div class="brd-back" data-bclose></div><div class="brd-panel" id="br-panel"></div></div>
-<button type="button" class="dicefab" id="dice-fab" aria-label="Roll the dice: do it or not" title="掷骰子：做还是不做？">🎲</button>
+<button type="button" class="dicefab" id="dice-fab" aria-label="Roll the dice: do it or not" title="Roll the dice: do it or not?">🎲</button>
 <div class="dicepop" id="dice-pop" hidden role="dialog" aria-label="Dice">
   <button type="button" class="quiet x" id="dice-x" aria-label="Close">✕</button>
-  <h3>掷骰子 · Do or not?</h3>
-  <div class="rule">三局两胜 Best of 3 · 单数 = 做 · 双数 = 不做</div>
-  <input id="dice-q" type="text" placeholder="纠结什么？(optional)" autocomplete="off" maxlength="60">
+  <h3>Do it or not?</h3>
+  <div class="rule">Best of 3 · odd = do it · even = skip it</div>
+  <input id="dice-q" type="text" placeholder="What are you torn about? (optional)" autocomplete="off" maxlength="60">
   <div class="die" id="die" role="button" tabindex="0" aria-label="Roll"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="dtally" id="dice-tally"></div>
-  <div class="dres" id="dice-res" aria-live="polite"><small>Tap the die. 点一下骰子</small></div>
-  <button type="button" class="primary" id="dice-roll">Roll 掷！</button>
+  <div class="dres" id="dice-res" aria-live="polite"><small>Tap the die.</small></div>
+  <button type="button" class="primary" id="dice-roll">Roll</button>
 </div>
 <script>/* JSZip 3.10.1 (MIT) — bundled so export/import work offline */
 /*!
@@ -2456,14 +2505,14 @@ function reviewHtml3(r){
   var h='<p class="rvhead">'+esc(r.headline||"")+"</p>"+(r.story?'<p class="rvstory">'+esc(r.story)+"</p>":"");
   var ins=A(r.insights);
   if(ins.length)h+='<div class="rvsec"><h3>What I’m noticing</h3><div class="igrid">'+ins.map(function(x,i){return '<div class="icard"><span class="inum">'+(i+1)+'</span><div><b>'+esc(x.title)+"</b><p>"+esc(x.text)+"</p>"+(x.evidence?'<small>'+esc(x.evidence)+"</small>":"")+"</div></div>"}).join("")+"</div></div>";
-  if(r.mood&&r.mood.pattern)h+='<div class="rvsec"><h3>Mood pattern 心情</h3><div class="rvcard"><p>'+esc(r.mood.pattern)+"</p>"+(r.mood.evidence?"<small>"+esc(r.mood.evidence)+"</small>":"")+"</div></div>";
+  if(r.mood&&r.mood.pattern)h+='<div class="rvsec"><h3>Mood pattern</h3><div class="rvcard"><p>'+esc(r.mood.pattern)+"</p>"+(r.mood.evidence?"<small>"+esc(r.mood.evidence)+"</small>":"")+"</div></div>";
   var drm=A(r.dreams);
-  if(drm.length)h+='<div class="rvsec"><h3>Dream reading 梦境解析</h3>'+drm.map(function(x){return '<div class="rvcard dreamc"><b>💭 '+esc(x.dream)+(x.date?' <small>'+esc(fmt(x.date))+"</small>":"")+"</b><p>"+esc(x.reading)+"</p></div>"}).join("")+'<p class="sub" style="font-size:12px;margin-top:4px">One possible reading, not a fact.</p></div>';
+  if(drm.length)h+='<div class="rvsec"><h3>Dream reading</h3>'+drm.map(function(x){return '<div class="rvcard dreamc"><b>💭 '+esc(x.dream)+(x.date?' <small>'+esc(fmt(x.date))+"</small>":"")+"</b><p>"+esc(x.reading)+"</p></div>"}).join("")+'<p class="sub" style="font-size:12px;margin-top:4px">One possible reading, not a fact.</p></div>';
   var ph=A(r.pharmacology);
-  if(ph.length)h+='<div class="rvsec"><h3>How your meds work together 药理分析</h3>'+ph.map(function(x){return '<div class="rvcard"><b>'+esc(x.title)+' <span class="evtag'+(x.evidence==="limited"?" lim":"")+'">'+(x.evidence==="limited"?"limited evidence":"established")+"</span></b><p>"+esc(x.text)+"</p></div>"}).join("")+"</div>";
-  if(r.forecast&&r.forecast.text)h+='<div class="rvsec"><h3>Weight forecast 趋势预测</h3><div class="rvcard"><p>'+esc(r.forecast.text)+"</p>"+(r.forecast.tip?"<small>"+esc(r.forecast.tip)+"</small>":"")+"</div></div>";
+  if(ph.length)h+='<div class="rvsec"><h3>How your meds work together</h3>'+ph.map(function(x){return '<div class="rvcard"><b>'+esc(x.title)+' <span class="evtag'+(x.evidence==="limited"?" lim":"")+'">'+(x.evidence==="limited"?"limited evidence":"established")+"</span></b><p>"+esc(x.text)+"</p></div>"}).join("")+"</div>";
+  if(r.forecast&&r.forecast.text)h+='<div class="rvsec"><h3>Weight forecast</h3><div class="rvcard"><p>'+esc(r.forecast.text)+"</p>"+(r.forecast.tip?"<small>"+esc(r.forecast.tip)+"</small>":"")+"</div></div>";
   var tr=A(r.try);
-  if(tr.length)h+='<div class="rvsec"><h3>What to improve 可以提高的</h3><ol class="steps">'+tr.map(function(x){return "<li><span>"+esc(x.action)+(x.why?'<small class="sub" style="display:block">'+esc(x.why)+"</small>":"")+"</span></li>"}).join("")+"</ol></div>";
+  if(tr.length)h+='<div class="rvsec"><h3>What to improve</h3><ol class="steps">'+tr.map(function(x){return "<li><span>"+esc(x.action)+(x.why?'<small class="sub" style="display:block">'+esc(x.why)+"</small>":"")+"</span></li>"}).join("")+"</ol></div>";
   var w=A(r.watch).map(function(x){return {sev:sevOf(x.severity),title:x.title,doo:x.do,why:x.why}}).sort(function(a,b){return order[a.sev]-order[b.sev]});
   if(w.length)h+='<div class="rvsec"><h3>Keep an eye on</h3><div class="alist">'+w.map(function(x){return '<details><summary><span class="dot '+x.sev+'"></span><span class="tt">'+esc(x.title)+(x.doo?"<small>"+esc(x.doo)+"</small>":"")+'</span><span class="kind"></span></summary>'+(x.why?'<div class="why">'+esc(x.why)+"</div>":"")+"</details>"}).join("")+"</div><div class=\"sub\">Tap a line to see why.</div></div>";
   var box=function(cls,t,arr){return arr.length?'<div class="rvbox '+cls+'"><h3>'+t+"</h3><ul>"+arr.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>":""};
@@ -2603,17 +2652,15 @@ function renderWeekly(){
     $("#wk-out").className=last.v>=2?"rv":"review";$("#wk-out").innerHTML=reviewHtml(last);
   }else{
     $("#wk-when").textContent="";$("#wk-out").className="rv";
-    $("#wk-out").innerHTML='<p class="sub">This version has no AI, so no analysis is written here. Earlier analyses you restore from a backup still show up.</p>';
+    $("#wk-out").innerHTML='<p class="sub">No analysis yet. Log a week or two, then tap <b>Write a fresh analysis</b> and your own AI can write one.</p>';
   }
 }
 var REVIEW_PROMPT='You are the analyst for a personal health log. The reader is the person who keeps it ("you"); they asked for sharp analysis they could not easily do themselves, in few words. The JSON below holds: daily entries for the last 60 days (weight kg, calories eaten, protein g where estimated, foods, exercise and calories burned, alcohol flag, period flag, free-text notes), 7-day and 30-day aggregates, cycle status, EVERY medication, supplement, vaccine and treatment on record with dates and recent doses, reports with their findings, and doctor visits.\n\nHeight and BMI are in the weight block when known: use BMI (and waist and waist-to-hip from the body measurements, when present) to judge whether further weight loss is appropriate, and say so plainly if BMI is already in or near the normal range or heading under it. Medication notes may say what a doctor already knows; do not suggest disclosing something the notes say is already disclosed.\n\nDo real analysis:\n1. Interactions: check every pair among the medications and supplements they are currently taking, plus alcohol and anything in the foods that matters (grapefruit, high-dose caffeine and so on). Report each clinically meaningful interaction, timing conflict (for example minerals that block absorption of each other or of a drug when taken together) or additive side-effect risk. Include products that are unapproved, investigational or not from a pharmacy, and say plainly what is and is not known about them. Skip trivial or theoretical pairs.\n2. Red flags: anything in the data that deserves attention now: intake or protein too low for their weight and activity (give the numbers), weight falling faster than about 1% of body weight a week, symptoms in notes that line up with a medication, a dose day or a known side effect, out-of-range report results and whether anything on record addresses them, results that are trending the wrong way across reports, missed or overdue follow-ups, vaccines or screenings that look due given what is on record, gaps in logging that hide the picture.\n3. Patterns they may not have seen: relationships across the data, with the numbers that show them (weight or appetite after dose days, weight and the cycle, alcohol and next-day weight or calories, exercise days versus intake, weekday versus weekend, symptoms clustering around something). Only report a pattern the data supports; say how many days it rests on. If the data is too thin, return fewer.\n4. What to do this week: concrete, food-level and habit-level actions, in priority order.\n5. Questions worth asking their doctor or pharmacist.\n\nLimits: do not diagnose. Do not tell them to start, stop or change the dose or timing of a prescription or injection on their own: put that in "do" as something to confirm with a doctor or pharmacist first (spacing a supplement away from another supplement is fine to suggest directly). Do not prescribe a calorie deficit or a target weight. Count only logged days. Never pad: an empty array is a good answer.\n\nReply with only JSON:\n{"headline": the single most important takeaway, under 22 words,\n "red_flags": [{"title": under 9 words, "severity": "high"|"medium"|"low", "why": the evidence with numbers, under 30 words, "do": under 18 words}],\n "interactions": [{"pair": "A + B", "severity": "high"|"medium"|"low", "why": what happens, under 28 words, "do": under 18 words}],\n "patterns": [{"title": under 9 words, "evidence": the numbers behind it, under 32 words}],\n "suggestions": [{"action": under 20 words, "why": under 14 words}],\n "doctor_questions": [strings under 22 words],\n "going_well": [strings under 14 words]}\nAt most 4 red flags, 4 interactions, 3 patterns, 3 suggestions, 3 questions, 3 going well: keep only what matters most, merge related points, and leave out anything minor. Plain text inside strings, no markdown.\n\nToday is ';
-var REVIEW_PROMPT3='You are a perceptive, warm, very smart friend who happens to know health data well. You have read everything this person logs: daily weight, food, exercise, period, notes, every medication and supplement with doses, reports, doctor visits, body measurements, and their private diary (Chinese and English). They asked you, as an AI that can hold all of it at once, to build the full picture and give observations, advice and inspiration they could not easily see themselves. They are an adult who already has doctors and documents; respect that.\n\nWhat they already know and accept is in "knownContext". "previousInsights" lists points you already gave in earlier analyses, which the reader keeps in an archive: do not repeat them. Look for things you have not said yet, or say clearly how an earlier pattern has changed or been confirmed by new days. Do not repeat the knownContext points as warnings or disclaimers. Only bring one up if the data shows something NEW about it (for example a change in rate, a symptom, or a link to mood or energy), and then say it once, plainly, as an observation.\n\nHow to think:\n- Connect body data, doses, sleep, mood and events in the diary, people, work and money. Look for timing: what happens 0-5 days after each injection, what came before the best and worst days, what reliably lifts them, what drains them, what they keep promising themselves.\n- Use their own words as evidence (short quotes, in the language they wrote). Give dates. Say how many instances a pattern rests on; call thin evidence tentative.\n- Prefer the surprising and useful over the obvious. Skip generic wellness advice. Every point must be specific to this person.\n- Advice should be small experiments they can try this week, not rules.\n- Dreams: lines starting with 💭 in the diary are dreams. Offer a thoughtful reading of what feelings, wishes or worries a dream may echo from their waking life at that time, linked to what the diary says around it. Present it as one possible reading, not a fact or a prediction.\n- Pharmacology: explain how the things they take now work together and affect their labs (for example an incretin-type injection with a statin and their lipid results, effects on absorption of oral pills, enzyme interactions). Say clearly which points are well established and which rest on limited evidence (for example a drug still in trials). Keep "watch" for other risks so the two do not repeat.\n- Trend: "weightTrend" has their real pace, a projected date only when the data supports one, and what each pace would mean. Use only those numbers; never invent a date.\n- Interactions: only real, clinically meaningful ones among what they currently take, and only if not already known. Do not tell them to start, stop or change a prescription or injection dose: frame that as something to confirm with their doctor or pharmacist. Do not diagnose. Do not set calorie or weight targets.\n- Tone: honest, specific, kind, a little bold. No lecturing, no padding.\n\nReply with only JSON:\n{"headline": the one big-picture insight, under 24 words,\n "story": 2-3 sentences that tell the story of this period in their life and body, under 70 words,\n "insights": [{"title": under 8 words, "text": the observation and why it matters, under 40 words, "evidence": dates, numbers or a short quote, under 30 words}],\n "mood": {"pattern": their mood pattern over this period, with timing and what lifts or drains it, under 50 words, "evidence": dates or short quotes, under 30 words},\n "dreams": [{"date": "YYYY-MM-DD", "dream": the dream in a few words, under 16 words, "reading": what it may echo from their waking life, under 50 words}],\n "pharmacology": [{"title": under 8 words, "text": how it works for them and what it means, under 50 words, "evidence": "established"|"limited"}],\n "forecast": {"text": what the weight trend says about reaching their goal, using weightTrend numbers only, under 45 words, "tip": one thing that would make the estimate more reliable, under 20 words},\n "try": [{"action": a small concrete experiment for this week, under 20 words, "why": under 16 words}],\n "watch": [{"title": under 8 words, "severity": "high"|"medium"|"low", "why": under 28 words, "do": under 16 words}],\n "ask": [questions worth asking a doctor or pharmacist, under 20 words each],\n "well": [things genuinely going well, under 14 words each],\n "spark": {"quote": a short line from their own diary that shows their strength, copied exactly, under 40 characters, "date": "YYYY-MM-DD", "note": why it matters now, under 30 words}}\nAt most 4 insights, 2 dreams, 3 pharmacology, 3 try, 3 watch, 2 ask, 3 well. Leave "dreams" empty if no dreams are logged in this period. An empty array is fine. Plain text inside strings, no markdown. Write in English; keep quotes in their original language.\n\nToday is ';
-async function writeReview(){
-  var btn=$("#btn-review"),msg=$("#wk-msg"),t=today();
-  if(!S.sample||!S.db)return;
-  var days=[];
+var REVIEW_PROMPT3='You are a perceptive, warm, very smart friend who happens to know health data well. You have read everything this person logs: daily weight, food, exercise, period, notes, body measurements and, when they chose to include them, every medication and supplement with doses, reports, doctor visits and their private diary. Sections they left out are listed in "notIncluded": do not guess at them. They asked you, as an AI that can hold all of it at once, to build the full picture and give observations, advice and inspiration they could not easily see themselves. They are an adult who already has doctors and documents; respect that.\n\nWhat they already know and accept is in "knownContext". "previousInsights" lists points you already gave in earlier analyses, which the reader keeps in an archive: do not repeat them. Look for things you have not said yet, or say clearly how an earlier pattern has changed or been confirmed by new days. Do not repeat the knownContext points as warnings or disclaimers, unless it is a safety point below. Only bring one up if the data shows something NEW about it (for example a change in rate, a symptom, or a link to mood or energy), and then say it once, plainly, as an observation.\n\nHow to think:\n- Connect body data, doses, sleep, mood and events in the diary, people, work and money. Look for timing: what happens 0-5 days after each dose, what came before the best and worst days, what reliably lifts them, what drains them, what they keep promising themselves.\n- Use their own words as evidence (short quotes, in the language they wrote). Give dates. Say how many instances a pattern rests on; call thin evidence tentative.\n- Prefer the surprising and useful over the obvious. Skip generic wellness advice. Every point must be specific to this person.\n- Advice should be small experiments they can try this week, not rules.\n- Dreams: lines starting with 💭 in the diary are dreams. Offer a thoughtful reading of what feelings, wishes or worries a dream may echo from their waking life at that time, linked to what the diary says around it. Present it as one possible reading, not a fact or a prediction.\n- Pharmacology: explain how the things they take now work together and affect their labs (for example an incretin-type injection with a statin and their lipid results, effects on absorption of oral pills, enzyme interactions). Say clearly which points are well established and which rest on limited evidence (for example a drug still in trials). Keep "watch" for other risks so the two do not repeat.\n- Trend: "weightTrend" has their real pace, a projected date only when the data supports one, and what each pace would mean. Use only those numbers; never invent a date.\n- Interactions: only real, clinically meaningful ones among what they currently take, and only if not already known. Do not tell them to start, stop or change a prescription or injection dose: frame that as something to confirm with their doctor or pharmacist. Do not diagnose. Do not set calorie or weight targets.\n- Safety comes first: check BMI, how fast weight is falling (faster than about 1% of body weight a week is a concern), and energy availability: (kcal eaten - kcal burned) / lean mass kg, where under 30 is low. If BMI is near or under 18.5, or intake is very low, say so plainly in "watch", do not encourage more weight loss even if a goal weight is set, and suggest talking to a doctor.\n- Tone: honest, specific, kind, a little bold. No lecturing, no padding.\n\nReply with only JSON:\n{"headline": the one big-picture insight, under 24 words,\n "story": 2-3 sentences that tell the story of this period in their life and body, under 70 words,\n "insights": [{"title": under 8 words, "text": the observation and why it matters, under 40 words, "evidence": dates, numbers or a short quote, under 30 words}],\n "mood": {"pattern": their mood pattern over this period, with timing and what lifts or drains it, under 50 words, "evidence": dates or short quotes, under 30 words},\n "dreams": [{"date": "YYYY-MM-DD", "dream": the dream in a few words, under 16 words, "reading": what it may echo from their waking life, under 50 words}],\n "pharmacology": [{"title": under 8 words, "text": how it works for them and what it means, under 50 words, "evidence": "established"|"limited"}],\n "forecast": {"text": what the weight trend says about reaching their goal, using weightTrend numbers only, under 45 words, "tip": one thing that would make the estimate more reliable, under 20 words},\n "try": [{"action": a small concrete experiment for this week, under 20 words, "why": under 16 words}],\n "watch": [{"title": under 8 words, "severity": "high"|"medium"|"low", "why": under 28 words, "do": under 16 words}],\n "ask": [questions worth asking a doctor or pharmacist, under 20 words each],\n "well": [things genuinely going well, under 14 words each],\n "spark": {"quote": a short line from their own diary that shows their strength, copied exactly, under 40 characters, "date": "YYYY-MM-DD", "note": why it matters now, under 30 words}}\nAt most 4 insights, 2 dreams, 3 pharmacology, 3 try, 3 watch, 2 ask, 3 well. Leave "dreams" empty and "mood" null if the diary is not included or has nothing to go on. An empty array is fine. Plain text inside strings, no markdown. Write in the language they mostly write in; keep quotes in their original language.\n\nToday is ';
+function reviewData(o){
+  var t=today(),days=[];
   for(var i=59;i>=0;i--){var d=addDays(t,-i),day=S.days[d];if(day)days.push({date:d,weekday:parse(d).toLocaleDateString("en-US",{weekday:"short"}),weightKg:day.weightKg,kcalEaten:kcalOf(day),proteinG:protOf(day),foods:cut((day.foods||[]).map(function(f){return f.name}).join(", "),i<14?300:100),exercise:cut((day.exercise||[]).map(function(x){return x.name+(x.duration?" "+x.duration:"")}).join(", "),160),kcalBurned:burnOf(day),alcohol:hasAlc(day),period:day.period||"",note:day.note||""})}
-  if(!days.length&&!S.meds.length&&!S.reports.length){msg.className="msg err";msg.textContent="There is nothing to analyse yet. Log a few days or add your medications first.";return}
+  if(!days.length&&!S.meds.length&&!S.reports.length)return null;
   var agg=function(o){return {days:o.n,avgWeightKg:o.wavg&&+o.wavg.toFixed(1),daysFoodLogged:o.kn,avgKcalOnLoggedDays:o.kavg&&Math.round(o.kavg),totalKcal:o.ksum,avgProteinG:o.pavg&&Math.round(o.pavg),exerciseDays:o.ex,kcalBurned:o.burn,alcoholDays:o.alc,periodDays:o.per}};
   var wd=weightDays(),c=cycle();
   var data={last7:agg(weekStats(t,7)),previous7:agg(weekStats(addDays(t,-7),7)),last30:agg(weekStats(t,30)),
@@ -2628,9 +2675,32 @@ async function writeReview(){
     knownContext:S.ctx||"",
     previousInsights:(S.noticed||[]).slice(-24).map(function(x){return {date:x.date,title:x.title,text:x.text}}),
     diary:Object.keys(S.diary).filter(function(k){return k>=addDays(t,-60)}).sort().map(function(k){return {date:k,weekday:parse(k).toLocaleDateString("en-US",{weekday:"short"}),text:cut(S.diary[k].text,1600)}})};
+  var lk=latestKg();if(lk)data.weight.leanMassKg=+ffmOf(lk).toFixed(1);
+  data.proteinTargetGPerKgLean=protPerKg();data.notIncluded=[];
+  if(!o.meds){delete data.medicationsAndSupplements;delete data.reports;delete data.visits;data.notIncluded.push("medications, supplements, reports and doctor visits")}
+  if(!o.diary){delete data.diary;data.notIncluded.push("diary")}
+  if(!o.meds||!o.diary)delete data.previousInsights; /* earlier points can quote the parts left out */
+  return data;
+}
+function reviewPrompt(o){var d=reviewData(o);return d?REVIEW_PROMPT3+today()+".\n\n"+JSON.stringify(d):""}
+async function writeReview(){
+  var btn=$("#btn-review"),msg=$("#wk-msg");
+  if(!S.db)return;
+  if(!S.sample){var bx=$("#ai-rev");bx.hidden=!bx.hidden;btn.setAttribute("aria-expanded",String(!bx.hidden));return}
+  var p=reviewPrompt({meds:true,diary:true});
+  if(!p){msg.className="msg err";msg.textContent=NOLOG;return}
   btn.disabled=true;msg.className="msg";msg.textContent="Reading your log and diary together… this can take a minute or two.";
   try{
-    var r=await S.sample.json(REVIEW_PROMPT3+t+".\n\n"+JSON.stringify(data),{cache:false,modelTier:"complex"});
+    await saveReview(await S.sample.json(p,{cache:false,modelTier:"complex"}));
+    msg.textContent="";
+  }catch(err){
+    var cd=err&&err.code;msg.className="msg err";
+    msg.textContent=cd==="rate_limited"?"Too many requests right now. Try again in a minute.":"The analysis could not be written. Try again.";
+  }finally{btn.disabled=false}
+}
+var NOLOG="There is nothing to analyse yet. Log a few days or add your medications first.";
+async function saveReview(r){
+    var t=today();
     if(!r||typeof r!=="object"||!r.headline)throw {code:"invalid_json"};
     var st=function(v,n){return String(v==null?"":v).slice(0,n||400)},objs=function(a,n,f){return (Array.isArray(a)?a:[]).filter(function(x){return x&&typeof x==="object"}).slice(0,n).map(f)},strs=function(a,n){return (Array.isArray(a)?a:[]).slice(0,n).map(function(x){return st(x,300)})};
     var sp=r.spark&&typeof r.spark==="object"?r.spark:{};
@@ -2648,16 +2718,80 @@ async function writeReview(){
     objs(r.insights,4,function(x){return {id:uid(),date:t,title:st(x.title,120),text:st(x.text,400),evidence:st(x.evidence,300)}}).forEach(function(x){if(x.title&&!have[x.date+"|"+x.title])keep.push(x)});
     S.noticed=keep.slice(-300);renderNoticed();
     queue("noticed",function(){return S.db.doc("private/insights").set({items:S.noticed})}).catch(function(){});
-    msg.textContent="";
-  }catch(err){
-    var cd=err&&err.code;msg.className="msg err";
-    msg.textContent=cd==="rate_limited"?"Too many requests right now. Try again in a minute.":cd==="not_granted"||cd==="sampling_disabled"?"Claude analysis is turned off for this page.":"The analysis could not be written. Try again.";
-  }finally{btn.disabled=false}
 }
+
+/* ---------- ask your own AI: copy a prompt out, paste the answer back ----------
+   To connect an AI directly instead, make window.claude.use("sample") return an object with
+   json(prompt, options) that resolves to the parsed JSON answer. The food estimate and the
+   analysis then run by themselves and these boxes hide. */
+function aiCopy(text,msg,ok){
+  var done=function(){msg.className="msg";msg.textContent=ok};
+  var old=function(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();
+    var good=false;try{good=document.execCommand("copy")}catch(e){}ta.remove();
+    if(good)done();else{msg.className="msg err";msg.textContent="This browser blocked copying."}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,old);else old();
+}
+/* find the JSON inside whatever the AI wrote around it, and forgive the usual slips */
+function aiParse(raw){
+  var s=String(raw||""),a=s.search(/[\[{]/),z=Math.max(s.lastIndexOf("}"),s.lastIndexOf("]"));
+  if(a<0||z<=a)return null;
+  s=s.slice(a,z+1);
+  try{return JSON.parse(s)}catch(e){}
+  var o="",q=false,i,c;
+  for(i=0;i<s.length;i++){
+    c=s[i];
+    if(q&&c==="\\"){o+=c+(s[++i]||"");continue}
+    if(c==='"')q=!q;
+    o+=q&&c==="\n"?"\\n":q&&c==="\r"?"":q&&c==="\t"?" ":c;
+  }
+  try{return JSON.parse(o)}catch(e){}
+  try{return JSON.parse(o.replace(/,\s*([}\]])/g,"$1"))}catch(e){return null}
+}
+function aiToggle(k,open){var box=$("#ai-"+k+"-in"),b=$("#ai-"+k+"-open");box.hidden=open==null?!box.hidden:!open;b.setAttribute("aria-expanded",String(!box.hidden));if(open==null&&!box.hidden)$("#ai-"+k+"-text").focus()}
+var AI_BAD="I couldn’t read that answer. Copy your AI’s whole reply, including the brackets at the start and end.";
+var AI_BLOCK="\n\nPut the JSON in one code block so it is easy to copy.";
+function aiErr(m,t){m.className="msg err";m.textContent=t}
+
+$("#ai-food-open").addEventListener("click",function(){aiToggle("food")});
+$("#ai-food-copy").addEventListener("click",function(){
+  var text=$("#in-food").value.trim(),m=$("#ai-food-msg");
+  if(!text){aiErr(m,"Type what you ate in the box above first.");$("#in-food").focus();return}
+  aiCopy(FOOD_PROMPT+text.slice(0,1500)+AI_BLOCK,m,"Copied. Paste it into your AI, then paste the answer below.");aiToggle("food",true);
+});
+$("#ai-food-add").addEventListener("click",function(){
+  var m=$("#ai-food-msg"),out=aiParse($("#ai-food-text").value),date=S.date;
+  if(out&&!Array.isArray(out))out=Array.isArray(out.items)?out.items:Array.isArray(out.foods)?out.foods:[out];
+  var items=foodItems(out);
+  if(!items.length){aiErr(m,out?"No food with calories in that answer.":AI_BAD);return}
+  saveDay(date,{foods:((S.days[date]||{}).foods||[]).map(copy).concat(items)});
+  $("#in-food").value="";$("#ai-food-text").value="";aiToggle("food",false);
+  m.className="msg";m.textContent="Added "+items.length+" item"+(items.length>1?"s":"")+", about "+num(items.reduce(function(a,f){return a+f.kcal},0))+" kcal. These are estimates; edit any number.";
+});
+
+function aiRevPrompt(){return reviewPrompt({meds:$("#ai-rev-med").checked,diary:$("#ai-rev-dy").checked})}
+$("#ai-rev-copy").addEventListener("click",function(){
+  var m=$("#ai-rev-msg"),p=aiRevPrompt();
+  if(!p){aiErr(m,NOLOG);return}
+  aiCopy(p+AI_BLOCK,m,"Copied. Paste it into your AI, then paste the answer in step 3.");
+});
+$("#ai-rev-file").addEventListener("click",function(){
+  var m=$("#ai-rev-msg"),p=aiRevPrompt();
+  if(!p){aiErr(m,NOLOG);return}
+  if(!S.dl){aiErr(m,"Saving files isn’t available here.");return}
+  S.dl.save({filename:"health-log-for-my-ai-"+today()+".txt",data:new Blob([p+AI_BLOCK],{type:"text/plain;charset=utf-8"})}).then(function(){m.className="msg";m.textContent="Saved. Attach it in your AI and say: follow the instructions in this file."},function(){aiErr(m,"The file could not be saved.")});
+});
+$("#ai-rev-save").addEventListener("click",async function(){
+  var m=$("#ai-rev-msg"),out=aiParse($("#ai-rev-text").value);
+  if(!out||Array.isArray(out)||!out.headline){aiErr(m,AI_BAD);return}
+  try{await saveReview(out);$("#ai-rev-text").value="";m.className="msg";m.textContent="";$("#ai-rev").hidden=true;$("#btn-review").setAttribute("aria-expanded","false")}
+  catch(e){aiErr(m,"The analysis could not be saved. Try again.")}
+});
 
 /* ---------- daily: day log ---------- */
 function planOn(){var goal=S.settings&&S.settings.goalKg,lk=latestKg();return !!(goal&&lk&&lk>goal)}
-var PROT_LO=1.6,PROT_HI=2.2,PROT_TOL=5,KCAL_LO=1000,KCAL_HI=1200,KCAL_OVER=1300;
+var PROT_LO=1.6,PROT_HI=2.2,PROT_TOL=5,KCAL_LO=1800,KCAL_HI=2200,KCAL_OVER=2400;
 function kcalRange(){
   var st=S.settings||{},lo=Number(st.kcalLo)||KCAL_LO,hi=Number(st.kcalHi)||KCAL_HI,ov=Number(st.kcalOver)||KCAL_OVER;
   if(hi<lo){var t=lo;lo=hi;hi=t}
@@ -2831,6 +2965,13 @@ function estErr(err){
     "The estimate failed. Try again, or type the kcal yourself.";
 }
 var FOOD_PROMPT='Estimate the calories and protein in the food described below, as eaten in one sitting. Use typical portion sizes when none is given. Reply with only a JSON array, one object per distinct food or drink: {"name": string, "portion": string, "kcal": number, "protein_g": number, "alcohol": boolean}. Set "alcohol" to true for any alcoholic drink (wine, beer, whiskey, cocktails and so on); treat an unspecified "drink" or "drinks" as alcoholic. Example: [{"name":"Scrambled eggs","portion":"2 large","kcal":180,"protein_g":12,"alcohol":false}]. If the text is not food or drink, reply [].\n\nFood: ';
+function foodItems(out){
+  return (Array.isArray(out)?out:[]).filter(function(o){return o&&o.name&&o.kcal!=null&&isFinite(Number(o.kcal))}).slice(0,20).map(function(o){
+    var it={id:uid(),name:String(o.name).slice(0,80),portion:String(o.portion||"").slice(0,60),kcal:Math.max(0,Math.round(Number(o.kcal))),est:true,alc:o.alcohol===true};
+    if(o.protein_g!=null&&isFinite(Number(o.protein_g)))it.protein=Math.max(0,Math.round(Number(o.protein_g)));
+    return it;
+  });
+}
 $("#f-food").addEventListener("submit",async function(e){
   e.preventDefault();
   var text=$("#in-food").value.trim(),k=$("#in-kcal").value.trim(),pg=$("#in-prot").value.trim(),msg=$("#food-msg"),btn=$("#btn-food"),date=S.date;
@@ -2838,16 +2979,12 @@ $("#f-food").addEventListener("submit",async function(e){
   msg.className="msg";
   var add=function(items){saveDay(date,{foods:((S.days[date]||{}).foods||[]).map(copy).concat(items)});$("#in-food").value="";$("#in-kcal").value="";$("#in-prot").value=""};
   if(k!==""){var it={id:uid(),name:text,portion:"",kcal:Math.round(Number(k)||0),est:false,alc:ALC.test(text)};if(pg!=="")it.protein=Math.max(0,Math.round(Number(pg)||0));add([it]);msg.textContent=pg!==""?"Added.":"Added. No protein for this one: type it in the g box on the item if you know it.";return}
-  if(!S.sample){msg.className="msg err";msg.textContent="Automatic estimates are not available here. Type the calories in the kcal box.";return}
+  if(!S.sample){msg.className="msg err";msg.textContent="No calories yet. Type them in the kcal box, or tap Copy for my AI below.";return}
   btn.disabled=true;msg.textContent="Estimating calories and protein…";
   try{
     var out=await S.sample.json(FOOD_PROMPT+text.slice(0,1500),{modelTier:"quick"});
-    var items=(Array.isArray(out)?out:[]).filter(function(o){return o&&o.name&&isFinite(Number(o.kcal))}).slice(0,20).map(function(o){
-      var it={id:uid(),name:String(o.name).slice(0,80),portion:String(o.portion||"").slice(0,60),kcal:Math.max(0,Math.round(Number(o.kcal))),est:true,alc:o.alcohol===true};
-      if(isFinite(Number(o.protein_g))&&o.protein_g!=null)it.protein=Math.max(0,Math.round(Number(o.protein_g)));
-      if(pg!==""&&out.length===1)it.protein=Math.max(0,Math.round(Number(pg)||0));
-      return it;
-    });
+    var items=foodItems(out);
+    if(pg!==""&&items.length===1)items[0].protein=Math.max(0,Math.round(Number(pg)||0));
     if(!items.length){msg.className="msg err";msg.textContent="Couldn't work out calories for that. Reword it or type the kcal yourself."}
     else{add(items);msg.textContent="Added "+items.length+" item"+(items.length>1?"s":"")+", about "+num(items.reduce(function(a,f){return a+f.kcal},0))+" kcal. Estimates are approximate; edit any number."}
   }catch(err){msg.className="msg err";msg.textContent=estErr(err)}
@@ -2860,7 +2997,7 @@ $("#f-ex").addEventListener("submit",async function(e){
   msg.className="msg";
   var add=function(items){saveDay(date,{exercise:((S.days[date]||{}).exercise||[]).map(copy).concat(items)});$("#in-ex").value="";$("#in-exkcal").value=""};
   if(k!==""){add([{id:uid(),name:text,duration:"",kcal:Math.round(Number(k)||0),est:false}]);msg.textContent="Added.";return}
-  if(!S.sample){msg.className="msg err";msg.textContent="Automatic estimates are not available here. Type the calories in the kcal box.";return}
+  if(!S.sample){add([{id:uid(),name:text,duration:"",kcal:0,est:false}]);msg.textContent="Added without calories. You can type them on the item later.";return}
   var kg=(S.days[date]&&S.days[date].weightKg)||latestKg();
   btn.disabled=true;msg.textContent="Estimating calories burned…";
   try{
@@ -3438,6 +3575,7 @@ document.addEventListener("click",function(e){
   }
   else if(act==="gotov"){S.openDoc=S.openDoc===id?null:id;renderVisitChart()}
   else if(act==="goto"){S.openMed=S.openMed===id?null:id;renderGantt()}
+  else if(act==="jump-backup"){e.preventDefault();if(location.hash!=="#records")location.hash="#records";setTimeout(function(){$("#bk-card").scrollIntoView({block:"center",behavior:"smooth"});$("#bk-go").focus({preventScroll:true})},60)}
   else if(act==="jump-add"){e.preventDefault();$("#add-card").scrollIntoView({block:"start",behavior:"smooth"})}
   else if(act==="view")openViewer(id,b.dataset.name);
   else if(act==="view-close")closeViewer();
@@ -3506,7 +3644,7 @@ $("#m-hist").addEventListener("pointerover",function(e){var tr=e.target.closest(
 $("#m-hist").addEventListener("pointerleave",function(){drawBody()});
 function mDates(){return Object.keys(S.measures).filter(valid).sort()}
 /* body model drawn from measurements */
-var BODY_DEF_F={chest:81,waist:68,abdomen:80,hips:91,arm:26,thigh:51,calf:33.5};
+var BODY_DEF_F={chest:90,waist:74,abdomen:84,hips:98,arm:28,thigh:56,calf:36}; /* generic placeholders */
 var BODY_DEF_M={chest:104,waist:85,abdomen:88,hips:93,arm:33,thigh:56,calf:38};
 function bodySex(){return ((S.settings&&S.settings.sex)==="m")?"m":"f"}
 function applySex(){var r=$("#period-row");if(r)r.hidden=(bodySex()==="m")}
@@ -3573,6 +3711,9 @@ function bHeadSide(){return '<g class="mhead2" transform="translate('+(XS-130)+'
   '<path class="hair" d="M98 56 C96 34 110 18 130 18 C146 18 156 28 156 42 C152 40 149 38 146 37 L145 46 C140 40 135 37 130 36 C126 44 124 54 124 62 C124 74 128 84 134 94 C126 98 112 98 102 96 C99 84 98 70 98 56 Z"/>'+
   '<path class="thin" d="M112 26 C106 38 106 54 108 72 M124 24 C118 36 116 50 118 66"/>'+
   '<path class="hair" d="M134 24 l9 -4.5 l-.6 9.4 z M134 24 l-2.6 9 l9.2 -1.6 z"/></g>'}
+/* female figure: a drawing, with the tape positions placed on it by hand */
+var FIG_F_BAND={chest:[122.5,198,43.5],waist:[124,238,33],abdomen:[124,274,39],hips:[123,322,57],arm:[176.5,226,8],thigh:[152,388,24],calf:[152,548,14.5]};
+var FIG_F="data:image/png;base64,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";
 var MNUM={chest:1,waist:2,abdomen:3,hips:4,arm:5,thigh:6,calf:7};
 function bValsAt(ds,pos){
   var keys=Object.keys(bodyDef()),filled=ds.map(function(){return {}});
@@ -3591,16 +3732,21 @@ function drawBody(){
     b.setAttribute("aria-pressed",String(b.dataset.sex===bodySex()))});
   var key="v2-"+bodySex()+"-"+(S.mhot||"");
   if(svg.dataset.v===key)return;svg.dataset.v=key;
-  var sh=bShape(bodyDef()),LX=30,RX=196;
+  var F=bodySex()==="f",sh=F?{band:FIG_F_BAND}:bShape(bodyDef()),LX=F?20:30,RX=F?262:196;
   var bands=Object.keys(MNUM).map(function(k){
     var b=sh.band[k],n=MNUM[k],left=(k!=="arm"&&k!=="thigh"&&k!=="calf");
-    var lx=left?LX:RX,ry=Math.max(3.2,b[2]*.15),ex=left?b[0]-b[2]:b[0]+b[2];
+    var ly=b[1]+(F?0:k==="waist"?-4:k==="abdomen"?4:0),lx=left?LX:RX,ry=Math.max(3.2,b[2]*.15),ex=left?b[0]-b[2]:b[0]+b[2];
     return '<g class="mband'+(S.mhot===k?" hot":"")+'" data-m="'+k+'">'+
       '<ellipse cx="'+b[0].toFixed(1)+'" cy="'+b[1]+'" rx="'+b[2].toFixed(1)+'" ry="'+ry.toFixed(1)+'"/>'+
-      '<line x1="'+ex.toFixed(1)+'" y1="'+b[1]+'" x2="'+(left?lx+11:lx-11)+'" y2="'+b[1]+'"/>'+
-      '<circle cx="'+lx+'" cy="'+b[1]+'" r="11"/>'+
-      '<text x="'+lx+'" y="'+(b[1]+4)+'">'+n+"</text></g>";
+      '<line x1="'+ex.toFixed(1)+'" y1="'+b[1]+'" x2="'+(left?lx+11:lx-11)+'" y2="'+ly+'"/>'+
+      '<circle cx="'+lx+'" cy="'+ly+'" r="11"/>'+
+      '<text x="'+lx+'" y="'+(ly+4)+'">'+n+"</text></g>";
   }).join("");
+  if(F){
+    svg.setAttribute("viewBox","0 0 284 692");
+    svg.innerHTML='<image class="mref" href="'+FIG_F+'" x="0" y="0" width="284" height="692"/>'+bands;
+    return;
+  }
   svg.setAttribute("viewBox","14 4 212 512");
   svg.innerHTML='<defs><clipPath id="mclipF"><path d="'+sh.clip+'"/></clipPath></defs>'+
     '<g class="mfig2"><path class="sil" d="'+sh.front+'"/>'+
@@ -3617,7 +3763,7 @@ function weightNear(d){
   weightDays().forEach(function(x){var k=Math.abs(dayNum(x)-t);if(k<bd){bd=k;best=S.days[x].weightKg}});
   return bd<=3?best:null;
 }
-/* cm lost per kg lost, fitted from her own paired history and shrunk toward the
+/* cm lost per kg lost, fitted from your own paired history and shrunk toward the
    population figure so three readings can't produce a wild slope */
 function mRate(k){
   var pop=MPOP[k]||.5,P=[];
@@ -3723,8 +3869,7 @@ $("#f-measure").addEventListener("submit",function(e){
 
 
 /* ---------- diary ---------- */
-var DY_START="2026-10-02";
-function dyDay(d){var n=dayNum(d)-dayNum(DY_START)+1;return n>=1?n:null}
+function dyDay(d){var f=Object.keys(S.diary).sort()[0];if(!f)return null;var n=dayNum(d)-dayNum(f)+1;return n>=1?n:null}
 var DYTAGS={"💭":"t-dream","💡":"t-idea","✨":"t-spark","🏆":"t-win","🙏":"t-thanks","🛍":"t-shop","🐱":"t-pet","🧸":"t-toy","🎾":"t-tennis","👟":"t-move","🍽":"t-dine","💼":"t-job","🍳":"t-cook","🛁":"t-bath","✈":"t-trip","🧠":"t-brain","💕":"t-date","🧊":"t-ice","🔥":"t-hot"},DYTAG=/^\s*(?:[-*•]\s+)?(💭|💡|✨|🏆|🙏|🛍|🐱|🧸|🎾|👟|🍽|💼|🍳|🛁|✈|🧠|💕|🧊|🔥)\uFE0F?\s*(.*)$/u,DYPRE=/^\s*(?:[-*]\s*\[[ xX]\]\s*|[-*•]\s+|(?:💭|💡|✨|🏆|🙏|🛍|🐱|🧸|🎾|👟|🍽|💼|🍳|🛁|✈|🧠|💕|🧊|🔥)\uFE0F?\s*)?$/u;
 function dyLines(text,q){
   var out=[],para=[];
@@ -3759,7 +3904,7 @@ function dyDots(t){return String(t||"").replace(/^(\s*)[-*]\s+(?!\[[ xX]\])/gm,"
 function renderDiary(keepText,force){
   var d=S.ddate,n=dyDay(d),e=S.diary[d];
   $("#dy-title").textContent=d===today()?"Today · "+fmt(d,true).replace(/, \d{4}$/,""):fmt(d,true);
-  $("#dy-sub").textContent=(n?"Day "+n+" since Sep 30":"")+(n?" · ":"")+Object.keys(S.diary).length+" entries";
+  $("#dy-sub").textContent=(n?"Day "+n+" of your diary":"")+(n?" · ":"")+Object.keys(S.diary).length+" entries";
   $("#dy-date").value=d;
   var ta=$("#dy-text");
   if(force||(!keepText&&document.activeElement!==ta&&!dyDirty))ta.value=e?dyDots(e.text):"";
@@ -4230,7 +4375,7 @@ $("#tab-train").addEventListener("click",function(e){
   renderTrain();
 });
 /* ---------- skincare ---------- */
-var SK_G=[["am","☀️ Morning","ol"],["pm","🌙 Evening","ol"],["eye","👁 Eye area","ul"],["lip","👄 Lips & under-lip","ul"]];
+var SK_G=[["am","☀️ Morning","ol"],["pm","🌙 Evening","ol"],["eye","👁 Eye area","ul"],["lip","👄 Lips","ul"]];
 var SKED=null;
 var SK_DEF={since:"",g:{am:[],pm:[],eye:[],lip:[]}};
 function skData(){
@@ -4319,7 +4464,7 @@ $("#tab-records").addEventListener("change",function(e){
 
 /* ---------- full backup ---------- */
 var BK_COLL=["days","meds","reports","visits","measures","diary","reviews","treasure","settings"];
-var BK_PRIV=["brain","context","insights","menuprefs","menus","reminders","safety","shopping","skincare","training","trlock","backup"];
+var BK_PRIV=["examples","brain","context","insights","menuprefs","menus","reminders","safety","shopping","skincare","training","trlock","backup"];
 function bkSlug(x){return String(x==null?"":x).replace(/[^A-Za-z0-9]+/g,"-").slice(0,60).replace(/^-+|-+$/g,"")}/* ASCII only: zip name encoding is not portable */
 function bkDays(d){if(!d)return null;return Math.round((Date.parse(today())-Date.parse(d))/864e5)}
 function renderBackup(){
@@ -4329,6 +4474,9 @@ function renderBackup(){
   if(btn&&S.dl===null){btn.disabled=true;btn.textContent="Saving files isn\u2019t available here";
     $("#bk-blurb").textContent="Open this log in a browser tab to download a backup.";}
   c.classList.toggle("stale",n===null||n>14);
+  var pill=$("#bk-pill"),used=Object.keys(S.days).length+Object.keys(S.diary).length+S.meds.length+S.reports.length>0;
+  pill.classList.toggle("stale",used&&(n===null||n>14));
+  pill.textContent="\u{1F4BE} Back up"+(n===null?(used?" \u00b7 never done":""):n===0?" \u00b7 done today":" \u00b7 "+n+(n===1?" day":" days")+" ago");
   w.textContent=last?(n===0?"Backed up today":n===1?"Backed up yesterday":"Last backup "+n+" days ago"):"Never backed up";
 }
 async function bkRun(){
@@ -4406,7 +4554,7 @@ async function bkRun(){
     msg.className="msg"+(c==="declined"?"":" err");
     msg.textContent=c==="declined"?"Save cancelled \u2014 nothing was written."
       :c==="rate_limited"?"A save prompt is already open. Finish that one, then try again."
-      :c==="too_large"?"The backup is too large for this save. Tell Claude and it can split it."
+      :c==="too_large"?"The backup is too large for this save. Remove a few large files and try again."
       :(c==="unavailable"||c==="not_granted"||c==="capability_disabled"||c==="capability_removed")?"Saving files isn't available in this view. Open the log in a browser tab and try again."
       :"Backup failed: "+((err&&err.message)||"unknown error")+". Nothing in your log was changed.";
   }
@@ -4570,7 +4718,7 @@ async function start(){
   window.claude.use("downloads").then(function(d){S.dl=d;renderBackup()},function(){});
   window.claude.use("sample").then(async function(s){
     S.sample=s;if(!s)return;
-    $("#btn-review").hidden=false;
+    document.body.classList.add("hasai");$("#ai-rev").hidden=true;
     try{var lim=await s.limits();if(lim&&lim.images){S.canImages=true;S.imgMax=Math.max(1,Math.min(6,lim.images.maxCount||4))}}catch(e){}
   });
   var need=["days","settings","reports","meds","visits"];
@@ -4583,7 +4731,7 @@ async function start(){
   var fail=function(){clearTimeout(timer);status.textContent="Not connected";banner("Stored data could not be read. Close and reopen the page to try again.")};
   db.collection("days").onSnapshot(function(snap){
     var d={};snap.docs.forEach(function(doc){if(valid(doc.id))d[doc.id]=doc.data()});
-    S.days=d;renderDaily();got("days",snap.metadata);
+    S.days=d;renderDaily();renderBackup();got("days",snap.metadata);
   },fail);
   db.doc("settings/main").onSnapshot(function(snap){
     if(snap.exists){var v=snap.data();S.settings={unit:"kg",sex:(v.sex==="m"?"m":"f"),goalKg:Number(v.goalKg)||null,heightCm:Number(v.heightCm)||null,protLo:Number(v.protLo)||1.6,protHi:Number(v.protHi)||2.2,protTol:v.protTol==null?5:Number(v.protTol),bodyFat:Number(v.bodyFat)||25,kcalLo:Number(v.kcalLo)||1800,kcalHi:Number(v.kcalHi)||2200,kcalOver:Number(v.kcalOver)||2400}}
@@ -4596,6 +4744,7 @@ async function start(){
   db.doc("private/insights").onSnapshot(function(snap){var d=snap.exists?snap.data():null;S.noticed=d&&Array.isArray(d.items)?d.items:[];renderNoticed()},function(){});
   db.doc("private/context").onSnapshot(function(snap){S.ctx=snap.exists?String(snap.data().text||""):"";var ta=$("#ctx-text");if(document.activeElement!==ta)ta.value=S.ctx},function(){});
   db.collection("treasure").onSnapshot(function(snap){var m={};snap.docs.forEach(function(doc){m[doc.id]=doc.data()});S.treasure=m;if(!$("#tab-treasure").hidden)renderTreasure()},function(){});
+  seedExamples();
   db.doc("private/shopping").onSnapshot(function(snap){S.mnShop=snap.exists?String(snap.data().text||""):"";var t=$("#mn-shop");if(t&&document.activeElement!==t)t.value=S.mnShop},function(){});
   db.doc("private/menuprefs").onSnapshot(function(snap){S.mnKitchen=snap.exists?String(snap.data().text||""):"";var ta=$("#mn-kitchen");if(ta&&document.activeElement!==ta)ta.value=S.mnKitchen},function(){});
   db.doc("private/menus").onSnapshot(function(snap){var d=snap.exists?snap.data():null;S.menus=d&&d.plans&&typeof d.plans==="object"?d.plans:{};if(!$("#tab-menu").hidden)renderMenu();try{renderDay()}catch(e){}},function(){});
@@ -4613,8 +4762,36 @@ async function start(){
   });
 }
 /* treasures */
+/* Example notes, added once. They are ordinary treasures: edit or delete them freely. */
+var TR_EXAMPLES=[{"id": "example-ethan-evans", "n": 3, "title": "Amazon VP: Questions On Corporate Politics But They Get Increasingly Darker | Ethan Evans (Ryan Peterman)", "url": "https://www.youtube.com/watch?v=KhjhRRz3VJw", "summary": ["Interpersonally warm, professionally firm: friendly, clear about what you want, never you vs. them.", "Pre-plan a few key phrases; delivery and timing matter (Tue or Wed, not right after a crisis or on a Friday).", "Describe consequences, don't threaten; with leverage you can stay soft in your wording.", "Promotion: line up champions six months ahead, ask 6 or 7 people to get 4, and ask for advice, not feedback.", "Never mutiny alone; if you're being managed out, ask for the deal early, before a PIP.", "Solve problems for your boss; your relationships are what actually control your progress."], "body": "From Ethan Evans (former Amazon VP), second podcast appearance. Quotes are lightly cleaned from the transcript. \"Ryan\" is the host's name in the examples, so swap in the real name.\n\n0. Principles first\n\nInterpersonally warm, professionally firm: Be friendly and unagitated, and be clear about what you want. Never make it you vs. them.\n\nPre-plan your phrase: Most of these conversations are on the calendar or predictable. Memorize a few key phrases, not a speech.\n\nDelivery matters: The same line works with a warm smile and fails with a cold tone.\n\nTiming matters: Raise it Tuesday or Wednesday, not right after a crisis or on a Friday.\n\nHave leverage and be okay leaving: A long lever means you can be soft in your wording.\n\nDescribe consequences, don't threaten:\n\n\"I wish it wasn't that way, but that's just how it is.\"\n\n1. Signal your career matters (promotion ask)\n\n\"My career is very important to me. I need to understand how important it is to Amazon, because if it's not as important to Amazon as it is to me, I need to think about that.\"\n\nHow to deliver it: with a warm smile, and add \"of course I'm going to have to think about what that means for me.\" Don't personalize it (\"if it's not important to you\" sounds like extortion).\n\nSimple ask version: \"How can you help me get to the next level?\"\n\n2. Ask for more scope when a reorg may be coming\n\n\"If we have an org change and there's an opening, I just want you to know I'm ready to step up, I'm interested, and I will stand by you.\"\n\n\"I want to grow, and I will do whatever you need in order to grow. Whatever's available, I will take it and do my utmost best on it.\"\n\nWhy it works: it makes you the most reliable choice, not necessarily the best one.\n\n3. Force a decision or move teams\n\nUsing a competing offer:\n\n\"I have an offer from this SVP. You know that if I give my word to that guy, I have to go. I really want this other role. You've told me no on this several times. What do you want me to do?\"\n\nBusiness case, no mention of your manager:\n\n\"I was looking at this other role, and I think I could do so much more for you in the org over here because of A, B, and C.\"\n\nBlame-free version:\n\n\"I'm not compatible with our leader. Maybe it's him, maybe it's me. I'm not here to throw your manager under the bus. I'm just here to tell you I need a change.\"\n\n4. A bad manager (the \"mutiny\" scenario)\n\nNever go alone. First sanity-check with coworkers: \"I'm really struggling with our boss in this area. Are you having that problem?\" Then go to the skip level together or in sequence:\n\n\"I know that my saying the boss is a weak link is uncomfortable and difficult for you, but these three people are all willing to share similar stories. Would you consider at least talking to them?\"\n\n5. A side project your boss doubts\n\n\"If you're telling me I can't spend basically 1% of my resources on this thing I believe in, we have another discussion to have, because you're micromanaging me.\"\n\n6. A manager under you is empire building (manager's script)\n\nDo it privately: \"Let's talk for a minute about why you really want these people. Let's both be honest that you're empire building. I get that you're trying to get to a goal, but this is a bridge too far. How are we going to get you there by some defendable path?\"\n\n7. A manager with no backbone (weekend work example)\n\n\"There seems to be a pattern where we keep getting asked to do weekend work. I would love to help you push back on that. I can give you some of the data, but I also have to be clear with you that my family is very important to me, and I can't keep working weekends.\"\n\n\"I don't want to see you in that position. How can we plan to push back next time?\"\n\nNote: he admitted this one was less polished and slightly more threatening than his others. Do it days after the crunch, not during it.\n\n8. A problem person in another org\n\n\"I know they're a valuable member to you and your team, but unfortunately our team is really struggling with them, and I'd like to make a change. Option one, you can find a new interface person for us. Option two, we're going to have to distance ourselves, and that's going to create a lot of friction between our orgs that will take both of our time. I don't want to take your time, but I have to, to protect my people. What would you do if people on your team were ready to leave?\"\n\nSofter first step: \"We're willing to give you this value without all this pain. Is there a better way?\"\n\n9. Defending your org from a takeover\n\nDelay:\n\n\"Reorgs cause a six-month hit in productivity. We're killing it on [profitability / new customers]. We shouldn't even talk about this for six months.\"\n\nCounter with a welcome:\n\n\"It's really good that you're thinking about merging our orgs. Your org is going to be so great as a part of our org, and I promise I'll take care of you.\"\n\nMake yourself unattractive: list the unglamorous work you own. \"We run the [legacy] tax engine, and we get a lot of tickets, and it's going to have to be owned. Are you guys ready to take that on?\"\n\n10. Taking over another org\n\nBest (a real value story):\n\n\"This group puts out one release a year, I can get it to two. This group makes $100 million, I can get it to 200. And here's how.\"\n\nHis \"opening gambit\":\n\n\"I can't help but notice you're having a lot of trouble here. Is there anything I can do to help?\"\n\nLater, once it's going better: \"If it would really help you, we could just consolidate.\"\n\n11. You're being managed out (employee side)\n\nIf your manager starts hinting: expect \"I'm so sorry that you're not satisfied. Of course, I'm doing my utmost... I want you to be happy. If you're not, I'd like to discuss what changes we could make.\" That means they're open to a deal.\n\nAsk for severance:\n\n\"If we're discussing my moving on, I would hope you'd want to support my transition financially so that I can tell that story.\"\n\nThe story you'd tell the team:\n\n\"This just wasn't a fit for me, and I'm so excited to be moving on... I can't speak highly enough about how [manager] treated me through this whole process.\"\n\nGentler version (his improvised one):\n\n\"This is such a hard message. I have so many friends on this team, and I don't want them to think this is an unfair environment. Can you work with me so this is a graceful exit?\" Then: \"For it to feel good, I need enough security to get to my next thing. I know you don't want anyone to suffer.\"\n\nBuy time when feedback starts:\n\n\"I appreciate you're starting to give me performance feedback. I know we need to have this conversation. Honestly, this moment, I can't have it productively. Can we have it tomorrow morning?\"\n\nReality check from him: once you're on a formal PIP, you're most likely being fired. Ask for the deal early.\n\n12. You're managing someone out (manager side)\n\n\"I don't think we've gotten off to the best start here, and I'm wondering how you feel about it. Would you like to work on that? Or do you also see that problem, and you'd like my help finding some other option?\"\n\nAvoid the words \"fired\" and \"performance\" in that conversation, because of the legal risk called constructive termination.\n\nMoving someone instead: \"I see that you're struggling with [name]. I've seen him do well in other environments. Let me move him to this other place.\"\n\n13. Promotion feedback and champions\n\nYour manager emails peers or skips (his favorite):\n\n\"Ryan's going to be up for promotion in six months. Because your group is adjacent to ours, I'm going to need to ask you for feedback, so I'm letting you know that you've got six months to watch Ryan.\"\n\nYou do it yourself:\n\n\"I'm up for promotion, and I'm pretty sure my manager is going to ask you for feedback. What can we do over the next six months so that you're in a natural position to give it?\"\n\nAsk your manager for an intro:\n\n\"I have a guy who's coming up for promotion. He wants to come talk to you. Would you take a 15-minute meeting? We're going to need your feedback.\"\n\nFrame to a busy VP: \"I'm trying to do it right and talk to you six months in advance.\" Over-subscribe: ask 6 or 7 people to get 4 champions.\n\nAsk for advice, not feedback: \"What did you have to let go of? What did you have to learn? What do you see holding me back?\"\n\n14. Positive backchanneling\n\n\"Here's my idea. Is there anything you don't understand? Do you have any concerns?\"\n\nThe goal is to make the person feel consulted and heard, not to undermine anyone.\n\n15. One-liners to remember\n\n\"Solve problems for your boss.\"\n\n\"Never mutiny alone.\"\n\n\"Be the better storyteller.\"\n\n\"Do people want you in the room?\"\n\n\"Take it seriously that your relationships are what actually control your progress.\"\n\nNo promotion happens over the manager's objection: get your manager on board or get out from under them."}, {"id": "example-jill-bolte-taylor", "n": 2, "title": "Jill Bolte Taylor: Your 4 Brain Characters (Diary of a CEO)", "url": "https://www.youtube.com/watch?v=hQaN5w3YwtM", "summary": ["Your brain has 4 characters: 1 Left thinking (the doer), 2 Left emotion (past pain, alarms), 3 Right emotion (play, present), 4 Right thinking (peace, gratitude).", "Society runs almost only on Character 1, with 2 on autopilot. Balance is the goal, not getting rid of any part.", "90-second rule: an emotion's chemical wave passes in under 90 seconds. If it lasts longer, you're re-thinking the thought that restarts it.", "Don't fight your feelings. Feel them fully, thank them, and let them pass.", "Trauma is information, not a lifestyle. Hear it, thank it, then let Character 4 hold and soothe you.", "Brain care: sleep first, then real food (less sugar), movement, hydration, little alcohol, play and learning.", "Closing: your life is worth 30 seconds. Pause before you rush."], "body": "From Dr. Jill Bolte Taylor, Harvard-trained neuroanatomist, on The Diary of a CEO (Nov 2025, 1h36m). In 1996, at 37, a hemorrhage took out the left half of her brain; recovery took eight years. Quotes are lightly cleaned from the Apple Podcasts transcript.\n\nWhy I saved this: to practice it every day, not just remember it.\n\nHow to practice it:\n\nName your four characters. In this log, open 🧠 on the Daily page, then My four, and rename them.\n\nWhen something stings: tap 🧠 and run the huddle. Breathe, see who's talking, thank them, ask the others, and choose who drives.\n\nThe 90-second rule: feel it fully, but stop retelling the story, and the wave passes.\n\nEvery day: give your playful part some time, and let the calm, grateful part end the day.\n\nWatch for: the doer running nonstop, and old alarms reacting to the past instead of now.\n\n0. The big idea\n\nWe have four anatomically distinct parts of the brain. Each has its own skills, and together they show up as four personalities. You switch between them all day on automatic; the point is to choose on purpose.\n\n\"We can pick and choose who and how we want to be in any moment, when we know what our choices are.\"\n\nThe imbalance: Society values only the left thinking part, so the other three run unconsciously. That's where the burnout and the \"me, me, me\" comes from.\n\nNot anti-left-brain: She wants whole-brain living, not a right-brain takeover.\n\n1. What the stroke showed her\n\nAs the bleed grew, she drifted between hemispheres. In the right one there was no \"Jill\", no past, no future, only bliss and feeling as big as the universe. In the left one, she could plan, barely.\n\n911 didn't exist: Numbers live in the left brain. She matched the squiggles on her business card to the phone pad to call work, and could only make sounds when someone answered.\n\nAfter surgery she told her mother she was \"better\", meaning she still felt bright and alive.\n\n\"I did not die that day.\"\n\nShe now says she's glad it happened: it freed her from living by other people's expectations.\n\n2. The four characters\n\nCharacter 1, left thinking (she calls hers Helen): Logical, organized, detail- and rule-focused, the ego (\"I am Jill, this is where I live\"). The part that goes to work. Type A.\n\nCharacter 2, left emotion (hers is Abby): Holds pain from the past, trauma, cravings and addiction. Always scanning for a reason to react. It protects you, so be kind to it; it's rarely happy.\n\nCharacter 3, right emotion: Right here, right now. Playful, curious, sensory, young. Fun, but it doesn't think about consequences (the neighbor's pool at 3 a.m.).\n\nCharacter 4, right thinking: Wisdom, big picture, connection, peace, gratitude, awe. \"We are wired at the core of our being to feel peace.\"\n\nIn every relationship there are eight characters: your four and theirs.\n\n3. How to get to know yours\n\nObserve which character is talking: When am I organizing and controlling (1)? When do I want to growl at people (2)? When am I playing (3)? When do I feel calm and grateful (4)? Notice how each one feels in your body.\n\nGive them names. With practice you can switch in an instant.\n\nRight-brain moments are things like a massage where you go \"fuzzy\", the gym when you're just in your body, or feeling water on your skin.\n\nBeing vs. doing: The left brain is the push; the right brain is the pause. We're biological, not machines, so we need both.\n\nIf you rarely play: Give yourself more play. She had ER doctors hopscotch on a chalk grid outside the ER, and their glee came back for a moment.\n\nShoot hoops for 20 minutes even when Character 1 says there's no time. Character 3 refuels you and you come back more creative.\n\n4. The glasses demo\n\nShe had Steven wear blacked-out glasses and flip open one side at a time. Light from the outer field of one eye goes mainly to the opposite hemisphere.\n\nLeft hemisphere open: he felt focused, in host mode.\n\nRight hemisphere open: after about 20 seconds he felt like he was \"laying low in a sun lounger\".\n\nShe cites work at Harvard (Fredric Schiffer, Martin Teicher) using similar glasses. Treat it as a fun experiment rather than proven science.\n\n5. The 90-second rule\n\nWe do three things: think thoughts, feel emotions, and run body loops in response. Just observed, an emotion moves through like a reflex in under 90 seconds.\n\n\"If you simply observe it, it will loop right through, just like a muscle reflex.\"\n\nWhy it lasts longer: You keep re-thinking the thought, which restarts the emotion and the body response.\n\nHer twist: She doesn't try to stop feelings. She enjoys them, even anger and grief.\n\n\"I celebrate the fact that I'm capable of anger.\"\n\n\"I don't want to be a robot. I want to be a whole human with a whole brain.\"\n\n6. Healing trauma\n\nYou can't get rid of it, and that isn't the goal. Trauma is real, it's yours, and everyone has some.\n\n\"The trauma is supposed to be information. We get in trouble when we turn it into a lifestyle.\"\n\nThe more you run a circuit, the stronger and more automatic it gets, just like working nonstop strengthens Character 1.\n\nUse it, then check: Flinching from someone who looks like the person who hurt you is an appropriate response. Then open up with curiosity: \"You look like them, but you're not them. Who are you?\"\n\nHow she heals it: Acknowledge it, value it, thank it, then move your energy into the other parts. Let Character 4 soothe and hold you.\n\nWhat Character 4 says to it:\n\n\"You're loved, you're okay. Thank you for this information.\"\n\nTrauma needs to be heard and held; then it can turn into fuel, such as advocating for others.\n\n7. A healthy brain\n\nSleep is number one: The brain's cells eat and make waste all day, and sleep is when the cleanup happens.\n\nFood: Fresh fruit and vegetables, fewer preservatives and pesticides, less sugar. She keeps dark chocolate.\n\nMove: You're an organism, not a brain being carried around. Find a song that makes your body move (hers is disco: \"Hot Stuff\").\n\nHydrate, but don't overdo it.\n\nLearn: Character 1 learns the details (how to hold the racket), then practice hands it to Character 3 and it becomes fun. Her example is tennis.\n\nAlcohol: dehydrates and damages cells.\n\nCravings: Feeling behind on social media puts you in Character 2, where poor choices come from.\n\n\"Take responsibility for the energy you bring into a room.\"\n\n8. One-liners to remember\n\n\"Your life is worth 30 seconds.\"\n\n\"Are you being or are you doing?\"\n\n\"Joy lives in the present moment.\"\n\n\"Our number one job is to love one another.\"\n\nWhen life doesn't turn out as hoped: \"That option wasn't for me. Next.\""}, {"id": "example-david-eagleman", "n": 1, "title": "David Eagleman: why we dream — Diary of a CEO", "url": "https://www.youtube.com/watch?v=m-nnyNZ0TQ0", "summary": ["Why we dream, his theory: vision is the only sense that goes offline at night, so every 90 minutes the brain fires activity into the visual cortex to stop the other senses taking over the space.", "The evidence is good: a blindfold starts the takeover in 60 minutes, and across 25 primate species more adaptable brains get more dream sleep.", "He also says dreams are meaningless. That part is his opinion, not his research. See section 3.", "The Ulysses contract: willpower fails because a different you is in charge later. Set things up now so future you can't slip.", "Keep other people in your life. Nothing is as hard for the brain, or as good for it.", "With AI: hand over the busywork, keep the hard thinking, and ask it why your idea is wrong."], "body": "Why I saved this: it shows how to argue with a source instead of just copying it down. It is also useful if you log dreams with the 💭 tag in the diary.\n\nDr. David Eagleman, neuroscientist at Stanford, on The Diary of a CEO with Steven Bartlett. This is a shortened version of a longer note.\n\n1. Why we dream: the theory\n\nBrain territory goes to whoever uses it. Go blind, and the visual cortex gets taken over by hearing and touch.\n\nAt night you can still hear and feel. Only vision goes offline, for about eight hours, every night. So his theory is that every 90 minutes an old part of the midbrain fires random activity into the visual system, just to hold the territory.\n\nThe dream is a by-product. The brain is a storyteller, and it builds a story out of whatever it is given.\n\n2. The evidence\n\nThe 60-minute experiment: Colleagues at Harvard blindfolded people with normal sight. Within an hour, the visual cortex had started responding to sound and touch.\n\nAcross species: His lab compared 25 primate species. The more adaptable the brain, the more dream sleep it gets.\n\nAcross a lifetime: Infants spend about half their sleep dreaming. It falls with age, as adaptability falls.\n\n3. Where I'd argue with him\n\nHe says a dream is like opening a random book to a random sentence: any meaning is something you added.\n\nWhere he's right: Nobody is sending you a message, and a dream doesn't predict anything.\n\nWhere his own theory disagrees: He also says the brain builds the story from the connections that are still \"hot from the day\". So the noise is random, but the story isn't.\n\nA dream isn't a message. It's closer to a readout of what was already on your mind.\n\n4. The Ulysses contract\n\nYou are not one person. He calls the brain a parliament, where different parties are in charge at different times. The you who makes the promise is not the you who has to keep it.\n\nSo don't rely on willpower. Change the setup while you're thinking clearly. The first step isn't \"resist the drink\", it's clearing the alcohol out of the house.\n\n5. Other people are the best brain exercise\n\nSome nuns in a long-running study had full Alzheimer's damage at autopsy but had shown no symptoms. They had stayed busy with chores, games and arguments with each other until the end.\n\n\"Nothing is as hard for the brain as other people.\"\n\n6. Good friction and bad friction\n\nBad friction is busywork, like copying a spreadsheet. Hand it to AI without guilt.\n\nGood friction is the thinking itself: what's the right approach here? If you hand that over, you lose the learning.\n\nHis habit: propose an idea, then ask AI for the pros and cons and why it might be wrong.\n\n7. What applies to you\n\nThis is the part your own AI should write, using what you've logged. For example: which 💭 dreams came after which kind of day, and one Ulysses contract you could set up this week.\n\n8. How much to trust this\n\nStrong: the theory of why we dream. It's his own lab's work, and several kinds of evidence point the same way.\n\nOpinion: that dreams mean nothing. He calls it \"my own suspicion\".\n\nInterests: he has a book coming on the Ulysses contract, which also gets a lot of airtime. The show runs sponsor ads.\n\nThe title: the episode is called \"Can't Remember Your Dreams? Your Brain May Be Warning You!\" He never says that. Don't trust a title."}];
+async function seedExamples(){
+  try{
+    if(document.body.classList.contains("ro"))return;
+    var f=await S.db.doc("private/examples").get();if(f.exists)return;
+    await S.db.doc("private/examples").set({added:today()});
+    for(var i=0;i<TR_EXAMPLES.length;i++){var x=TR_EXAMPLES[i];
+      await S.db.doc("treasure/"+x.id).set({type:"vidpod",title:x.title,url:x.url,body:x.body,summary:x.summary,files:[],daily:false,doOn:"",pinned:false,hidden:false,done:{},example:true,created:x.n})}
+  }catch(e){}
+}
+var TR_NOTE_PROMPT='Turn the text at the end into a note for someone\'s personal treasure box: something they can practise and come back to, not a recap.\n\nHow to write it:\n1. Work out why it is worth saving. Open the note with "Why I saved this:" in one or two sentences, then one line on who is speaking, where, and when if known.\n2. Break the ideas into numbered sections, most useful first. Each section title is a line of its own like "1. The 90-second rule".\n3. Keep the practical parts: what to do daily, what to do when something goes wrong, exact phrases to say. Give each a short label, then a colon.\n4. Keep the best lines as short quotes, each in its own paragraph and in quotation marks. Copy them exactly. Never invent a quote, a number or a study.\n5. End with "What applies to you" (only what the text supports; if you know nothing about the reader, ask them two questions to answer) and "How much to trust this": what is well established, what is opinion, what the speaker sells or gains, and where the title oversells.\n6. Explain ideas in your own words and keep quotes brief. Plain, short sentences. Same language as the text.\n\nIf you were given only a link and cannot open it, say so and ask for the transcript instead of guessing.\n\nReply with only JSON: {"title": speaker and topic, under 14 words, "type": one of "vidpod","podcast","video","link","quote","note", "summary": [3 to 7 one-sentence key points the reader can act on], "body": the full note as plain text, no markdown, with \\n\\n between paragraphs and around every section title, under 12000 characters}. Inside strings, write quotation marks as \u201c and \u201d.\n\nText:\n\n';
+$("#ai-tr-open").addEventListener("click",function(){aiToggle("tr")});
+$("#ai-tr-copy").addEventListener("click",function(){
+  var text=$("#tr-text").value.trim(),m=$("#ai-tr-msg");
+  if(!text){aiErr(m,"Paste the transcript or text in the box above first.");$("#tr-text").focus();return}
+  aiCopy(TR_NOTE_PROMPT+text+AI_BLOCK,m,"Copied. Paste it into your AI, then paste the answer below.");aiToggle("tr",true);
+});
+$("#ai-tr-fill").addEventListener("click",function(){
+  var m=$("#ai-tr-msg"),r=aiParse($("#ai-tr-text").value);
+  if(!r||Array.isArray(r)||!(r.body||r.summary)){aiErr(m,AI_BAD);return}
+  var url=trUrl($("#tr-text").value);
+  $("#tr-text").value=(url?url+"\n":"")+String(r.body||"");
+  S.trSum=(Array.isArray(r.summary)?r.summary:[]).slice(0,8).map(function(p){return String(p).slice(0,400)});
+  if(r.title)$("#tr-title").value=String(r.title).slice(0,120);
+  $("#tr-type").value=TRT[r.type]?r.type:"note";
+  $("#ai-tr-text").value="";aiToggle("tr",false);m.className="msg";m.textContent="Note filled in. Check it, then press Save.";
+});
 var TRT={video:["▶️","Video"],podcast:["🎧","Podcast"],vidpod:["▶️🎧","Video + Podcast"],quote:["🪶","Quote"],link:["🔗","Link"],note:["📝","Note"],image:["🖼️","Picture"],file:["📄","File"]};
-var TR_PROMPT='The user saved the text below in their personal treasure box. First work out why they saved it and what they want to do with it: usually to practise it and let it guide her daily life (habits, mindset, health, work, relationships), sometimes to follow along (an exercise video) or simply to keep a line they love. Write the summary to serve that purpose: for ideas she wants to live by, make the points practical (what to do daily, what to do when something goes wrong, a line to say to themselves), not just a recap of what was said. Return only JSON: {"title": a short title under 10 words, "summary": an array of 3 to 7 points, each one short sentence, "type": one of "podcast","video","note","quote","link"}. Write in the same language as the text (Chinese or English, or mixed if the text is mixed). Text:\n\n';
+var TR_PROMPT='The user saved the text below in their personal treasure box. First work out why they saved it and what they want to do with it: usually to practise it and let it guide their daily life (habits, mindset, health, work, relationships), sometimes to follow along (an exercise video) or simply to keep a line they love. Write the summary to serve that purpose: for ideas they want to live by, make the points practical (what to do daily, what to do when something goes wrong, a line to say to themselves), not just a recap of what was said. Return only JSON: {"title": a short title under 10 words, "summary": an array of 3 to 7 points, each one short sentence, "type": one of "podcast","video","note","quote","link"}. Write in the same language as the text (Chinese or English, or mixed if the text is mixed). Text:\n\n';
 function trUrl(t){var m=String(t||"").match(/https?:\/\/[^\s<>"']+/i);return m?m[0].replace(/[).,，。]+$/,""):""}
 function trGuess(text,url){
   if(url){if(/youtube\.com|youtu\.be|bilibili\.com|vimeo\.com/i.test(url))return "video";if(/spotify\.com\/(episode|show)|podcasts\.apple\.com|xiaoyuzhoufm|podcast/i.test(url))return "podcast";return "link"}
@@ -4628,7 +4805,7 @@ function trCard(id,x,todayMode){
   var body=x.type==="quote"?'<blockquote class="trq">'+esc(x.body||x.title||"").replace(/\n/g,"<br>")+"</blockquote>":
     (sum.length?'<ul class="trsum">'+sum.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+"</ul>":"")+(x.body&&x.type!=="quote"&&(sum.length||x.body.length>420)?'<button type="button" class="trmore" data-tact="open">Open full notes ⤢</button>':"")+(x.body&&!sum.length?'<div class="trbody">'+esc(x.body.length>420?x.body.slice(0,420)+"…":x.body).replace(/\n/g,"<br>")+"</div>":"");
   body=trFilesHtml(x.files,"card")+body;
-  var meta=[];if(x.daily)meta.push("every day");if(x.doOn)meta.push("do on "+fmt(x.doOn));if(x.hidden)meta.push("🔒 hidden");
+  var meta=[];if(x.example)meta.push("example");if(x.daily)meta.push("every day");if(x.doOn)meta.push("do on "+fmt(x.doOn));if(x.hidden)meta.push("🔒 hidden");
   return '<article class="trc tr-'+esc(x.type||"note")+(x.pinned?" pin":"")+(x.hidden?" hid":"")+'" data-tid="'+esc(id)+'">'+
     '<div class="trtop">'+(todayMode?'<button type="button" class="trdone'+(done?" on":"")+'" data-tact="done" aria-label="'+(done?"Mark not done today":"Mark done today")+'">'+(done?"✓":"")+"</button>":"")+'<span class="trtype">'+t[0]+" "+t[1]+"</span>"+(meta.length?'<span class="trmeta">'+meta.join(" · ")+"</span>":"")+
     '<span class="tract"><button type="button" data-tact="pin" title="'+(x.pinned?"Unpin":"Pin to top")+'" aria-label="Pin">'+(x.pinned?"★":"☆")+'</button><button type="button" data-tact="open" title="Open" aria-label="Open">⤢</button><button type="button" data-tact="hide" title="'+(x.hidden?"Unhide":"Hide")+'" aria-label="'+(x.hidden?"Unhide":"Hide")+'">'+(x.hidden?"👁":"🙈")+'</button><button type="button" data-tact="edit" aria-label="Edit">✎</button><button type="button" data-tact="del" aria-label="Delete">✕</button></span></div>'+
@@ -4831,7 +5008,7 @@ function brApplyNames(){BRN.forEach(function(c){c.n=S.brNames[c.k]||c.n})}
 function brT(h){return h.replace(/\{(coin|mom|nai|tomo)\}/g,function(_,k){return esc(S.brNames[k]||k)})}
 function brC(k){return BRN.filter(function(c){return c.k===k})[0]}
 var BRPB=[
- {id:"boss",t:"My boss is upset with me",z:"老板生气了 / I made a mistake at work",who:["mom","coin"],s:[
+ {id:"boss",t:"My boss is upset with me",z:"I made a mistake at work",who:["mom","coin"],s:[
   ["In the room","Don’t answer from {mom} (defending) or rushed {coin} (over-explaining). Breathe out slowly, nod, and buy a little time:"],
   ["","“You’re right to flag this. Let me look at exactly what happened and come back to you by [time] with a fix.”"],
   ["90 seconds","Step away: restroom, refill water. Feel the heat in your body, but don’t replay the conversation. If you stop feeding it, it passes in under 90 seconds."],
@@ -4840,30 +5017,30 @@ var BRPB=[
   ["{coin} drives","Three bullets: what happened → the fix → what changes so it doesn’t happen again."],
   ["Go back","“Here’s what happened, here’s the fix, and here’s what I’m changing so it won’t happen again.” Warm voice, firm substance."],
   ["After work","Let {nai} refuel: move, rest, a bath. Don’t let {coin} replay it at night."]]},
- {id:"reject",t:"A rejection, or silence",z:"被拒 / no reply",who:["mom"],s:[
+ {id:"reject",t:"A rejection, or silence",z:"no reply",who:["mom"],s:[
   ["90 seconds","Feel the drop. Don’t write the story (“nobody wants me”)."],
   ["Thank {mom}","“Thank you for wanting me safe.” Then her line: “That option wasn’t for me. Next.”"],
   ["{tomo}","One no is information, not a verdict."],
   ["{coin}","Reply graciously, ask for feedback, and put one new thing out."]]},
- {id:"crave",t:"A craving you did not plan",z:"嘴馋 / emotional eating",who:["mom"],s:[
+ {id:"crave",t:"A craving you did not plan",z:"emotional eating",who:["mom"],s:[
   ["Notice","Hunger or {mom}? Hunger is in the stomach and can wait 20 minutes. A craving is urgent and specific. Cravings live with {mom}."],
   ["90 seconds","Set the timer and let the wave pass."],
   ["{nai}","Change state: brush your teeth, warm tea, a bath, step outside."],
   ["{coin}","Truly hungry? Eat something with protein in it, sitting down."]]},
- {id:"night",t:"Can’t stop overthinking at night",z:"睡前想太多",who:["coin","mom"],s:[
+ {id:"night",t:"Can’t stop overthinking at night",z:"racing thoughts at bedtime",who:["coin","mom"],s:[
   ["Park it","{coin} writes the worry and one next step for tomorrow. Close the notebook."],
   ["{tomo}","Long, slow exhales. Three things that went okay today."],
   ["Remember","Sleep is when the brain cleans itself. Tomorrow’s {coin} will be sharper."]]},
- {id:"stuck",t:"Stuck, can’t start",z:"拖延 / no motivation",who:["mom","tomo"],s:[
+ {id:"stuck",t:"Stuck, can’t start",z:"no motivation",who:["mom","tomo"],s:[
   ["{nai} first","Two minutes of something fun to get the body moving: one song, a stretch."],
   ["{coin}","Make the step tiny: open the file, write one sentence. Set 25 minutes."],
   ["Still torn?","Roll the 🎲."]]},
- {id:"compare",t:"Feeling behind others",z:"刷手机比较 / comparison",who:["mom"],s:[
+ {id:"compare",t:"Feeling behind others",z:"comparison",who:["mom"],s:[
   ["Notice","Feeling behind is {mom}. It’s where poor choices come from."],
   ["Close the app","Not forever, just now."],
   ["{tomo}","What am I grateful for in my own life today?"],
   ["{nai}","Do something that’s yours: cook, walk, make something."]]},
- {id:"talk",t:"A hard talk with someone close",z:"和家人/朋友的冲突",who:["mom"],s:[
+ {id:"talk",t:"A hard talk with someone close",z:"conflict with family or friends",who:["mom"],s:[
   ["Before","Who do I want to show up? Usually {tomo}, with {coin}."],
   ["Notice theirs","If their alarm part is talking, don’t answer with yours."],
   ["Pause","“I want to get this right. Can we take five minutes?”"],
@@ -4930,8 +5107,8 @@ function brFour(){
     '<p class="brsrc">Based on Dr. Jill Bolte Taylor (Diary of a CEO, and her book <i>Whole Brain Living</i>, where the huddle is Breathe, Recognize, Appreciate, Inquire, Navigate). The four parts are a helpful simplification of how the brain works, not a strict map.</p>';
 }
 var BEDSTEPS=["Breathe","Set it down","{mom}’s facts","Good things","Rest"];
-var SAFEF=[["runway","💰 还能撑多久","例如：存款可以支撑 __ 个月的生活开支"],["progress","💼 进展","例如：正在进行的事、谁在帮忙、预计什么时候有结果"],["record","🏆 我过去的记录","例如：我做成过的事。每次跌倒我都站起来了"],["planB","🛟 最坏情况的 B 计划","例如：如果到 __ 月还没有结果，我会……"]];
-var BEDLINES=["{mom}，今天辛苦了。你现在很安全。","今天已经结束了。剩下的交给明天。","明天的事，{coin} 会处理。今晚，你只需要休息。","{tomo} 一直都在。现在可以放下了。"];
+var SAFEF=[["runway","💰 How long I can manage","e.g. my savings cover __ months of living costs"],["progress","💼 What is moving","e.g. what is in progress, who is helping, when I expect news"],["record","🏆 My track record","e.g. things I have pulled off, and times I got back up"],["planB","🛟 Plan B for the worst case","e.g. if nothing has changed by __, I will…"]];
+var BEDLINES=["{mom}, today was a lot. You are safe now.","Today is over. The rest belongs to tomorrow.","{coin} will handle tomorrow. Tonight you only need to rest.","{tomo} is here. You can put it down now."];
 var BEDFLOW={mom:["breathe","setdown","facts","good","rest"],coin:["park","close","good","breathe","rest"],nai:["last","good","breathe","rest"]};
 var BEDNAME={breathe:"Breathe",setdown:"Set it down",facts:"{mom}’s facts",park:"Park ideas",close:"Clock out",last:"Last one",good:"Good things",rest:"Rest"};
 function bedNav(st){return 'data-bbgo="'+st+'"'}
@@ -4963,9 +5140,9 @@ function brBed(){
         '<div class="brnav">'+back+''+(filled?'<button type="button" class="quiet" data-bsafecancel>Cancel</button>':"")+'<button type="button" class="primary" data-bsafesave>Save card</button></div>';
     }else{
       h+='<div class="brq">Show {mom} the facts</div><p class="brtip">Hand on your chest. First tell her she’s not wrong, then show her the evidence, slowly.</p>'+
-        '<div class="brsay" style="--bh:12"><span class="bre">🐣</span><p>“{mom}，我知道你在担心。谢谢你一直帮我盯着。我们一起看看事实。”</p></div>'+
+        '<div class="brsay" style="--bh:12"><span class="bre">🐣</span><p>“{mom}, I know you are worried. Thank you for keeping watch. Let’s look at the facts together.”</p></div>'+
         SAFEF.filter(function(f){return (sf[f[0]]||"").trim()}).map(function(f){return '<div class="safecard"><b>'+f[1]+"</b><p>"+esc(sf[f[0]]).replace(/\n/g,"<br>")+"</p></div>"}).join("")+
-        '<div class="brsay" style="--bh:150"><span class="bre">🌿</span><p>“这些都是真的。最坏的想象只是预测，不是事实。今晚不用你守着，明天 {coin} 会和你一起看。”</p></div>'+
+        '<div class="brsay" style="--bh:150"><span class="bre">🌿</span><p>“All of this is true. The worst case is a prediction, not a fact. You don’t have to keep watch tonight. {coin} will look at it with you tomorrow.”</p></div>'+
         '<div class="safeupd">'+(sf.updated?"Last updated "+fmt(sf.updated)+" · ":"")+'<button type="button" class="linkbtn" data-bsafeedit>✎ Update card</button></div>'+
         '<div class="brnav">'+back+'<button type="button" class="primary" '+bedNav(nxt)+'>Next ›</button></div>';
     }
@@ -4975,12 +5152,12 @@ function brBed(){
       '<div class="brnav">'+back+(bd.ideasSaved?'<span class="msg">Parked in your reminders ✓</span>':'<button type="button" class="quiet" data-bbideas>Park in reminders</button>')+'<button type="button" class="primary" '+bedNav(nxt)+'>Next ›</button></div>';
   }else if(key==="close"){
     h+='<div class="brq">Clock out 🔑</div>'+
-      '<div class="brsay" style="--bh:210"><span class="bre">📋</span><p>“{coin}，今天干得漂亮。点子都记下来了，一个都不会丢。明天一早，整天都是你的时间。现在下班吧。”</p></div>'+
+      '<div class="brsay" style="--bh:210"><span class="bre">📋</span><p>“{coin}, great work today. The ideas are written down and none will be lost. Tomorrow is all yours. Time to clock out.”</p></div>'+
       '<div class="bedrest"><p>✓ Finish the episode you’re on. Don’t start a new one.</p><p>✓ The last 30 minutes belong to {nai} and {tomo}: a bath, a foot soak, soft music. No learning content.</p><p>✓ Screens down, or audio only.</p></div>'+
       '<div class="brnav">'+back+'<button type="button" class="primary" '+bedNav(nxt)+'>Next ›</button></div>';
   }else if(key==="last"){
     h+='<div class="brq">The last one</div>'+
-      '<div class="brsay" style="--bh:42"><span class="bre">🎈</span><p>“{nai}，时间是你的，没有人会再拿走。明天醒来，一整天还是你的。今晚不用一次过完。”</p></div>'+
+      '<div class="brsay" style="--bh:42"><span class="bre">🎈</span><p>“{nai}, your time is yours and nobody is taking it away. There will be more tomorrow. You don’t have to use it all tonight.”</p></div>'+
       '<div class="bedrest"><p>✓ Finish what you’re on, then stop. Tomorrow it’ll still be there.</p><p>✓ Swap the screen for something cosy: a bath, soft music, something warm to drink.</p></div>'+
       '<div class="brnav">'+back+'<button type="button" class="primary" '+bedNav(nxt)+'>Next ›</button></div>';
   }else if(key==="good"){
@@ -4996,7 +5173,7 @@ function brBed(){
 function renderBr(){
   var b=S.br,tabs=[["now","Huddle now"],["bed","🌙 Bedtime"],["books","Playbooks"],["four","My four"]];
   brApplyNames();
-  $("#br-panel").innerHTML=brT('<div class="brtop"><div><h2>🧠 Brain huddle <span>大脑开会</span></h2><div class="sub">{coin} · {mom} · {nai} · {tomo}. Who should drive right now?</div></div><button type="button" class="quiet brx" data-bclose aria-label="Close">✕</button></div>'+
+  $("#br-panel").innerHTML=brT('<div class="brtop"><div><h2>🧠 Brain huddle</h2><div class="sub">{coin} · {mom} · {nai} · {tomo}. Who should drive right now?</div></div><button type="button" class="quiet brx" data-bclose aria-label="Close">✕</button></div>'+
     '<div class="brtabs">'+tabs.map(function(t){return '<button type="button" data-btab="'+t[0]+'"'+(b.tab===t[0]?' class="on"':"")+">"+t[1]+"</button>"}).join("")+"</div>"+
     '<div class="brbody">'+(b.tab==="now"?brNow():b.tab==="bed"?brBed():b.tab==="books"?brBooks():brFour())+"</div>");
 }
@@ -5016,7 +5193,7 @@ $("#br").addEventListener("click",function(e){
   if(x=t.closest("[data-bbgo]")){brStop();b.bstep=+x.dataset.bbgo;renderBr();$("#br-panel").scrollTop=0;return}
   if(x=t.closest("[data-bbline]")){b.bline=Math.min(BEDLINES.length,(b.bline||1)+1);renderBr();return}
   if(x=t.closest("[data-bbrem]")){var bd=b.bed,txt=(bd.next||"").trim()||(bd.worry||"").trim();if(!txt)return;S.rem=(S.rem||[]).concat([{id:uid(),text:("🌙 "+txt).slice(0,200),done:false,created:Date.now()}]);remSave();try{renderRem()}catch(e){}bd.remSaved=true;renderBr();return}
-  if(x=t.closest("[data-bbdiary]")){var g=b.bed,items=[g.g1,g.g2,g.g3].map(function(v){return (v||"").trim()}).filter(Boolean);if(!items.length)return;var d=today();dyFlush();var cur=S.diary[d]&&S.diary[d].text||"";dySave(d,(cur?cur.replace(/\s+$/,"")+"\n":"")+"🙏 睡前三件好事："+items.join("；"));if(S.ddate===d&&document.activeElement!==$("#dy-text"))renderDiary(false,true);g.diarySaved=true;renderBr();return}
+  if(x=t.closest("[data-bbdiary]")){var g=b.bed,items=[g.g1,g.g2,g.g3].map(function(v){return (v||"").trim()}).filter(Boolean);if(!items.length)return;var d=today();dyFlush();var cur=S.diary[d]&&S.diary[d].text||"";dySave(d,(cur?cur.replace(/\s+$/,"")+"\n":"")+"🙏 Three good things: "+items.join("; "));if(S.ddate===d&&document.activeElement!==$("#dy-text"))renderDiary(false,true);g.diarySaved=true;renderBr();return}
   if(t.closest("[data-bbnight]")){brClose();return}
   if(x=t.closest("[data-bbwho]")){brStop();b.bwho=x.dataset.bbwho||"";b.bstep=0;renderBr();$("#br-panel").scrollTop=0;return}
   if(t.closest("[data-bbideas]")){var lines=(b.bed.ideas||"").split(/\n+/).map(function(v){return v.replace(/^[\s•\-*]+/,"").trim()}).filter(Boolean);if(!lines.length)return;S.rem=(S.rem||[]).concat(lines.map(function(v){return {id:uid(),text:("💡 "+v).slice(0,200),done:false,created:Date.now()}}));remSave();try{renderRem()}catch(e){}b.bed.ideasSaved=true;renderBr();return}
@@ -5048,12 +5225,12 @@ start();
 (function(){
   var fab=document.getElementById("dice-fab"),pop=document.getElementById("dice-pop"),die=document.getElementById("die"),res=document.getElementById("dice-res"),q=document.getElementById("dice-q"),busy=false;
   var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-  var YES=["宇宙说 yes，去吧！","别想了，现在就做。","Go go go 🏃‍♀️","做！做完会谢谢自己。","天意如此，冲。","Yes. 小胜利 +1 🏆"],NO=["不做，今天放过自己。","Skip it，省下来的力气留给别的。","天意说 no，心安理得。","不做。躺平也是一种选择 😌","Nope. 下次再说。","不做，去晒太阳吧 ☀️"];
+  var YES=["The universe says yes. Go!","Stop thinking, do it now.","Go go go 🏃‍♀️","Do it. You’ll thank yourself later.","It’s a sign. Go for it.","Yes. Small win +1 🏆"],NO=["Skip it. Go easy on yourself today.","Skip it and save the energy for something else.","The universe says no. Guilt-free.","No. Resting is a choice too 😌","Nope. Maybe next time.","Skip it and get some sun ☀️"];
   function rnd(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
   function face(n){var c=die.children;for(var i=0;i<9;i++)c[i].className=PIPS[n].indexOf(i)>=0?"on":""}
   function confetti(set){for(var i=0;i<10;i++){var e=document.createElement("span");e.className="dconf";e.textContent=set[rnd(set.length)];e.style.setProperty("--dx",(rnd(240)-120)+"px");e.style.setProperty("--dy",(-30-rnd(90))+"px");e.style.setProperty("--dr",(rnd(120)-60)+"deg");pop.appendChild(e);setTimeout(function(x){x.remove()},950,e)}}
   var round=[];
-  function tally(){var h="";for(var k=0;k<3;k++){var v=round[k];h+='<span class="dt'+(v==null?"":v?" y":" n")+'">'+(v==null?k+1:v?"做":"不做")+"</span>"}document.getElementById("dice-tally").innerHTML=h}
+  function tally(){var h="";for(var k=0;k<3;k++){var v=round[k];h+='<span class="dt'+(v==null?"":v?" y":" n")+'">'+(v==null?k+1:v?"Yes":"No")+"</span>"}document.getElementById("dice-tally").innerHTML=h}
   function roll(){
     if(busy)return;busy=true;
     if(round.done){round=[]}
@@ -5065,14 +5242,14 @@ start();
       var y=round.filter(function(v){return v}).length,no=round.length-y,btn=document.getElementById("dice-roll");
       if(y<2&&no<2){
         res.className="dres pop "+(yes?"yes":"no");
-        res.innerHTML="<b>"+(yes?"做":"不做")+" · "+round.length+"/3</b><small>"+(round.length===1?"第一掷。再来！":"一比一，最后一掷定胜负 👀")+"</small>";
-        btn.textContent=round.length===1?"Roll again 再掷":"Final roll 决胜！";
+        res.innerHTML="<b>"+(yes?"Do it":"Skip")+" · "+round.length+"/3</b><small>"+(round.length===1?"First roll. Go again!":"One each. The last roll decides 👀")+"</small>";
+        btn.textContent=round.length===1?"Roll again":"Final roll!";
       }else{
         var win=y>=2,what=q.value.trim(),line=(win?YES:NO)[rnd(6)];
         res.className="dres pop "+(win?"yes":"no");
-        res.innerHTML="<b>"+(win?"做！Do it":"不做 Skip")+"</b><small>"+(what?"“"+what.replace(/[&<>]/g,"")+"” · ":"")+(round.length===2?"两连，毫无悬念。":"")+line+"</small>";
+        res.innerHTML="<b>"+(win?"Do it!":"Skip it")+"</b><small>"+(what?"“"+what.replace(/[&<>]/g,"")+"” · ":"")+(round.length===2?"Two in a row. No contest. ":"")+line+"</small>";
         confetti(win?["✨","🎉","💪","⭐"]:["🍃","☁️","😌","🫖"]);
-        round.done=true;btn.textContent="New round 再来一局";
+        round.done=true;btn.textContent="New round";
       }
       busy=false;
     },900);
