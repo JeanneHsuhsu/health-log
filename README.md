@@ -80,9 +80,9 @@ The person wants their own working copy of `index.html`. In Claude:
 
 ## Why I made it
 
-I started this log to manage my weight. I'm on a peptide, and I'm trying to build lean mass at the same time. That's why there are Training and Measurements pages: the scale alone can't tell you whether you're losing fat or muscle.
+I started this log to manage my weight and build lean mass at the same time. That's why there are Training and Measurements pages: the scale alone can't tell you whether you're losing fat or muscle.
 
-That's my situation, not a recommendation. Yours will be different, so change the log to fit you. If you're on one too, start with [If you're on a peptide](#if-youre-on-a-peptide).
+That's my situation, not a recommendation. Yours will be different, so change the log to fit you. There is also [a section for people taking a peptide for weight](#if-youre-on-a-peptide).
 
 ---
 
