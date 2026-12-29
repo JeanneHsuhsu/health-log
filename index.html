@@ -2555,17 +2555,19 @@ function drawWeight(){
   var kTop=Math.max(M.t+ph*0.44,kBot-ph*0.50),klo=0,khi=1;
   if(kp.length){var kv=kp.map(function(p){return p.v});klo=Math.min.apply(null,kv);khi=Math.max.apply(null,kv);var kpad=Math.max((khi-klo)*0.12,40);klo=Math.max(0,klo-kpad);khi+=kpad}
   var yk=function(v){return kBot-(v-klo)/(khi-klo)*(kBot-kTop)};
-  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Weight against calories eaten the day before">'+
+  var s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Weight'+(kp.length?" against calories eaten the day before":" over time")+'">'+
     '<defs><linearGradient id="wgr" x1="0" x2="0" y1="0" y2="1"><stop class="gw0" offset="0"/><stop class="gw1" offset="1"/></linearGradient>'+
     '<linearGradient id="kgr" x1="0" x2="0" y1="0" y2="1"><stop class="gk0" offset="0"/><stop class="gk1" offset="1"/></linearGradient></defs>',keys=[];
   ticks(lo,hi,5).forEach(function(t){var yy=y(t);s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'"/>'+
     '<text x="'+(L-9)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="end">'+t+'<tspan class="axsub"> / '+Math.round(t*2.20462)+"</tspan></text>"});
-  ticks(klo,khi,3).forEach(function(t){var yy=yk(t);if(yy<kTop-3||yy>kBot+3)return;s+='<text class="kcax" x="'+(W-R+9)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="start">'+num(t)+"</text>"});
+  /* no food logged in this range: no calorie scale */
+  if(kp.length)ticks(klo,khi,3).forEach(function(t){var yy=yk(t);if(yy<kTop-3||yy>kBot+3)return;s+='<text class="kcax" x="'+(W-R+9)+'" y="'+(yy+4).toFixed(1)+'" text-anchor="start">'+num(t)+"</text>"});
   s+='<text class="axhd" x="'+(L-9)+'" y="'+(M.t-8)+'" text-anchor="end">kg / lb</text>'+
-     '<text class="axhd kcax" x="'+(W-R+9)+'" y="'+(kTop-10).toFixed(1)+'" text-anchor="start">kcal</text>';
+     (kp.length?'<text class="axhd kcax" x="'+(W-R+9)+'" y="'+(kTop-10).toFixed(1)+'" text-anchor="start">kcal</text>':"");
   if(goal!=null){var gY=y(goal);s+='<line class="goalln" x1="'+L+'" x2="'+(W-R)+'" y1="'+gY.toFixed(1)+'" y2="'+gY.toFixed(1)+'"/>'+
     '<text class="goalflag" x="'+(W-R-4)+'" y="'+(gY-8).toFixed(1)+'" text-anchor="end">\u{1F3C6} Goal '+w1(goal)+' kg · '+(goal*2.20462).toFixed(1)+' lb'+(bmiOf(goal)?' · BMI '+bmiOf(goal).toFixed(1):"")+'</text>'}
   /* calories: smoothed, with a soft fill so it reads as a band not a spike */
+  if(kp.length===1)s+='<circle class="kdot" cx="'+x(kp[0].xd).toFixed(1)+'" cy="'+yk(kp[0].v).toFixed(1)+'" r="3"/>';
   if(kp.length>1){
     var kPts=kp.map(function(p){return {x:x(p.xd),y:yk(p.v)}}),kd=smoothPath(kPts);
     s+='<path class="karea" d="'+kd+" L"+kPts[kPts.length-1].x.toFixed(1)+" "+kBot.toFixed(1)+" L"+kPts[0].x.toFixed(1)+" "+kBot.toFixed(1)+' Z"/>'+
@@ -2587,7 +2589,7 @@ function drawWeight(){
     keys.push('<span><span class="key proj"></span>Next '+proj.days+' days · '+(proj.wk<0?"−":"+")+Math.abs(proj.wk).toFixed(2)+' kg/wk</span>');
   }
   if(pts.length<=60)wPts.forEach(function(p){s+='<circle class="dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3"/>'});
-  keys.unshift('<span><span class="key kbar"></span>Calories eaten the day before</span>');
+  if(kp.length)keys.unshift('<span><span class="key kbar"></span>Calories eaten the day before</span>');
   keys.unshift('<span><span class="key wkey"></span>Weight</span>');
   var pd=Object.keys(S.days).filter(function(d){return S.days[d].period&&inR(d)}),pwd=Math.max(3,Math.min(10,pw/(span+1)));
   pd.forEach(function(d){s+='<rect class="per" x="'+(x(d)-pwd/2).toFixed(1)+'" y="'+(base+10)+'" width="'+pwd.toFixed(1)+'" height="4" rx="2"/>'});
