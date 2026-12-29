@@ -82,7 +82,7 @@ The person wants their own working copy of `index.html`. In Claude:
 
 I started this log to manage my weight and build lean mass at the same time. That's why there are Training and Measurements pages: the scale alone can't tell you whether you're losing fat or muscle.
 
-That's my situation, not a recommendation. Yours will be different, so change the log to fit you. There is also [a section for people taking a peptide for weight](#if-youre-on-a-peptide).
+That's my situation, not a recommendation. Yours will be different, so change the log to fit you.
 
 ---
 
@@ -99,50 +99,6 @@ That's my situation, not a recommendation. Yours will be different, so change th
 | **Timeline** | Everything in one list, newest first |
 | **Treasure box** | Podcasts, videos and quotes worth keeping, as notes you can use. Three examples are included: peptides, the brain and stress, and muscle and bone. Delete them whenever you like. 🤖 *Uses your AI* |
 | **Diary** | Free-text entries with tags, searchable |
-
----
-
-## If you're on a peptide
-
-This part is for people taking a GLP-1 or similar medicine for weight. It is not medical advice, and your prescriber has the last word.
-
-**Why the scale isn't enough.** The number drops whether you lose fat or muscle. Pooled trials found that about [a quarter of the weight lost on these medicines was lean mass](https://pubmed.ncbi.nlm.nih.gov/39719170/). Bone matters too. In [a one-year trial of 195 adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC11200146/), the people on liraglutide alone lost more hip and spine bone density than the people who exercised without it. The people who did both lost the most weight and kept their bone density.
-
-**How to use this log for it:**
-
-| Track | Where | What to look for |
-|---|---|---|
-| Weight | Daily, each morning | The 7-day average, not one morning. Faster than about 1% a week is worth raising with your prescriber |
-| Waist, hips, arms, thighs | Measurements, every week or two | Waist going down while arms and thighs hold is a good sign. A tape can't tell muscle from fat for certain |
-| Protein and calories | Daily | Whether you still eat enough on low-appetite days. The energy availability line shows what is left after exercise |
-| Strength | Training | The same or heavier weights over time is a good sign that you're keeping muscle |
-| Doses | Records | Log each dose and each change. The analysis can then line them up with appetite, weight and mood |
-| Side effects | Daily note | Nausea, tiredness, hair shedding, dizziness, low mood. Bring them to your next visit |
-
-**What the guidance says.** [A 2025 joint advisory](https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/) from four US nutrition and obesity groups suggests strength training at least three times a week plus 150 minutes of moderate activity, and 80 to 120 g of protein a day for many people. The right amount for you can differ, especially with kidney disease, so ask first.
-
-### Worth stealing from Dr. Stephanie Estima
-
-From [her Diary of a CEO episode](https://www.youtube.com/watch?v=HwVn3WMv5oI), "Pilates alone won't protect your bones". She speaks mostly to women, but most of this applies to anyone losing weight.
-
-- **Ask what you can gain, not only what you can lose:** muscle, bone, stronger tendons. The medicine won't go to the gym or build a good plate for you.
-- **Lift three or four days a week** if you can, alternating upper and lower body. Two days still count.
-- **Aim for about 10 sets per muscle group a week,** stopping one to three reps before you can't do another. It doesn't have to be heavy to count, but it has to feel hard.
-- **You can't choose where fat comes off.** You can choose where to build.
-- **Pilates is good for core, control and endurance.** For bone and muscle, add weights. In [a trial of 101 postmenopausal women with low bone mass](https://research-repository.griffith.edu.au/items/6bafbb54-596c-40b9-959e-cc56d235031d), eight months of supervised heavy lifting and impact twice a week raised spine bone density by 2.9%. It fell 1.2% in the group doing light exercise at home.
-- **Build up impact slowly:** heel raises, then small hops, then jumps, only if your joints and bones allow it.
-- **Practise the everyday things:** getting up from the floor, stopping quickly, landing softly.
-- **Total protein over the day matters more** than drinking a shake within 15 minutes.
-- **Don't use cardio as punishment** for eating. Sleep comes first.
-- **Signs you may be eating too little:** missed periods, hair shedding, always feeling cold, workouts getting worse. Take these to your doctor.
-
-Her supplement doses and a few of her statistics are left out because they couldn't be confirmed. The full note is in the Treasure box, with a section on how much to trust it.
-
-**Check with a professional before you start lifting or jumping** if you have osteoporosis, a past fracture, an injury, a heart condition, or are pregnant. **Call your prescriber promptly** about severe or lasting stomach pain, vomiting that won't stop, fainting, or thoughts of harming yourself.
-
-### Also in the Treasure box: what peptides are, and which have evidence
-
-A note on [the Huberman Lab episode with Dr. Abud Bakri](https://www.youtube.com/watch?v=_DfqnpSbMfE). It covers why GLP-1 medicines and BPC-157 shouldn't be judged together, why the source of a vial matters, and what to ask your prescriber. It gives no doses, and it ends with how much to trust it.
 
 ---
 
@@ -274,6 +230,50 @@ Two exceptions:
 Tap **💾 Back up** at the top of any page, then **Download a full backup**. It saves the whole log, not just the page you are on: every entry and uploaded file, plus a readable index, in one zip you keep. The button turns orange if it has been more than two weeks.
 
 Please do this. With the free link, your entries exist only in this one browser, and clearing your browser data deletes them. If you use Safari and don't open the log for a week, Safari may clear it too. To move to a new computer or browser, open the log there, tap **💾 Back up**, and choose **Restore from a backup**.
+
+---
+
+## If you're on a peptide
+
+This part is for people taking a GLP-1 or similar medicine for weight. It is not medical advice, and your prescriber has the last word.
+
+**Why the scale isn't enough.** The number drops whether you lose fat or muscle. Pooled trials found that about [a quarter of the weight lost on these medicines was lean mass](https://pubmed.ncbi.nlm.nih.gov/39719170/). Bone matters too. In [a one-year trial of 195 adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC11200146/), the people on liraglutide alone lost more hip and spine bone density than the people who exercised without it. The people who did both lost the most weight and kept their bone density.
+
+**How to use this log for it:**
+
+| Track | Where | What to look for |
+|---|---|---|
+| Weight | Daily, each morning | The 7-day average, not one morning. Faster than about 1% a week is worth raising with your prescriber |
+| Waist, hips, arms, thighs | Measurements, every week or two | Waist going down while arms and thighs hold is a good sign. A tape can't tell muscle from fat for certain |
+| Protein and calories | Daily | Whether you still eat enough on low-appetite days. The energy availability line shows what is left after exercise |
+| Strength | Training | The same or heavier weights over time is a good sign that you're keeping muscle |
+| Doses | Records | Log each dose and each change. The analysis can then line them up with appetite, weight and mood |
+| Side effects | Daily note | Nausea, tiredness, hair shedding, dizziness, low mood. Bring them to your next visit |
+
+**What the guidance says.** [A 2025 joint advisory](https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/) from four US nutrition and obesity groups suggests strength training at least three times a week plus 150 minutes of moderate activity, and 80 to 120 g of protein a day for many people. The right amount for you can differ, especially with kidney disease, so ask first.
+
+### Worth stealing from Dr. Stephanie Estima
+
+From [her Diary of a CEO episode](https://www.youtube.com/watch?v=HwVn3WMv5oI), "Pilates alone won't protect your bones". She speaks mostly to women, but most of this applies to anyone losing weight.
+
+- **Ask what you can gain, not only what you can lose:** muscle, bone, stronger tendons. The medicine won't go to the gym or build a good plate for you.
+- **Lift three or four days a week** if you can, alternating upper and lower body. Two days still count.
+- **Aim for about 10 sets per muscle group a week,** stopping one to three reps before you can't do another. It doesn't have to be heavy to count, but it has to feel hard.
+- **You can't choose where fat comes off.** You can choose where to build.
+- **Pilates is good for core, control and endurance.** For bone and muscle, add weights. In [a trial of 101 postmenopausal women with low bone mass](https://research-repository.griffith.edu.au/items/6bafbb54-596c-40b9-959e-cc56d235031d), eight months of supervised heavy lifting and impact twice a week raised spine bone density by 2.9%. It fell 1.2% in the group doing light exercise at home.
+- **Build up impact slowly:** heel raises, then small hops, then jumps, only if your joints and bones allow it.
+- **Practise the everyday things:** getting up from the floor, stopping quickly, landing softly.
+- **Total protein over the day matters more** than drinking a shake within 15 minutes.
+- **Don't use cardio as punishment** for eating. Sleep comes first.
+- **Signs you may be eating too little:** missed periods, hair shedding, always feeling cold, workouts getting worse. Take these to your doctor.
+
+Her supplement doses and a few of her statistics are left out because they couldn't be confirmed. The full note is in the Treasure box, with a section on how much to trust it.
+
+**Check with a professional before you start lifting or jumping** if you have osteoporosis, a past fracture, an injury, a heart condition, or are pregnant. **Call your prescriber promptly** about severe or lasting stomach pain, vomiting that won't stop, fainting, or thoughts of harming yourself.
+
+### Also in the Treasure box: what peptides are, and which have evidence
+
+A note on [the Huberman Lab episode with Dr. Abud Bakri](https://www.youtube.com/watch?v=_DfqnpSbMfE). It covers why GLP-1 medicines and BPC-157 shouldn't be judged together, why the source of a vial matters, and what to ask your prescriber. It gives no doses, and it ends with how much to trust it.
 
 ---
 
