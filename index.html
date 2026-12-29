@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Log</title>
+<meta name="claude:search" content="Personal health log: weight, food, calories, protein, exercise, body measurements, training plan, medicines, reports and diary, private to each person who has a copy.">
 
 <!-- no webfonts: this copy makes no network requests at all -->
 <style>
@@ -605,6 +606,13 @@ details.card[open]>summary{margin-bottom:14px}
 .tl .b{min-width:0;overflow-wrap:anywhere}
 .tl .b small{display:block;color:var(--muted);white-space:pre-wrap}
 body.ro .w{display:none !important}
+.hosted{display:none}
+body.host.hasai .hosted{display:block}
+body.host.hold [id^="tab-"]{opacity:.45}
+#sure{max-width:440px;border:0;border-radius:14px;padding:20px;background:var(--surface);color:var(--ink)}
+#sure p{margin:0 0 14px}
+#sure::backdrop{background:rgba(0,0,0,.45)}
+body.host.ro .aibox,body.host.ro .aiez,body.host.ro .bkpill{display:none !important}
 @media (max-width:760px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols{grid-template-columns:minmax(0,1fr)}.tgcols{grid-template-columns:minmax(0,1fr)}.tgcols .tgwarn{margin-top:10px}.tgcols .tgex{flex:0 0 auto}.tgmvg{grid-template-columns:repeat(2,minmax(0,1fr))}.tgmvg>:last-child:nth-child(odd){grid-column:1/-1}.tgbud{grid-template-columns:repeat(2,minmax(0,1fr))}.tgdx{grid-template-columns:minmax(0,1fr)}.mscols{grid-template-columns:minmax(0,1fr)}.tgweek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}.tgd{flex-basis:auto;padding:7px 8px}.tgd b{font-size:12px;line-height:1.25}  .cols>.c-body,.cols>.c-ex,.cols>.c-food{grid-column:1;grid-row:auto}
@@ -1032,10 +1040,14 @@ body.ro .w{display:none !important}
 #docq-list .sub{color:var(--muted)}
 /* "ask your own AI" helpers, and the backup pill */
 .aibox{background:var(--accent-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.aibox[hidden],.aiin[hidden],.hasai .noai{display:none}body:not(.hasai) .onai{display:none}
-#aic{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px 20px}
-#aic::backdrop{background:rgba(0,0,0,.45)}
+.aibox[hidden],.aiin[hidden],.hasai .noai{display:none!important}body:not(.hasai) .onai{display:none}
+#aic,#bk{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px 20px}
+#aic::backdrop,#bk::backdrop{background:rgba(0,0,0,.45)}
+#aiw-seg{display:grid;grid-template-columns:repeat(3,1fr)}#aiw-seg button{padding:10px 6px}.aicb{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.aiez{display:flex;flex-direction:column;gap:8px}.aiez p{margin:0}#ai-tg-in .aiez{margin:12px 0}.aipb{border:1px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--accent);font-weight:600;padding:8px 14px}
 #aic form{display:flex;flex-direction:column;gap:12px;font-size:14px}#aic p{margin:0}#aic h2{margin:0}#aic ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}#aic a{color:var(--accent);font-weight:600}
+#bk[open]{display:flex;flex-direction:column;gap:12px;align-items:flex-start;font-size:14px}#bk .between{width:100%}#bk p,#bk h2{margin:0}#bk .msg:empty{display:none}#bk .bkimp{border:1px solid var(--accent);border-radius:10px;padding:8px 14px;color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+.aion{font-weight:600;color:var(--ok,var(--accent))}
 #aic label{display:flex;flex-direction:column;gap:4px;font-weight:600}
 .exai,.aibox button.quiet[data-aiconn]{color:var(--accent);text-decoration:underline;padding:0;font-weight:600}
 .msg.ok{color:var(--accent)}
@@ -1043,7 +1055,6 @@ body.ro .w{display:none !important}
 .aibox details ul{margin-top:8px}
 .aibox ol{list-style:none;counter-reset:ais;padding-left:26px}.aibox ol>li{position:relative;counter-increment:ais}
 .aibox ol>li::before{content:counter(ais) ".";position:absolute;left:-26px;width:19px;text-align:right;font-variant-numeric:tabular-nums}.aibox ol>li.b1::before{top:7px}
-#aic-seg{display:grid;grid-template-columns:repeat(3,1fr)}#aic-seg button{padding:8px 6px}
 .skbtn{color:var(--band-ink);background:none;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px}.skbtn:hover{background:var(--band-ink);color:var(--band)}
 .skadd{background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}.skadd[hidden]{display:none}
 .skadd form{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}.skadd form>label{flex:1 1 200px}.skwh{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1 1 100%;font-size:14px;border:0;margin:0;padding:0}.skwh label{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}.skwh input{width:auto;margin:0}
@@ -1072,7 +1083,7 @@ body.ro .w{display:none !important}
 <div class="wrap">
   <header>
     <h1>Health Log</h1>
-    <div class="hdr"><div class="sub" id="status">Loading your data…</div><button type="button" class="bkpill" id="ai-pill" data-aiconn="🤖 Connect my AI">🤖 Connect my AI</button><a class="bkpill" id="bk-pill" href="#records" data-act="jump-backup">💾 Back up</a></div>
+    <div class="hdr"><div class="sub" id="status">Loading your data…</div><button type="button" class="bkpill" id="ai-pill" data-aiconn="🤖 Choose my AI">🤖 Choose my AI</button><button type="button" class="bkpill" id="bk-pill" aria-haspopup="dialog">💾 Back up</button></div>
   </header>
   <div class="banner" id="banner" hidden></div>
   <nav id="nav">
@@ -1155,17 +1166,13 @@ body.ro .w{display:none !important}
           </form>
           <div class="msg" id="food-msg">Know the numbers? Type them in and tap Add. You can correct any of them afterwards.</div>
           <div class="aibox noai" id="ai-food">
-            <p><b>🤖 Calories and protein, filled in by your AI.</b> Connect it once. Then type your food, tap Add, and both numbers appear by themselves.</p>
-            <div class="airow"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">About 2 minutes. Works with Gemini (free to start), Claude, ChatGPT, Grok, DeepSeek or Kimi.</span></div>
-            <details id="ai-food-man"><summary>Or copy and paste, with no setup</summary>
-            <ol>
-              <li>Type what you ate above. <span class="airow"><button type="button" class="primary" id="ai-food-copy">Copy for my AI</button></span></li>
-              <li>Paste it into ChatGPT, Claude or whichever you use, and copy its answer.</li>
-              <li>Paste the answer here. It is added by itself. <span class="aiin"><textarea id="ai-food-text" rows="2" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" id="ai-food-add">Add to this day</button></span></li>
-            </ol>
+            <p><b>🤖 Want the calories and protein worked out?</b> Type what you ate above, then:</p>
+            <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-food-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-food-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-food-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-food-add">Add to this day</button></span></details>
+          </div>
             <div class="msg" id="ai-food-msg" role="status"></div>
-            <p class="sub">Next time, stay in the same AI chat and just tell it what you ate. Then paste its answer in step 3.</p>
-            </details>
           </div>
           <div class="airow onai"><button type="button" class="quiet" data-aiconn="Connect my AI"></button><span class="sub">Type your food and leave kcal blank. It fills in the numbers.</span></div>
           <div class="qchips w" id="quick"></div>
@@ -1183,7 +1190,16 @@ body.ro .w{display:none !important}
         </label>
         <button class="primary" type="submit" id="btn-ex">Add</button>
       </form>
-      <div class="msg" id="ex-msg"><span class="noai">Type the calories burned, or leave it blank if you only want the activity recorded. <button type="button" class="quiet exai" data-aiconn="Connect my AI">Connect my AI</button> and it estimates them for you.</span><span class="onai">Leave kcal blank and your AI estimates it.</span></div>
+      <div class="msg" id="ex-msg"><span class="noai">Type the calories burned, or leave it blank if you only want the activity recorded.</span><span class="onai"><span class="aion" data-aion></span> Leave kcal blank and it estimates it for you.</span></div>
+          <div class="aibox noai" id="ai-ex">
+            <p><b>🤖 Want the calories burned estimated?</b> Type what you did above, then:</p>
+            <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-ex-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-ex-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-ex-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-ex-add">Add to this day</button></span></details>
+          </div>
+            <div class="msg" id="ai-ex-msg" role="status"></div>
+          </div>
     </div>
     </div>
 
@@ -1268,13 +1284,12 @@ body.ro .w{display:none !important}
         </div>
         <div class="aibox" id="ai-tr">
           <p><b>🤖 Want notes like the examples below?</b> Paste a podcast or video transcript above, and your own AI writes the note.</p>
-          <div class="airow onai"><button type="button" class="primary" data-aiask="ai-tr-copy">Ask my AI</button></div>
-          <div class="airow noai"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">Once, about 2 minutes. It then works on every page.</span></div>
-          <details class="aiman noai"><summary>Or copy and paste, with no setup</summary>
-          <ol>
-            <li class="b1"><span class="airow"><button type="button" class="primary" id="ai-tr-copy">Copy for my AI</button></span> Paste it into your AI. It explains how the examples were written.</li>
-            <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-tr-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-tr-fill">Fill in the note</button></span></li>
-          </ol></details>
+          <div class="airow onai"><button type="button" class="primary" data-aiask="ai-tr-copy">Ask my AI</button><span class="aion" data-aion></span></div>
+          <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-tr-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-tr-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-tr-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-tr-fill">Fill in the note</button></span></details>
+          </div>
           <div class="msg" id="ai-tr-msg" role="status"></div>
         </div>
         <div class="trrow">
@@ -1424,13 +1439,12 @@ body.ro .w{display:none !important}
             <label>Experience <input type="text" id="tq-exp" maxlength="100" placeholder="e.g. beginner, or lifted for 2 years"></label>
             <label>Equipment <input type="text" id="tq-kit" maxlength="200" placeholder="e.g. bands and a backpack, or a full gym"></label>
             <label class="wide">Age, injuries or conditions to work around <input type="text" id="tq-care" maxlength="300" placeholder="e.g. 42, bad left knee"></label></span>
-        <div class="airow onai"><button type="button" class="primary" data-aiask="ai-tg-copy">Ask my AI</button></div>
-        <div class="airow noai"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">Once, about 2 minutes. It then works on every page.</span></div>
-        <details class="aiman noai"><summary>Or copy and paste, with no setup</summary>
-        <ol>
-          <li class="b1"><span class="airow"><button type="button" class="primary" id="ai-tg-copy">Copy for my AI</button></span> Paste it into ChatGPT, Claude or whichever you use.</li>
-          <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-tg-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-tg-use">Use this plan</button></span></li>
-        </ol></details>
+        <div class="airow onai"><button type="button" class="primary" data-aiask="ai-tg-copy">Ask my AI</button><span class="aion" data-aion></span></div>
+        <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-tg-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-tg-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-tg-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-tg-use">Use this plan</button></span></details>
+          </div>
         <p class="sub">It replaces the example sessions. Your logged sessions stay, you can still edit every exercise, and “Reset to the example plan” brings the example back. If you are pregnant, injured or have a health condition, check the plan with your doctor or trainer first.</p>
       </div>
       <div class="msg" id="ai-tg-msg" role="status"></div>
@@ -1476,13 +1490,12 @@ body.ro .w{display:none !important}
       <div class="aibox" id="ai-rev" hidden>
         <p><b>🤖 Your own AI writes it from your log.</b> <span class="onai">Your log goes to <span data-ainame></span> when you tap Write it now.</span></p>
         <p>Choose what to include. <span class="aichk"><label><input type="checkbox" id="ai-rev-med" checked> Meds, reports and doctor visits</label><label><input type="checkbox" id="ai-rev-dy"> Diary (needed for the mood and dream parts)</label></span></p>
-        <div class="airow onai"><button type="button" class="primary" data-aiask="ai-rev-copy">Write it now</button></div>
-        <div class="airow noai"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">Once, about 2 minutes. It then works on every page.</span></div>
-        <details class="aiman noai"><summary>Or copy and paste, with no setup</summary>
-        <ol>
-          <li class="b1"><span class="airow"><button type="button" class="primary" id="ai-rev-copy">Copy for my AI</button><button type="button" id="ai-rev-file">Save as a file instead</button></span> Paste it into ChatGPT, Claude or whichever you use. If it is too long to paste, attach the file.</li>
-          <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-rev-text" rows="4" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-rev-save">Show my analysis</button></span></li>
-        </ol></details>
+        <div class="airow onai"><button type="button" class="primary" data-aiask="ai-rev-copy">Write it now</button><span class="aion" data-aion></span></div>
+        <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-rev-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-rev-msg">2 · Paste the answer</button><button type="button" class="quiet" id="ai-rev-file">Too long to paste? Save as a file</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-rev-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-rev-save">Show my analysis</button></span></details>
+          </div>
         <div class="msg" id="ai-rev-msg" role="status"></div>
         <p class="sub noai">Your log stays on this computer until you send or paste it to an AI. After that, that company's privacy rules apply to it.</p>
         <details><summary>What a good analysis looks at</summary>
@@ -1519,18 +1532,6 @@ body.ro .w{display:none !important}
 
 <!-- RECORDS -->
   <section id="tab-records" hidden>
-    <div class="card bkcard" id="bk-card">
-      <div class="between"><h2>Backup</h2><span class="sub" id="bk-when"></span></div>
-      <p class="sub" id="bk-blurb">Everything in this log — records, diary and the original files — as one folder you keep. It opens on any computer with no account.</p>
-      <div class="bkrow">
-        <button type="button" class="primary" id="bk-go">Download a full backup</button>
-        <label class="quiet bkimp" for="bk-imp">Restore from a backup…</label>
-        <input type="file" id="bk-imp" accept=".zip" hidden>
-        <span class="msg" id="bk-msg"></span>
-      </div>
-      <p class="sub" id="bk-stats"></p>
-    </div>
-
     <div class="band">
       <div class="between">
         <div>
@@ -1560,15 +1561,14 @@ body.ro .w{display:none !important}
         <div class="skor">
           <label><b>Or choose a photo</b> of your products or a written routine. Your AI reads it and fills in the steps.
             <input type="file" accept="image/*" id="sk-file" multiple></label>
-          <p class="sub onai" style="margin:0">The photo is sent to <span data-ainame></span> to be read as soon as you choose it. It is not kept here.</p>
+          <p class="sub onai" style="margin:0"><span class="aion" data-aion></span> The photo is sent to <span data-ainame></span> to be read as soon as you choose it. It is not kept here.</p>
           <div class="aibox noai" id="ai-sk">
-            <p><b>🤖 Your own AI reads the photo.</b> Connect it once. Then just choose a photo.</p>
-            <div class="airow noai"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">Once, about 2 minutes. It then works on every page.</span></div>
-            <details class="aiman noai"><summary>Or copy and paste, with no setup</summary>
-            <ol>
-              <li class="b1"><span class="airow"><button type="button" class="primary" id="ai-sk-copy">Copy for my AI</button></span> Paste it into your AI and attach the photo.</li>
-              <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-sk-text" rows="2" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-sk-use">Add these</button></span></li>
-            </ol></details>
+            <p><b>🤖 Your own AI reads the photo.</b> Tap Ask, attach your photo there and send it. Then paste the answer here.</p>
+            <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-sk-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#sk-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-sk-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-sk-use">Add these</button></span></details>
+          </div>
           </div>
         </div>
         <div class="msg" id="sk-msg" role="status"></div>
@@ -1621,19 +1621,17 @@ body.ro .w{display:none !important}
       <div class="drop">
         <label><b>Choose a file</b> (photo or PDF). Your AI reads it, and it is filed here as a report, a treatment or a doctor visit.
           <input type="file" accept="image/*,application/pdf" id="up-file"></label>
-        <p class="sub onai">The file is sent to <span data-ainame></span> to be read as soon as you choose it.</p>
+        <p class="sub onai"><span class="aion" data-aion></span> The file is sent to <span data-ainame></span> to be read as soon as you choose it.</p>
         <div class="aibox noai" id="ai-doc">
-          <p><b>🤖 Your own AI reads the file and files it for you.</b> Connect it once. Then just choose a file. The file itself is kept here with the entry.</p>
-          <div class="airow noai"><button type="button" class="primary" data-aiconn="Connect my AI">Connect my AI</button><span class="sub">Once, about 2 minutes. It then works on every page.</span></div>
-          <details class="aiman noai"><summary>Or copy and paste, with no setup</summary>
-          <ol>
-            <li>Choose the file above.</li>
-            <li class="b1"><span class="airow"><button type="button" class="primary" id="ai-doc-copy">Copy for my AI</button></span> Paste it into your AI and attach the same file. It will see everything on it, so cover your name or ID numbers first if you prefer.</li>
-            <li>Paste its whole answer here. <span class="aiin"><textarea id="ai-doc-text" rows="2" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-doc-use">File it</button></span></li>
-          </ol></details>
+          <p><b>🤖 Your own AI reads the file and files it for you.</b> First choose the file above. Then tap Ask, attach the same file there and send it. Your AI sees everything on it, so cover your name or ID numbers first if you prefer.</p>
+          <div class="aiez noai">
+            <div class="airow"><button type="button" class="primary" id="ai-doc-copy" data-aiweb>1 · Ask my AI</button><button type="button" class="aipb" data-aipaste="#ai-doc-msg">2 · Paste the answer</button></div>
+            <p class="sub">Uses your normal AI account. Nothing to set up. <button type="button" class="quiet exai" data-aiconn="Choose my AI">Choose my AI</button></p>
+            <details class="aiman"><summary>Paste by hand instead</summary><span class="aiin"><textarea id="ai-doc-text" rows="3" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea><button type="button" class="primary" id="ai-doc-use">File it</button></span></details>
+          </div>
           <div class="msg" id="ai-doc-msg" role="status"></div>
         </div>
-        <div class="sub">Files are kept in this browser, on this computer. Photos are shrunk before saving and a file already in your record is not stored twice.</div>
+        <div class="sub" id="up-where">Files are kept in this browser, on this computer. Photos are shrunk before saving and a file already in your record is not stored twice.</div>
         <div class="msg" id="up-msg"></div>
         <ul class="notes" id="up-log"></ul>
       </div>
@@ -1892,18 +1890,31 @@ body.ro .w{display:none !important}
   <div class="trrd-back" data-rclose></div>
   <div class="trrd-panel" id="trr-panel"></div>
 </div>
+<dialog id="bk" aria-labelledby="bk-h">
+  <div class="between"><h2 id="bk-h">Back up the whole log</h2><button type="button" class="quiet" id="bk-x" aria-label="Close">✕</button></div>
+  <p id="bk-blurb">This saves every page: weight, food, exercise, measurements, training, records, treasure box, diary and your uploaded files. You get one zip file to keep. It opens on any computer with no account.</p>
+  <p class="sub"><span id="bk-when"></span> <span id="bk-stats"></span></p>
+  <button type="button" class="primary" id="bk-go">Download a full backup</button>
+  <p class="sub" id="bk-move">Moving to a new phone or computer? Open the log there and choose the zip file.</p>
+  <label class="quiet bkimp" for="bk-imp">Restore from a backup…</label>
+  <input type="file" id="bk-imp" accept=".zip" hidden>
+  <div class="msg" id="bk-msg" role="status"></div>
+</dialog>
+<dialog id="sure" aria-labelledby="sure-t">
+  <p id="sure-t" style="white-space:pre-line"></p>
+  <div class="row"><button type="button" class="primary" id="sure-y">Yes</button><button type="button" class="quiet" id="sure-n">Cancel</button></div>
+</dialog>
 <dialog id="aic" aria-labelledby="aic-h">
-  <form id="aic-form" autocomplete="off">
-    <div class="between"><h2 id="aic-h">Connect my AI</h2><button type="button" class="quiet" id="aic-x" aria-label="Close">✕</button></div>
-    <p>Do this once. After that you type your food, tap Add, and the calories and protein fill in by themselves. The analysis, training plan and file reading run by themselves too.</p>
-    <div class="seg" id="aic-seg" role="group" aria-label="Which AI"><button type="button" data-aip="gemini">Gemini</button><button type="button" data-aip="claude">Claude</button><button type="button" data-aip="openai">ChatGPT</button><button type="button" data-aip="grok">Grok</button><button type="button" data-aip="deepseek">DeepSeek</button><button type="button" data-aip="kimi">Kimi</button></div>
-    <p class="sub">Not sure? Gemini is free to start.</p><ol id="aic-steps"></ol>
-    <label>Paste the key here<input type="password" id="aic-key" autocomplete="off" spellcheck="false" placeholder="API key"></label>
-    <div class="row"><button type="submit" class="primary" id="aic-go">Connect</button><button type="button" class="quiet danger" id="aic-off" hidden>Disconnect</button></div>
-    <div class="msg" id="aic-msg" role="status"></div>
-    <p class="sub" id="aic-note"></p>
-    <p class="sub">A key works like a password. It is saved only in this browser and is never part of a backup. Don't add one on a shared computer. What you ask goes straight from this page to that company, only when you ask for something.</p>
-  </form>
+  <div class="aicb">
+    <div class="between"><h2 id="aic-h">Your AI</h2><button type="button" class="quiet" id="aic-x" aria-label="Close">✕</button></div>
+    <div class="aicb noai">
+      <p><b>Which AI do you use?</b> Pick it once and every page uses it. It opens with your normal account, so there is nothing to set up.</p>
+      <div class="seg" id="aiw-seg" role="group" aria-label="Which AI do you use"><button type="button" data-aiw="openai">ChatGPT</button><button type="button" data-aiw="claude">Claude</button><button type="button" data-aiw="gemini">Gemini</button><button type="button" data-aiw="grok">Grok</button><button type="button" data-aiw="deepseek">DeepSeek</button><button type="button" data-aiw="kimi">Kimi</button><button type="button" data-aiw="other">Another one</button></div>
+      <ol><li>Tap <b>Ask</b>. Your AI opens. Paste if the box is empty, then send.</li><li>Copy its answer.</li><li>Come back and tap <b>Paste the answer</b>. The log fills itself in.</li></ol>
+    </div>
+    <p class="hosted"><b>✓ Claude is built in here.</b> It works on every page: food, exercise, training plan, analysis, reports, skincare and treasure box notes. There is nothing to set up. The first time, Claude asks you to allow it.</p>
+    <p class="hosted sub">It uses your own Claude account and counts toward your usual limits. What you ask, with the entries it needs, goes to Claude only when you tap a button for it. All numbers are estimates.</p>
+  </div>
 </dialog>
 <button type="button" class="dicefab brfab" id="br-fab" aria-label="Brain huddle" title="Brain huddle">🧠</button>
 <div class="brd" id="br" hidden role="dialog" aria-label="Brain huddle"><div class="brd-back" data-bclose></div><div class="brd-panel" id="br-panel"></div></div>
@@ -1939,9 +1950,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    Everything is stored in this browser (IndexedDB), on this computer.
    It stands in for the platform capabilities the hosted version uses,
    so the rest of the app is unchanged.
+   When Claude publishes this same file as an artifact, window.claude.use already
+   exists. Then the second half of this script uses Claude's storage instead.
    ============================================================ */
 (function(){
 "use strict";
+var host=window.claude&&typeof window.claude.use==="function"?window.claude:null;
+if(host){hostMode(host);return}
 var DBN="healthlog", VER=1, idb=null, BURL={}, LIST=[];
 
 function open(){
@@ -2060,20 +2075,14 @@ var CAPS={
   sample:null          /* no AI in this version — the app degrades on its own */
 };
 
-window.claude={use:function(name){
-  return loadBlobURLs().then(function(){return Object.prototype.hasOwnProperty.call(CAPS,name)?CAPS[name]:null})
+/* some previews block storage: say so (null) instead of failing silently */
+window.claude=window.hlApp={use:function(name){
+  return Promise.resolve().then(loadBlobURLs).then(function(){return Object.prototype.hasOwnProperty.call(CAPS,name)?CAPS[name]:null},function(){return null})
 }};
 
 /* ---- restore from a backup folder's health-log-data.json + files/ ---- */
 window.localRestore=async function(zipFile,onStep){
-  if(!window.JSZip)throw new Error("JSZip missing");
-  var z=await JSZip.loadAsync(zipFile);
-  var dataFile=z.file(/health-log-(data|backup)[^/]*\.json$/)[0];
-  if(!dataFile)throw new Error("No health-log-data.json in that file");
-  var data=JSON.parse(await dataFile.async("string"));
-  if(!data.collections)throw new Error("That file is not a Health Log backup");
-  var manFile=z.file(/files-manifest\.json$/)[0];
-  var man=manFile?JSON.parse(await manFile.async("string")):[];
+  var b=await readBackup(zipFile),z=b.z,data=b.data,man=b.man;
   var n=0,names=Object.keys(data.collections);
   for(var i=0;i<names.length;i++){
     var coll=names[i],docs=data.collections[coll]||[];
@@ -2103,6 +2112,102 @@ window.localStats=function(){
     return {records:r[0].length,files:r[1].length,
             bytes:r[1].reduce(function(a,x){return a+((x.v&&x.v.size)||0)},0)}});
 };
+/* ---- published as a Claude artifact: the same app on Claude's storage and Claude's AI ----
+   Declare these capabilities when publishing:
+   {"db":{},"user":{},"assets":{},"downloads":true,"sample":{"images":true}}
+   Every record sits under data/users/<this person's id>/lists/, which only that person can read. */
+function hostMode(H){
+  var H_=window.hlHost={why:"",ready:null,sample:false},base="",wait=0,open_=false,chain={},busy={},held=[];
+  /* while a save is on its way, hold back updates to the same record: an older echo must not undo what was just typed */
+  var isBusy=function(p){return Object.keys(busy).some(function(k){return k===p||k.indexOf(p+"/")===0})};
+  var freed=function(p){if(--busy[p]<=0)delete busy[p];setTimeout(function(){held.forEach(function(h){if(h.s&&!isBusy(h.path)){var s=h.s;h.s=null;h.cb(s)}})},30)};
+  var copy=function(v){return v===undefined||v===null?v:JSON.parse(JSON.stringify(v))};
+  var snapD=function(s){return {id:s.id,exists:s.exists,data:function(){return copy(s.data())},metadata:s.metadata||{}}};
+  var snapC=function(s){var d=s.docs.map(snapD);return {docs:d,size:d.length,empty:!d.length,metadata:s.metadata||{},forEach:function(f){d.forEach(f)}}};
+  var nap=function(ms){return new Promise(function(ok){setTimeout(ok,ms)})};
+  /* one write at a time for each record, with one more try after a short wait if the service is busy */
+  function write(path,fn){
+    busy[path]=(busy[path]||0)+1;
+    var p=(chain[path]||Promise.resolve()).catch(function(){}).then(async function(){
+      try{return await fn()}catch(e){
+        if(!e||(e.code!=="unavailable"&&e.code!=="resource_exhausted"))throw e;
+        await nap(1500+Math.random()*1500);return fn()}
+    });
+    chain[path]=p;p.then(function(){freed(path)},function(){freed(path)});return p;
+  }
+  /* the page stays locked until every list has really arrived, so an early tap can't save over it */
+  function first(){wait++;var done=false;return function(){if(done)return;done=true;wait--;if(!wait)setTimeout(function(){if(!wait&&!open_){open_=true;if(H_.ready)H_.ready()}},0)}}
+  function listen(ref,wrap,cb,err){var got=first(),h={path:ref.path,s:null,cb:function(s){cb(wrap(s))}};held.push(h);
+    return ref.onSnapshot(function(s){if(isBusy(h.path))h.s=s;else{h.s=null;h.cb(s)}if(!(s.metadata&&s.metadata.fromCache))got()},function(e){if(H_.fail)H_.fail(e);if(err)err(e)})}
+  function wrapDoc(ref){return {id:ref.id,
+    get:function(){return ref.get().then(snapD)},
+    set:function(data,o){return write(ref.path,async function(){
+      if(o&&o.merge){var c=await ref.get();return ref.set(Object.assign({},c.exists?copy(c.data()):{},copy(data)))}
+      return ref.set(copy(data))})},
+    update:function(data){return write(ref.path,function(){return ref.update(copy(data))})},
+    delete:function(){return write(ref.path,function(){return ref.delete()})},
+    onSnapshot:function(cb,err){return listen(ref,snapD,cb,err)}}}
+  function makeDb(db){return {
+    doc:function(p){return wrapDoc(db.doc(base+p))},
+    collection:function(n){var c=db.collection(base+n);return {
+      doc:function(id){return wrapDoc(id?c.doc(id):c.doc())},
+      get:function(){return c.get().then(snapC)},
+      onSnapshot:function(cb,err){return listen(c,snapC,cb,err)}}}}}
+  var dbP=(async function(){
+    var got=await Promise.all([H.use("db"),H.use("user")]),db=got[0],u=got[1],id=null,own=null,can=null;
+    if(u){try{id=await u.id()}catch(e){}try{own=await u.isOwner()}catch(e){}try{can=await u.can("data.write")}catch(e){}}
+    if(own!==true&&(!id||can===false||!db)){H_.why="visitor";return null}
+    if(!db||!id){H_.why="nosave";return null}
+    base="data/users/"+id+"/lists/";H_.db=makeDb(db);return H_.db;
+  })().catch(function(){H_.why="nosave";return null});
+  async function makeAI(){
+    var s=await H.use("sample");if(!s||!(await dbP))return null;H_.sample=true;
+    var opt=function(o){o=Object.assign({},o||{});if(o.modelTier==="quick")o.modelTier="default";return o}; /* the smallest model guesses food badly */
+    var bad=function(e){var c=(e&&e.code)||"upstream_error";throw Object.assign(new Error(c),{code:c==="rate_limited"&&e.reason==="usage_limit"?"usage_limit":c})};
+    return {ask:async function(p,o){var a=await Promise.resolve(s(p,opt(o))).catch(bad);if(a.truncated)bad({code:"too_long"});return a.text},
+      json:function(p,o){return Promise.resolve(s.json(p,opt(o))).catch(bad)},
+      limits:function(){return s.limits()}};
+  }
+  window.burl=function(id){return id?"/_blob/"+encodeURIComponent(id):""};
+  var assetsP=null;
+  function getAssets(){return assetsP||(assetsP=dbP.then(function(d){return d?H.use("assets"):null}))}
+  window.hlApp={use:function(n){return n==="db"?dbP:n==="sample"?makeAI():n==="assets"?getAssets():
+    n==="user"?dbP.then(function(d){return {canEdit:function(){return Promise.resolve(!!d)}}}):H.use(n)}};
+  /* bring in a backup made by any copy of this log */
+  window.localRestore=async function(zipFile,onStep){
+    var db=await dbP;if(!db)throw new Error("this copy can\u2019t save");
+    var b=await readBackup(zipFile),txt=JSON.stringify(b.data.collections),A=await getAssets(),n=0,f=0,i,miss=0;
+    for(i=0;i<b.man.length;i++){
+      var e=b.z.file("files/"+b.man[i].file);if(!e)continue;
+      if(onStep)onStep("Uploading files\u2026 "+(i+1)+"/"+b.man.length);
+      var ext=(b.man[i].file.match(/\.([a-z0-9]+)$/i)||["",""])[1].toLowerCase();
+      var type={pdf:"application/pdf",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",gif:"image/gif",svg:"image/svg+xml",mp4:"video/mp4",txt:"text/plain",csv:"text/csv"}[ext]||"";
+      try{var up=await A.upload(new File([await e.async("blob")],b.man[i].file,{type:type}));
+        txt=txt.split(JSON.stringify(String(b.man[i].asset_id))).join(JSON.stringify(up.id));f++}catch(x){miss++}
+    }
+    var cols=JSON.parse(txt),names=Object.keys(cols);
+    for(i=0;i<names.length;i++){
+      var docs=cols[names[i]]||[];
+      for(var j=0;j<docs.length;j+=4){
+        if(onStep)onStep("Restoring "+names[i]+"\u2026 "+Math.min(j+4,docs.length)+"/"+docs.length);
+        await Promise.all(docs.slice(j,j+4).map(function(d){return db.doc(names[i]+"/"+d.id).set(d.data)}));
+        n+=Math.min(4,docs.length-j);await nap(120);
+      }
+    }
+    return {records:n,files:f,missed:miss};
+  };
+  window.localStats=null;
+}
+async function readBackup(zipFile){
+  if(!window.JSZip)throw new Error("JSZip missing");
+  var z=await JSZip.loadAsync(zipFile);
+  var dataFile=z.file(/health-log-(data|backup)[^/]*\.json$/)[0];
+  if(!dataFile)throw new Error("No health-log-data.json in that file");
+  var data=JSON.parse(await dataFile.async("string"));
+  if(!data.collections)throw new Error("That file is not a Health Log backup");
+  var manFile=z.file(/files-manifest\.json$/)[0];
+  return {z:z,data:data,man:manFile?JSON.parse(await manFile.async("string")):[]};
+}
 })();
 
 </script>
@@ -2154,6 +2259,12 @@ function cut(t,n){t=String(t||"");return t.length>n?t.slice(0,n)+"…":t}
 function signed(v,d){return (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d==null?1:d)}
 function doseDays(){var m={};S.meds.forEach(function(x){(x.doses||[]).forEach(function(d){if(valid(d.date))m[d.date]=(m[d.date]?m[d.date]+", ":"")+x.name+" "+d.amount})});return m}
 
+/* the browser's own yes/no box is blocked inside a Claude artifact, so ask in the page there */
+function sure(text,yes,go){
+  if(!window.hlHost){if(confirm(text))go();return}
+  var d=$("#sure");$("#sure-t").textContent=text;$("#sure-y").textContent=yes;
+  $("#sure-y").onclick=function(){d.close();go()};$("#sure-n").onclick=function(){d.close()};d.showModal();
+}
 /* ---------- writes ---------- */
 var chains={};
 function queue(key,fn){
@@ -2837,17 +2948,38 @@ async function saveReview(r){
 }
 
 /* ---------- ask your own AI: copy a prompt out, paste the answer back ----------
-   With a key added under "Connect my AI", S.sample is set and the same requests run by themselves. */
-function aiCopy(text,msg,ok){
+   When Claude hosts this page, S.sample is set and the same requests run by themselves. */
+function aiCopy(text,msg,o){
   if(S.sample&&S.sample.ask){aiRun(text,msg);return}
-  var done=function(){msg.className="msg";msg.textContent=ok};
-  var old=function(){
-    var ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();
-    var good=false;try{good=document.execCommand("copy")}catch(e){}ta.remove();
-    if(good)done();else{msg.className="msg err";msg.textContent="This browser blocked copying."}
+  o=o||{};var w=aiWeb();
+  if(!w){aiNext=function(){aiCopy(text,msg,o)};aiOpen();return}
+  /* copy first and in the same tap: browsers only allow both the copy and the new tab straight after a tap */
+  var ta=document.createElement("textarea"),good=false,a=AIW[w],n=a.n||"your AI",u=a.u;
+  ta.value=text;ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+  try{good=document.execCommand("copy")}catch(e){}ta.remove();
+  var say=function(ok){
+    if(!ok){aiErr(msg,"This browser blocked copying. Try Chrome, Safari or Edge.");return}
+    msg.className="msg";
+    msg.textContent=(u?n+" opened in a new tab. ":"Your question is copied. Open your AI. ")+(q?"Press send there. If the box is empty, paste first.":"Paste"+(o.attach?", attach "+o.attach:"")+" and send.")+" Then copy its answer, come back and tap “Paste the answer”."+(o.tail?" "+o.tail:"");
   };
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,old);else old();
+  var q=o.short&&a.q&&(a.q+encodeURIComponent(text)).length<7000;
+  if(good)say(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){say(true)},function(){say(false)});else say(false);
+  if(u){var l=document.createElement("a");l.href=q?a.q+encodeURIComponent(text):u;l.target="_blank";l.rel="noopener noreferrer";document.body.appendChild(l);l.click();l.remove()}
 }
+/* the AI the reader already uses, opened in its own tab. Only short questions (a meal, a workout) go in the link; everything else is only copied */
+var AIW={openai:{n:"ChatGPT",u:"https://chatgpt.com/",q:"https://chatgpt.com/?q="},claude:{n:"Claude",u:"https://claude.ai/new",q:"https://claude.ai/new?q="},gemini:{n:"Gemini",u:"https://gemini.google.com/app"},grok:{n:"Grok",u:"https://grok.com/"},deepseek:{n:"DeepSeek",u:"https://chat.deepseek.com/"},kimi:{n:"Kimi",u:"https://www.kimi.com/"},other:{n:"",u:""}},aiNext=null;
+function aiWeb(){var w="";try{w=localStorage.getItem("hl.aiweb")||""}catch(e){}w=w||S.aiweb||"";return AIW[w]?w:""}
+document.addEventListener("click",async function(e){
+  var b=e.target.closest("[data-aipaste]");if(!b)return;
+  var box=b.closest(".aiez"),m=$(b.dataset.aipaste),ta=box.querySelector(".aiin textarea"),n=(AIW[aiWeb()]||{}).n||"your AI",s="";
+  try{s=await navigator.clipboard.readText()}
+  catch(x){box.querySelector("details").open=true;ta.focus();aiErr(m,"This browser doesn’t let the page paste for you. Paste the answer into the box.");return}
+  if(!s.trim()){aiErr(m,"Nothing is copied yet. Copy the answer in "+n+" first, then come back and tap this again.");return}
+  if(s.indexOf(AI_BLOCK.trim())>=0){aiErr(m,"That is still your question, not the answer. In "+n+", tap the copy button under its answer, then come back and tap this again.");return}
+  ta.value=s;box.querySelector(".aiin button").click();
+});
+/* pasting by hand needs no second tap */
+document.addEventListener("paste",function(e){var i=e.target.closest&&e.target.closest(".aiin");if(i&&e.target.tagName==="TEXTAREA")setTimeout(function(){i.querySelector("button").click()},0)});
 /* find the JSON inside whatever the AI wrote around it, and forgive the usual slips */
 function aiParse(raw){
   var s=String(raw||""),a=s.search(/[\[{]/),z=Math.max(s.lastIndexOf("}"),s.lastIndexOf("]"));
@@ -2865,16 +2997,15 @@ function aiParse(raw){
   try{return JSON.parse(o.replace(/,\s*([}\]])/g,"$1"))}catch(e){return null}
 }
 function aiToggle(k,open){var box=$("#ai-"+k+"-in"),b=$("#ai-"+k+"-open");box.hidden=open==null?!box.hidden:!open;b.setAttribute("aria-expanded",String(!box.hidden));if(open==null&&!box.hidden)$("#ai-"+k+"-text").focus()}
-var AI_BAD="I couldn’t read that answer. Copy your AI’s whole reply, including the brackets at the start and end.";
+var AI_BAD="I couldn’t read that answer. In your AI, tap the copy button under its answer so you get all of it, then paste again.";
 var AI_BLOCK="\n\nPut the JSON in one code block so it is easy to copy.";
 function aiErr(m,t){m.className="msg err";m.textContent=t}
 
 $("#ai-food-copy").addEventListener("click",function(){
   var text=$("#in-food").value.trim(),m=$("#ai-food-msg");
   if(!text){aiErr(m,"Type what you ate in the box above first.");$("#in-food").focus();return}
-  aiCopy(FOOD_PROMPT+text.slice(0,1500)+AI_BLOCK+" If I send more food later in this chat, answer in the same format.",m,"Copied. Now paste it into your AI.");
+  aiCopy(FOOD_PROMPT+text.slice(0,1500)+AI_BLOCK,m,{short:true});
 });
-$("#ai-food-text").addEventListener("paste",function(){setTimeout(function(){if(foodItems(foodList(aiParse($("#ai-food-text").value))).length)$("#ai-food-add").click()},0)});
 function foodList(o){return !o||Array.isArray(o)?o:Array.isArray(o.items)?o.items:Array.isArray(o.foods)?o.foods:[o]}
 $("#ai-food-add").addEventListener("click",function(){
   var m=$("#ai-food-msg"),out=foodList(aiParse($("#ai-food-text").value)),date=S.date;
@@ -2889,7 +3020,7 @@ function aiRevPrompt(){return reviewPrompt({meds:$("#ai-rev-med").checked,diary:
 $("#ai-rev-copy").addEventListener("click",function(){
   var m=$("#ai-rev-msg"),p=aiRevPrompt();
   if(!p){aiErr(m,NOLOG);return}
-  aiCopy(p+AI_BLOCK,m,"Copied. Paste it into your AI, then paste the answer in step 3.");
+  aiCopy(p+AI_BLOCK,m);
 });
 $("#ai-rev-file").addEventListener("click",function(){
   var m=$("#ai-rev-msg"),p=aiRevPrompt();
@@ -3104,7 +3235,7 @@ $("#f-food").addEventListener("submit",async function(e){
   msg.className="msg";
   var add=function(items){saveDay(date,{foods:((S.days[date]||{}).foods||[]).map(copy).concat(items)});$("#in-food").value="";$("#in-kcal").value="";$("#in-prot").value=""};
   if(k!==""){var it={id:uid(),name:text,portion:"",kcal:Math.round(Number(k)||0),est:false,alc:ALC.test(text)};if(pg!=="")it.protein=Math.max(0,Math.round(Number(pg)||0));add([it]);msg.textContent=pg!==""?"Added.":"Added. No protein for this one: type it in the g box on the item if you know it.";return}
-  if(!S.sample){msg.textContent="No calories typed. Connect your AI below and they fill in by themselves, or copy and paste this one.";$("#ai-food-man").open=true;$("#ai-food-copy").click();$("#ai-food").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  if(!S.sample){msg.textContent="No calories typed. Type them in, or tap “"+$("#ai-food-copy").textContent.replace(/^1 · /,"")+"” below.";$("#ai-food").scrollIntoView({block:"nearest",behavior:"smooth"});return}
   btn.disabled=true;msg.textContent="Estimating calories and protein…";
   try{
     var out=await S.sample.json(FOOD_PROMPT+text.slice(0,1500),{modelTier:"quick"});
@@ -3114,6 +3245,22 @@ $("#f-food").addEventListener("submit",async function(e){
     else{add(items);msg.textContent="Added "+items.length+" item"+(items.length>1?"s":"")+", about "+num(items.reduce(function(a,f){return a+f.kcal},0))+" kcal. Estimates are approximate; edit any number."}
   }catch(err){msg.className="msg err";msg.textContent=estErr(err)}
   finally{btn.disabled=false}
+});
+function exPrompt(text,kg){return 'Estimate the calories burned by the exercise described below for a person weighing '+(kg?kg.toFixed(1):"60")+' kg, using standard MET values (kcal = MET x kg x hours). Reply with only a JSON array, one object per activity: {"name": string, "duration": string, "kcal": number}. Example: [{"name":"Tennis, singles","duration":"60 min","kcal":440}]. If no duration is given, assume 30 minutes and say so in "duration". If the text is not physical activity, reply [].\n\nExercise: '+text.slice(0,1000)}
+function exItems(out){return (Array.isArray(out)?out:[]).filter(function(o){return o&&o.name&&isFinite(Number(o.kcal))}).slice(0,10).map(function(o){
+      return {id:uid(),name:String(o.name).slice(0,80),duration:String(o.duration||"").slice(0,60),kcal:Math.max(0,Math.round(Number(o.kcal))),est:true};
+    });}
+$("#ai-ex-copy").addEventListener("click",function(){
+  var text=$("#in-ex").value.trim(),m=$("#ai-ex-msg");
+  if(!text){aiErr(m,"Type what you did in the box above first.");$("#in-ex").focus();return}
+  aiCopy(exPrompt(text,(S.days[S.date]&&S.days[S.date].weightKg)||latestKg())+AI_BLOCK,m,{short:true});
+});
+$("#ai-ex-add").addEventListener("click",function(){
+  var m=$("#ai-ex-msg"),out=foodList(aiParse($("#ai-ex-text").value)),items=exItems(out),date=S.date;
+  if(!items.length){aiErr(m,out?"No exercise with calories in that answer.":AI_BAD);return}
+  saveDay(date,{exercise:((S.days[date]||{}).exercise||[]).map(copy).concat(items)});
+  $("#in-ex").value="";$("#ai-ex-text").value="";m.className="msg";
+  m.textContent="Added, about "+num(items.reduce(function(a,x){return a+x.kcal},0))+" kcal burned. This is an estimate; edit any number.";
 });
 $("#f-ex").addEventListener("submit",async function(e){
   e.preventDefault();
@@ -3126,10 +3273,8 @@ $("#f-ex").addEventListener("submit",async function(e){
   var kg=(S.days[date]&&S.days[date].weightKg)||latestKg();
   btn.disabled=true;msg.textContent="Estimating calories burned…";
   try{
-    var out=await S.sample.json('Estimate the calories burned by the exercise described below for a person weighing '+(kg?kg.toFixed(1):"60")+' kg, using standard MET values (kcal = MET x kg x hours). Reply with only a JSON array, one object per activity: {"name": string, "duration": string, "kcal": number}. Example: [{"name":"Tennis, singles","duration":"60 min","kcal":440}]. If no duration is given, assume 30 minutes and say so in "duration". If the text is not physical activity, reply [].\n\nExercise: '+text.slice(0,1000),{modelTier:"quick"});
-    var items=(Array.isArray(out)?out:[]).filter(function(o){return o&&o.name&&isFinite(Number(o.kcal))}).slice(0,10).map(function(o){
-      return {id:uid(),name:String(o.name).slice(0,80),duration:String(o.duration||"").slice(0,60),kcal:Math.max(0,Math.round(Number(o.kcal))),est:true};
-    });
+    var out=await S.sample.json(exPrompt(text,kg),{modelTier:"quick"});
+    var items=exItems(out);
     if(!items.length){msg.className="msg err";msg.textContent="Couldn't work out the burn for that. Reword it or type the kcal yourself."}
     else{add(items);msg.textContent="Added, about "+num(items.reduce(function(a,x){return a+x.kcal},0))+" kcal burned"+(kg?" at "+kg.toFixed(1)+" kg":" (no weight logged yet, so 60 kg was assumed)")+". Estimates are rough; edit any number."}
   }catch(err){msg.className="msg err";msg.textContent=estErr(err)}
@@ -3162,10 +3307,9 @@ $("#tab-train").addEventListener("click",function(e){
   var dl=e.target.closest("[data-tgdel]");
   if(dl){var sd=dl.getAttribute("data-tgdel"),ix=+dl.getAttribute("data-tgi"),p2=tgPlan();
     var nm=(p2[sd].items[ix]||{}).name||"this exercise";
-    if(!confirm("Remove "+nm+" from "+p2[sd].t+"?"))return;
-    p2[sd].items.splice(ix,1);tgPlanSave(p2);return}
+    sure("Remove "+nm+" from "+p2[sd].t+"?","Remove",function(){p2[sd].items.splice(ix,1);tgPlanSave(p2)});return}
   var rs=e.target.closest("[data-tgreset]");
-  if(rs){if(confirm("Put both sessions back to the example plan? Anything you added or changed is lost. Your logged sessions and loads are kept."))tgPlanReset();return}
+  if(rs){sure("Put both sessions back to the example plan? Anything you added or changed is lost. Your logged sessions and loads are kept.","Put it back",tgPlanReset);return}
 });
 $("#tab-train").addEventListener("change",function(e){
   var f=e.target.getAttribute&&e.target.getAttribute("data-tgf");if(!f)return;
@@ -3671,7 +3815,7 @@ async function fileApply(r,file,msg){
     await Promise.all(writes);
     return {ok:true,text:"filed as "+names.join(", ")+"."+(skipped?" "+skipped+" item"+(skipped>1?"s were":" was")+" already in your log and skipped.":"")+(undated?" No date was found for "+undated+" of these, so today was used.":"")+" Check against the original; use Edit to fix anything."+r.note};
 }
-$("#ai-doc-copy").addEventListener("click",function(){aiCopy(DOC_PROMPT.replace("The image(s) are pages of","The attached file is")+AI_BLOCK,$("#ai-doc-msg"),"Copied. Paste it into your AI and attach the file.")});
+$("#ai-doc-copy").addEventListener("click",function(){aiCopy(DOC_PROMPT.replace("The image(s) are pages of","The attached file is")+AI_BLOCK,$("#ai-doc-msg"),{attach:"the file"})});
 $("#ai-doc-use").addEventListener("click",async function(){
   var m=$("#ai-doc-msg"),b=this,out=aiParse($("#ai-doc-text").value),file=($("#up-file").files||[])[0]||null;
   if(!out||Array.isArray(out)||!(out.reports||out.treatments||out.visits)){aiErr(m,AI_BAD);return}
@@ -3714,7 +3858,6 @@ document.addEventListener("click",function(e){
   }
   else if(act==="gotov"){S.openDoc=S.openDoc===id?null:id;renderVisitChart()}
   else if(act==="goto"){S.openMed=S.openMed===id?null:id;renderGantt()}
-  else if(act==="jump-backup"){e.preventDefault();if(location.hash!=="#records")location.hash="#records";setTimeout(function(){$("#bk-card").scrollIntoView({block:"center",behavior:"smooth"});$("#bk-go").focus({preventScroll:true})},60)}
   else if(act==="jump-add"){e.preventDefault();$("#add-card").scrollIntoView({block:"start",behavior:"smooth"})}
   else if(act==="view")openViewer(id,b.dataset.name);
   else if(act==="view-close")closeViewer();
@@ -4509,166 +4652,51 @@ $("#tab-train").addEventListener("click",function(e){
   tgSave({log:tgLog().concat([{date:d,s:sid,kcal:kc,loads:snap,names:nms}]).slice(-200),done:{},doneDate:d});
   renderTrain();
 });
-/* ---------- your own AI, connected with your own key ----------
-   The key and the choice of company stay in this browser (localStorage), outside the log and its backups.
-   Requests go straight from this page to that company. Nothing is sent until a key is added. */
-var AIP={
-  gemini:{n:"Gemini",co:"Google",host:"https://generativelanguage.googleapis.com/v1beta",key:"https://aistudio.google.com/apikey",
-    steps:["Open <a href=\"https://aistudio.google.com/apikey\" target=\"_blank\" rel=\"noopener\">Google AI Studio</a> and sign in with a Google account.","Tap <b>Create API key</b> and copy it."],
-    note:"Google offers a free tier, with daily limits, so you can start without paying. On the free tier Google may use what you send to improve its products, so think before you send a diary, meds or reports."},
-  claude:{n:"Claude",co:"Anthropic",host:"https://api.anthropic.com/v1",
-    steps:["Open the <a href=\"https://platform.claude.com/settings/keys\" target=\"_blank\" rel=\"noopener\">Claude Console</a> and sign in. Add a little credit under Billing.","Tap <b>Create Key</b> and copy it."],
-    note:"This is billed separately from a Claude subscription. A meal costs well under a cent. A full analysis costs more, usually some cents."},
-  openai:{n:"ChatGPT",co:"OpenAI",host:"https://api.openai.com/v1",
-    steps:["Open the <a href=\"https://platform.openai.com/api-keys\" target=\"_blank\" rel=\"noopener\">OpenAI keys page</a> and sign in. Add a little credit under Billing.","Tap <b>Create new secret key</b> and copy it."],
-    note:"This is billed separately from a ChatGPT subscription. A meal costs well under a cent. A full analysis costs more, usually some cents."},
-  grok:{n:"Grok",co:"xAI",host:"https://api.x.ai/v1",
-    steps:["Open the <a href=\"https://console.x.ai\" target=\"_blank\" rel=\"noopener\">xAI Console</a> and sign in. Add a little credit under Billing.","Open <b>API Keys</b>, create one and copy it."],
-    note:"This is billed separately from an X or SuperGrok subscription. Meals cost very little. A full analysis costs more."},
-  deepseek:{n:"DeepSeek",co:"DeepSeek",host:"https://api.deepseek.com",
-    steps:["Open the <a href=\"https://platform.deepseek.com/api_keys\" target=\"_blank\" rel=\"noopener\">DeepSeek keys page</a> and sign in. Top up a small amount.","Tap <b>Create new API key</b> and copy it."],
-    note:"The DeepSeek app is free, but a key is paid as you go. Meals cost very little. DeepSeek’s privacy policy says data is stored in China and may be used to train its models, so think before you send a diary, meds or reports."},
-  kimi:{n:"Kimi",co:"Moonshot AI",host:"https://api.moonshot.ai/v1",
-    steps:["Open the <a href=\"https://platform.kimi.ai/console/api-keys\" target=\"_blank\" rel=\"noopener\">Kimi keys page</a> and sign in. Top up a small amount.","Create an API key and copy it. It has to come from platform.kimi.ai. Keys from the China site, platform.kimi.com, don’t work here."],
-    note:"This is billed separately from the Kimi app. Meals cost very little. Read Moonshot AI’s privacy policy before you send a diary, meds or reports."}};
-var aiCfg=null,aiPick="gemini";
-function aiE(code){return Object.assign(new Error(code),{code:code})}
-async function aiFetch(p,key,path,body){
-  var h={"content-type":"application/json"};
-  if(p==="gemini")h["x-goog-api-key"]=key;
-  else if(p==="claude"){h["x-api-key"]=key;h["anthropic-version"]="2023-06-01";h["anthropic-dangerous-direct-browser-access"]="true"}
-  else h.authorization="Bearer "+key;
-  var c=new AbortController(),tm=setTimeout(function(){c.abort()},240000),r,j=null;
-  try{
-    r=await fetch(AIP[p].host+path,{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal,referrerPolicy:"no-referrer"});
-    j=await r.json().catch(function(){return null});
-  }catch(e){throw aiE(c.signal.aborted?"timeout":"offline")}finally{clearTimeout(tm)}
-  if(r.ok)return j||{};
-  var t=JSON.stringify(j||"");
-  if(p!=="gemini"&&(r.status===402||/insufficient[_ ](quota|balance|funds)|exceeded_current_quota|\bcredits?\b|billing details/i.test(t)))throw aiE("no_credit");
-  if(r.status===401||r.status===403||/API_KEY_INVALID|API key not valid|incorrect API key/i.test(t))throw aiE("bad_key");
-  if(r.status===429)throw aiE("rate_limited");
-  if(r.status===413)throw aiE("too_long");
-  if(r.status>=500)throw aiE("busy");
-  throw aiE("bad_model");
-}
-/* ask the company which models this key can use, so the page keeps working when old ones retire */
-async function aiModels(p,key){
-  var j=await aiFetch(p,key,p==="gemini"?"/models?pageSize=1000":p==="claude"?"/models?limit=100":"/models"),ids;
-  var ver=function(s){return (s.match(/\d+(?:\.\d+)*/)||["0"])[0].split(".").map(Number)};
-  var newest=function(a,b){var x=ver(a),y=ver(b);return (y[0]||0)-(x[0]||0)||(y[1]||0)-(x[1]||0)||a.length-b.length};
-  var pick=function(res){var o=[];res.forEach(function(re){o=o.concat(ids.filter(function(i){return re.test(i)&&o.indexOf(i)<0}).slice(0,2))});return o.slice(0,4)};
-  if(p==="gemini"){
-    ids=(j.models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf("generateContent")>=0}).map(function(m){return String(m.name).replace(/^models\//,"")}).sort(newest);
-    return {quick:pick([/^gemini-[\d.]+-flash-lite$/,/^gemini-[\d.]+-flash$/,/^gemini-[\d.]+-(?!pro)[a-z]+$/]),complex:pick([/^gemini-[\d.]+-flash$/,/^gemini-[\d.]+-flash-lite$/,/^gemini-[\d.]+-(?!pro)[a-z]+$/])};
-  }
-  ids=(j.data||[]).map(function(m){return String(m.id)}); /* Claude lists newest first */
-  if(p==="claude")return {quick:pick([/^claude-haiku/,/^claude-sonnet/]),complex:pick([/^claude-opus/,/^claude-sonnet/])};
-  ids.sort(newest);
-  if(p==="grok"){var g=pick([/^grok-[\d.]+$/,/^grok-[\d.]+-(fast|mini)$/]);return {quick:g,complex:g}}
-  if(p==="deepseek"){var fl=[/^deepseek-flash$/,/^deepseek-v[\d.]+-flash$/];return {quick:pick(fl),complex:pick([/^deepseek-v[\d.]+-pro$/].concat(fl)),img:pick(fl)}} /* only Flash reads pictures */
-  if(p==="kimi"){
-    var ki=[/^kimi-k[\d.]+$/,/^kimi-k[\d.]+-pro$/,/^kimi-k[\d.]+-flash$/],all=ids,out={quick:pick([ki[2],ki[0],ki[1]]),complex:pick(ki)};
-    ids=all.filter(function(i){return !(j.data||[]).some(function(m){return m.id===i&&m.supports_image_in===false})});out.img=pick(ki);return out;
-  }
-  return {quick:pick([/^gpt-[\d.]+-(luna|nano)$/,/^gpt-[\d.]+-mini$/]),complex:pick([/^gpt-[\d.]+-sol$/,/^gpt-[\d.]+$/,/^gpt-[\d.]+-(terra|mini|luna)$/])};
-}
-function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1]||"")};r.onerror=no;r.readAsDataURL(blob)})}
-async function aiCall(cfg,model,prompt,o,quick){
-  var im=[],i,j,t="",p=cfg.p;
-  for(i=0;i<(o.images||[]).length;i++)im.push({m:o.images[i].type||"image/jpeg",d:await b64(o.images[i])});
-  if(p==="gemini"){
-    j=await aiFetch(p,cfg.key,"/models/"+encodeURIComponent(model)+":generateContent",{contents:[{role:"user",parts:im.map(function(x){return {inlineData:{mimeType:x.m,data:x.d}}}).concat([{text:prompt}])}],generationConfig:{responseMimeType:"application/json"}});
-    var c=(j.candidates||[])[0];if(!c||(j.promptFeedback&&j.promptFeedback.blockReason))throw aiE("refused");
-    if(c.finishReason==="MAX_TOKENS")throw aiE("too_long");
-    t=((c.content||{}).parts||[]).filter(function(x){return !x.thought}).map(function(x){return x.text||""}).join("");
-    if(!t&&c.finishReason&&c.finishReason!=="STOP")throw aiE("refused");
-  }else if(p==="claude"){
-    j=await aiFetch(p,cfg.key,"/messages",{model:model,max_tokens:quick?8000:32000,messages:[{role:"user",content:im.map(function(x){return {type:"image",source:{type:"base64",media_type:x.m,data:x.d}}}).concat([{type:"text",text:prompt}])}]});
-    if(j.stop_reason==="refusal")throw aiE("refused");
-    if(j.stop_reason==="max_tokens")throw aiE("too_long");
-    t=(j.content||[]).map(function(x){return x.type==="text"?x.text:""}).join("");
-  }else if(p==="deepseek"||p==="kimi"){
-    var bd={model:model,messages:[{role:"user",content:im.length?im.map(function(x){return {type:"image_url",image_url:{url:"data:"+x.m+";base64,"+x.d}}}).concat([{type:"text",text:prompt}]):prompt}]};
-    if(p==="kimi"){bd.reasoning_effort=quick?"low":"high";bd.max_completion_tokens=32000}
-    else{bd.thinking={type:quick?"disabled":"enabled"};bd.max_tokens=quick?8000:32000}
-    j=await aiFetch(p,cfg.key,"/chat/completions",bd);
-    var ch=(j.choices||[])[0];if(!ch)throw aiE("busy");
-    if(ch.finish_reason==="length")throw aiE("too_long");if(ch.finish_reason==="content_filter")throw aiE("refused");
-    if(ch.finish_reason==="insufficient_system_resource"||ch.finish_reason==="aborted")throw aiE("busy");
-    t=(ch.message||{}).content||"";
-  }else{
-    j=await aiFetch(p,cfg.key,"/responses",{model:model,store:false,input:[{role:"user",content:im.map(function(x){return {type:"input_image",image_url:"data:"+x.m+";base64,"+x.d}}).concat([{type:"input_text",text:prompt}])}]});
-    (j.output||[]).forEach(function(x){(x.content||[]).forEach(function(y){if(y.type==="output_text")t+=y.text;else if(y.type==="refusal")throw aiE("refused")})});
-    if(j.status==="incomplete")throw aiE("too_long");
-  }
-  return t;
-}
-async function aiAsk(cfg,prompt,o){
-  o=o||{};var quick=o.modelTier==="quick",list=((o.images||[]).length&&cfg.models.img&&cfg.models.img.length?cfg.models.img:cfg.models[quick?"quick":"complex"]),err=null;
-  for(var i=0;i<list.length;i++){
-    try{return await aiCall(cfg,list[i],prompt,o,quick)}
-    catch(e){err=e;if(["bad_model","busy","rate_limited","refused"].indexOf(e.code)<0)throw e}
-  }
-  throw err||aiE("bad_model");
-}
-function aiSample(cfg){return {
-  ask:function(p,o){return aiAsk(cfg,p,o)},
-  json:async function(p,o){var out=aiParse(await aiAsk(cfg,p,o));if(out==null)throw aiE("invalid_json");return out},
-  limits:async function(){return {images:{maxCount:6}}}}}
+/* ---------- Claude, when it hosts this page ----------
+   Everywhere else the page never contacts an AI itself: people tap Ask and paste the answer back. */
+var aiCfg=null; /* {n: name, co: company, s: how to ask it} */
 /* one plain sentence for each way a request can fail; "" when it is something else */
-function aiWhy(c){var n=aiCfg?AIP[aiCfg.p].n:"your AI";return {
-  bad_key:n+" did not accept the key. Open “My AI” and paste it again.",
-  no_credit:"Your "+n+" API account has no credit left. Add some on its billing page, or switch AI in “My AI”.",
-  rate_limited:n+" says you’ve reached its limit for now. Wait a minute and try again. On a free plan, the daily limit may be used up.",
-  busy:n+" is busy right now. Try again in a minute.",offline:"Couldn’t reach "+n+". Check your internet connection and try again.",
-  timeout:n+" took too long to answer. Try again.",too_long:"That was too long for "+n+". Try with less text.",
-  refused:n+" would not answer that one.",bad_model:n+" didn’t accept the request. Open “My AI” and connect again to refresh it.",
+function aiWhy(c){var n=aiCfg?aiCfg.n:"your AI";return {
+  rate_limited:n+" is getting too many questions at once. Wait a minute and try again.",
+  too_long:"That was too long for "+n+". Try with less text.",
+  refused:n+" would not answer that one.",
+  usage_limit:"You’ve reached your Claude usage limit for now. Try again after it resets.",
+  not_granted:"Claude wasn’t allowed to answer on this page. Reload the page, try again and choose Allow.",
+  sampling_disabled:"Claude isn’t available for this account right now.",session_expired:"Sign in to Claude again, then try once more.",
+  prompt_too_large:"That was too long for "+n+". Try with less text.",image_rejected:"Claude couldn’t open that picture. Try a different photo.",
+  empty_completion:n+" didn’t write an answer. Try again.",upstream_error:"The connection to "+n+" dropped. Try again in a moment.",
   invalid_json:n+" answered in a form this page couldn’t read. Try again."}[c]||""}
 function aiApply(){
-  var on=!!aiCfg,b=document.body;S.sample=on?aiSample(aiCfg):null;S.canImages=on;S.imgMax=6;b.classList.toggle("hasai",on);
-  document.querySelectorAll("[data-aiconn]").forEach(function(x){x.textContent=on?"My AI: "+AIP[aiCfg.p].n+" ✓":x.dataset.aiconn});
-  document.querySelectorAll("[data-ainame]").forEach(function(x){x.textContent=on?AIP[aiCfg.p].n+" ("+AIP[aiCfg.p].co+")":""});
+  var on=!!aiCfg,b=document.body;S.sample=on?aiCfg.s:null;S.canImages=on;S.imgMax=6;b.classList.toggle("hasai",on);
+  document.querySelectorAll("[data-aiconn]").forEach(function(x){x.textContent=on?"My AI: "+aiCfg.n+" ✓":x.dataset.aiconn});
+  var w=aiWeb(),wn=w&&AIW[w].n;
+  if(!on&&w){$("#ai-pill").textContent="🤖 My AI"+(wn?": "+wn:"");document.querySelectorAll(".exai[data-aiconn]").forEach(function(x){x.textContent="Use another AI"})}
+  document.querySelectorAll("[data-aiweb]").forEach(function(x){x.textContent="1 · Ask "+(wn||"my AI")});
+  document.querySelectorAll("#aiw-seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.aiw===w))});
+  document.querySelectorAll("[data-aion]").forEach(function(x){x.textContent=on?"✓ "+aiCfg.n+" is on.":""});
+  document.querySelectorAll("[data-ainame]").forEach(function(x){x.textContent=on?aiCfg.n+" ("+aiCfg.co+")":""});
 }
-function aiShow(){
-  var a=AIP[aiPick];
-  document.querySelectorAll("#aic-seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.aip===aiPick))});
-  $("#aic-steps").innerHTML=a.steps.map(function(s){return "<li>"+s+"</li>"}).join("");$("#aic-note").textContent=a.note;
-  $("#aic-off").hidden=!aiCfg;
-}
-document.addEventListener("click",function(e){
-  if(!e.target.closest("[data-aiconn]"))return;
-  if(aiCfg)aiPick=aiCfg.p;aiShow();$("#aic-key").value="";$("#aic-msg").className="msg";$("#aic-msg").textContent=aiCfg?"Connected to "+AIP[aiCfg.p].n+". Paste a new key only if you want to change it.":"";
-  $("#aic").showModal();
+function aiOpen(){$("#aic").showModal()}
+document.addEventListener("click",function(e){if(e.target.closest("[data-aiconn]")){aiNext=null;aiOpen()}});
+$("#aiw-seg").addEventListener("click",function(e){
+  var b=e.target.closest("[data-aiw]");if(!b)return;
+  S.aiweb=b.dataset.aiw;try{localStorage.setItem("hl.aiweb",S.aiweb)}catch(x){}
+  aiApply();
+  var go=aiNext;aiNext=null;$("#aic").close();if(go)go();
 });
-$("#aic-seg").addEventListener("click",function(e){var b=e.target.closest("[data-aip]");if(b){aiPick=b.dataset.aip;aiShow();$("#aic-msg").textContent=""}});
 $("#aic-x").addEventListener("click",function(){$("#aic").close()});
 $("#aic").addEventListener("click",function(e){if(e.target===this)this.close()});
-$("#aic-off").addEventListener("click",function(){try{localStorage.removeItem("hl.ai")}catch(e){}aiCfg=null;aiApply();aiShow();$("#aic-key").value="";$("#aic-msg").className="msg";$("#aic-msg").textContent="Disconnected. The key was removed from this browser."});
-$("#aic-form").addEventListener("submit",async function(e){
-  e.preventDefault();var p=aiPick,key=$("#aic-key").value.trim(),m=$("#aic-msg"),b=$("#aic-go"),was=aiCfg;
-  if(!key){aiErr(m,"Paste your key first.");return}
-  if(/[^\x21-\x7e]/.test(key)){aiErr(m,"That doesn’t look like a key. Copy it again, without spaces.");return}
-  b.disabled=true;m.className="msg";m.textContent="Checking with a test meal…";
-  try{
-    var cfg={p:p,key:key};aiCfg=cfg;cfg.models=await aiModels(p,key);
-    if(!cfg.models.quick.length||!cfg.models.complex.length)throw aiE("bad_model");
-    var t=foodItems(await aiSample(cfg).json(FOOD_PROMPT+"2 boiled eggs",{modelTier:"quick"}));if(!t.length)throw aiE("invalid_json");
-    try{localStorage.setItem("hl.ai",JSON.stringify(cfg))}catch(x){}
-    aiApply();aiShow();$("#aic-key").value="";m.className="msg ok";m.textContent="Connected. It says 2 boiled eggs are about "+num(t.reduce(function(a,f){return a+f.kcal},0))+" kcal. From now on, just type your food and tap Add.";
-  }catch(err){var w=aiWhy(err&&err.code)||"That didn’t work. Try again.";aiCfg=was;aiErr(m,w)}
-  b.disabled=false;
-});
 /* with an AI connected, each "Ask my AI" button runs its section's copy button, which asks directly and fills in the answer */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-aiask]");if(b)document.getElementById(b.dataset.aiask).click()});
 async function aiRun(text,msg){
   var box=msg.closest(".aibox"),btn=box.querySelector("[id$=-copy]"),ta=box.querySelector(".aiin textarea"),go=box.querySelector(".aiin button");
-  var ask=box.querySelector("[data-aiask]");if(btn.disabled)return;btn.disabled=true;if(ask)ask.disabled=true;msg.className="msg";msg.textContent=AIP[aiCfg.p].n+" is working on it… this can take a minute or two.";
+  var ask=box.querySelector("[data-aiask]");if(btn.disabled)return;btn.disabled=true;if(ask)ask.disabled=true;msg.className="msg";msg.textContent=aiCfg.n+" is working on it… this can take a minute or two.";
   try{ta.value=await S.sample.ask(text,{modelTier:"complex"});msg.textContent="";go.click()}
   catch(e){aiErr(msg,aiWhy(e&&e.code)||"That didn’t work. Try again.")}
   btn.disabled=false;if(ask)ask.disabled=false;
 }
-try{aiCfg=JSON.parse(localStorage.getItem("hl.ai")||"null");if(!aiCfg||!AIP[aiCfg.p]||!aiCfg.key||!aiCfg.models)aiCfg=null}catch(e){aiCfg=null}
+/* earlier versions could keep an access code for an AI company in this browser: clear it */
+try{localStorage.removeItem("hl.ai")}catch(e){}
 aiApply();
 
 /* ---------- skincare from a form, a photo or the reader's own AI ---------- */
@@ -4700,7 +4728,7 @@ $("#sk-file").addEventListener("change",async function(){
   catch(e){aiErr(m,aiWhy(e&&e.code)||"That didn’t work. Try again, or type the product in above.")}
   inp.value="";inp.disabled=false;
 });
-$("#ai-sk-copy").addEventListener("click",function(){aiCopy(SK_PROMPT+AI_BLOCK,$("#sk-msg"),"Copied. Paste it into your AI and attach the photo.")});
+$("#ai-sk-copy").addEventListener("click",function(){aiCopy(SK_PROMPT+AI_BLOCK,$("#sk-msg"),{attach:"the photo"})});
 $("#ai-sk-use").addEventListener("click",function(){
   var m=$("#sk-msg"),out=aiParse($("#ai-sk-text").value);if(!Array.isArray(out)){aiErr(m,AI_BAD);return}
   var s=skAddAll(out);if(!s){aiErr(m,"Your AI found no products in the photo.");return}
@@ -4727,7 +4755,7 @@ $("#ai-tg-copy").addEventListener("click",function(){
     sex:st.sex==="m"?"male":"female",heightCm:st.heightCm,weightKg:kg,goalWeightKg:st.goalKg,bmi:bmiOf(kg)?+bmiOf(kg).toFixed(1):null,
     leanMassKgEstimate:f?+f.toFixed(1):null,weightTrendKgPerWeek:trendStats().kgPerWeek,avgKcalLast7LoggedDays:w.kavg?Math.round(w.kavg):null,avgProteinG:w.pavg?Math.round(w.pavg):null,
     energyAvailability:kn&&f?+((ke-kx)/kn/f).toFixed(1):null,exerciseLast14Days:ex.slice(-30)};
-  aiCopy(TG_PROMPT+JSON.stringify(data)+AI_BLOCK,m,kg?"Copied. Paste it into your AI, then paste the answer in step 3.":"Copied, but no weight is logged yet. Add one on the Daily page for a plan sized to you.");
+  aiCopy(TG_PROMPT+JSON.stringify(data)+AI_BLOCK,m,kg?null:{tail:"No weight is logged yet, so add one on the Daily page for a plan sized to you."});
 });
 $("#ai-tg-use").addEventListener("click",function(){
   var m=$("#ai-tg-msg"),o=aiParse($("#ai-tg-text").value),n=0;
@@ -4735,11 +4763,13 @@ $("#ai-tg-use").addEventListener("click",function(){
   var s=function(k){var x=o&&o[k]||{};return {t:"Session "+k,sub:String(x.focus||"").slice(0,60),items:items(x.items,12)}};
   var A=s("A"),B=s("B");
   if(!A.items.length||!B.items.length){aiErr(m,AI_BAD);return}
-  if(S.train&&S.train.plan&&!confirm("Replace your current plan with this one? Your logged sessions are kept."))return;
+  var use=function(){
   S.tgEdit=null;
   tgSave({plan:{A:A,B:B,daily:items(o.daily,10),note:String(o.note||"").slice(0,900)},done:{},dtick:{}});
   $("#ai-tg-text").value="";aiToggle("tg",false);renderTrain();
   m.className="msg";m.textContent="Your plan is ready. Tap Edit on a session to change anything.";
+  };
+  if(S.train&&S.train.plan)sure("Replace your current plan with this one? Your logged sessions are kept.","Replace",use);else use();
 });
 /* ---------- skincare ---------- */
 var SK_G=[["am","☀️ Morning","ol"],["pm","🌙 Evening","ol"],["eye","👁 Eye area","ul"],["lip","👄 Lips","ul"]];
@@ -4839,16 +4869,15 @@ var BK_PRIV=["examples","brain","context","insights","menuprefs","menus","remind
 function bkSlug(x){return String(x==null?"":x).replace(/[^A-Za-z0-9]+/g,"-").slice(0,60).replace(/^-+|-+$/g,"")}/* ASCII only: zip name encoding is not portable */
 function bkDays(d){if(!d)return null;return Math.round((Date.parse(today())-Date.parse(d))/864e5)}
 function renderBackup(){
-  var w=$("#bk-when"),c=$("#bk-card");if(!w)return;
+  var w=$("#bk-when");if(!w)return;
   var last=(S.backup&&S.backup.last)||null,n=bkDays(last);
   var btn=$("#bk-go");
   if(btn&&S.dl===null){btn.disabled=true;btn.textContent="Saving files isn\u2019t available here";
     $("#bk-blurb").textContent="Open this log in a browser tab to download a backup.";}
-  c.classList.toggle("stale",n===null||n>14);
   var pill=$("#bk-pill"),used=Object.keys(S.days).length+Object.keys(S.diary).length+S.meds.length+S.reports.length>0;
   pill.classList.toggle("stale",used&&(n===null||n>14));
   pill.textContent="\u{1F4BE} Back up"+(n===null?(used?" \u00b7 never done":""):n===0?" \u00b7 done today":" \u00b7 "+n+(n===1?" day":" days")+" ago");
-  w.textContent=last?(n===0?"Backed up today":n===1?"Backed up yesterday":"Last backup "+n+" days ago"):"Never backed up";
+  w.textContent=last?(n===0?"Backed up today.":n===1?"Backed up yesterday.":"Last backup "+n+" days ago."):"Never backed up.";
 }
 async function bkRun(){
   var btn=$("#bk-go"),msg=$("#bk-msg");
@@ -5030,19 +5059,23 @@ function bkIndex(out,man){
   "<header><h1>Health Log \u2014 full backup</h1><p>Exported "+E(out._exported)+" \u00b7 "+out._total_documents+
   " records \u00b7 "+man.length+" original files \u00b7 works offline, no account needed</p></header><nav>"+nav.join("")+"</nav><main>"+sec.join("")+"</main></body></html>";
 }
-$("#tab-records").addEventListener("click",function(e){if(e.target.closest("#bk-go"))bkRun()});
+$("#bk-go").addEventListener("click",bkRun);
+$("#bk-pill").addEventListener("click",function(){$("#bk-msg").className="msg";$("#bk-msg").textContent="";renderBackup();bkStats();$("#bk").showModal()});
+$("#bk-x").addEventListener("click",function(){$("#bk").close()});
+$("#bk").addEventListener("click",function(e){if(e.target===this)this.close()});
 function bkStats(){var el=$("#bk-stats");if(!el||!window.localStats)return;
-  window.localStats().then(function(r){el.textContent=r.records+" records and "+r.files+" files stored in this browser"+(r.bytes?" ("+(r.bytes/1048576).toFixed(1)+" MB)":"")}).catch(function(){});}
+  window.localStats().then(function(r){el.textContent=r.records+" records and "+r.files+" files stored in this browser"+(r.bytes?" ("+(r.bytes/1048576).toFixed(1)+" MB)":"")+"."}).catch(function(){});}
 $("#bk-imp").addEventListener("change",async function(e){
   var f=e.target.files&&e.target.files[0],msg=$("#bk-msg");e.target.value="";
   if(!f)return;
-  if(!confirm("Restore from this backup?\n\nRecords with the same date or id will be overwritten by the backup's version. Anything in the backup that is missing here will be added. Nothing else is removed.\n\nIf you are not sure, download a backup of what is here first."))return;
+  sure("Restore from this backup?\n\nRecords with the same date or id will be overwritten by the backup's version. Anything in the backup that is missing here will be added. Nothing else is removed.\n\nIf you are not sure, download a backup of what is here first.","Restore",async function(){
   msg.className="msg";msg.textContent="Reading the backup\u2026";
   try{
     var r=await window.localRestore(f,function(t){msg.textContent=t});
-    msg.className="msg ok";msg.textContent="Restored "+r.records+" records and "+r.files+" files.";
+    msg.className="msg ok";msg.textContent="Restored "+r.records+" records and "+r.files+" files."+(r.missed?" "+r.missed+" could not be brought over.":"");
     bkStats();
-  }catch(err){msg.className="msg err";msg.textContent="Restore failed: "+((err&&err.message)||"unknown")+". Nothing was changed.";}
+  }catch(err){msg.className="msg err";msg.textContent="Restore failed: "+((err&&err.message)||"unknown")+(window.hlHost?". Some entries may already be here. It is safe to try again.":". Nothing was changed.");}
+  });
 });
 
 /* ---------- tabs ---------- */
@@ -5058,7 +5091,6 @@ function showTab(){
   if(tab==="diary")renderDiary();
   if(tab==="treasure")renderTreasure();else S.trUnlocked=false;
   if(tab==="menu")renderMenu();
-  if(tab==="records"){renderBackup();bkStats()}
   if(tab==="train")renderTrain();
 }
 window.addEventListener("hashchange",showTab);
@@ -5079,27 +5111,41 @@ window.addEventListener("focus",rollDay);
 showTab();renderRecords();
 
 async function start(){
+  if(window.hlHost){
+    document.body.classList.add("host");
+    $("#bk-blurb").textContent="This saves every page: weight, food, exercise, measurements, training, records, treasure box, diary and your uploaded files. You get one zip file to keep, and you can read it on any computer without an account.";
+    $("#bk-move").textContent="Coming from the free version, or another copy? Download a full backup there, then choose the zip file here.";
+    $("#up-where").textContent="Files are kept with this page in your Claude account. Photos are shrunk before saving and a file already in your record is not stored twice.";
+  }
   var status=$("#status");
-  if(!window.claude||!window.claude.use){status.textContent="Preview only";banner("This browser cannot store data (private window, or storage blocked). Nothing you type will be kept.");document.body.classList.add("ro");return}
-  var db=await window.claude.use("db");
-  if(!db){status.textContent="Not connected";banner("Local storage could not be opened, so nothing can be saved. Try a normal (not private) window.");document.body.classList.add("ro");return}
+  if(!window.hlApp||!window.hlApp.use){status.textContent="Preview only";banner("This browser cannot store data (private window, or storage blocked). Nothing you type will be kept.");document.body.classList.add("ro");return}
+  var db=await window.hlApp.use("db");
+  var HH=window.hlHost;
+  if(!db&&HH&&HH.why==="visitor"){status.textContent="Preview";banner("This is someone else’s copy, so nothing can be saved here. To get your own private one, open this page’s menu in Claude and choose Duplicate or Make your own. Saving needs a paid Claude plan. Free for everyone, no account: jeannehsuhsu.github.io/health-log");document.body.classList.add("ro");return}
+  if(!db&&HH){status.textContent="Can’t save here";banner("Claude can’t save entries in this copy. Saving needs a paid Claude plan, and Claude has to turn on storage when it publishes the page (see the README). Free for everyone, no account: jeannehsuhsu.github.io/health-log");document.body.classList.add("ro");return}
+  if(!db){status.textContent="Not connected";banner("Nothing can be saved here. If this is a preview inside an AI app, open the log in a normal browser window instead. If it is a private window, use a normal one.");document.body.classList.add("ro");return}
   S.db=db;
-  window.claude.use("user").then(async function(u){
+  if(HH){
+    var hold=function(on){document.body.classList.toggle("hold",on);document.querySelectorAll('[id^="tab-"]').forEach(function(x){x.inert=on})};
+    hold(true);HH.ready=function(){hold(false);seedExamples()};
+    HH.fail=function(e){if(e&&e.code!=="invalid_argument")banner("The connection to your saved entries was lost. Reload the page before you type anything else.");hold(true)};
+  }
+  window.hlApp.use("user").then(async function(u){
     try{if(u&&u.canEdit&&(await u.canEdit())===false){document.body.classList.add("ro");renderDay()}}catch(e){}
   });
-  window.claude.use("assets").then(function(a){S.assets=a;showUsage()});
-  window.claude.use("downloads").then(function(d){S.dl=d;renderBackup()},function(){});
-  window.claude.use("sample").then(async function(s){
-    if(!s)return;S.sample=s;
+  window.hlApp.use("assets").then(function(a){S.assets=a;showUsage()});
+  window.hlApp.use("downloads").then(function(d){S.dl=d;renderBackup()},function(){});
+  window.hlApp.use("sample").then(async function(s){
+    if(!s)return;if(HH){aiCfg={n:"Claude",co:"Anthropic",s:s};aiApply();$("#aic-h").textContent="Claude";S.canImages=false}else S.sample=s;
     document.body.classList.add("hasai");
     try{var lim=await s.limits();if(lim&&lim.images){S.canImages=true;S.imgMax=Math.max(1,Math.min(6,lim.images.maxCount||4))}}catch(e){}
   });
   var need=["days","settings","reports","meds","visits"];
-  var timer=setTimeout(function(){status.textContent="Can't reach your saved data yet";banner("Still loading from this browser's storage…")},10000);
+  var timer=setTimeout(function(){status.textContent="Can't reach your saved data yet";banner(HH?"Still loading your saved entries from Claude. Check your internet connection.":"Still loading from this browser's storage…")},10000);
   var got=function(name,meta){
     if(meta&&meta.fromCache)return;
     S.loaded[name]=true;
-    if(need.every(function(n){return S.loaded[n]})){clearTimeout(timer);banner("");status.textContent="Saved on this computer · "+fmt(today(),true)}
+    if(need.every(function(n){return S.loaded[n]})){clearTimeout(timer);banner("");status.textContent=(HH?"Saved in your Claude account · ":"Saved on this computer · ")+fmt(today(),true)}
   };
   var fail=function(){clearTimeout(timer);status.textContent="Not connected";banner("Stored data could not be read. Close and reopen the page to try again.")};
   db.collection("days").onSnapshot(function(snap){
@@ -5117,7 +5163,7 @@ async function start(){
   db.doc("private/insights").onSnapshot(function(snap){var d=snap.exists?snap.data():null;S.noticed=d&&Array.isArray(d.items)?d.items:[];renderNoticed()},function(){});
   db.doc("private/context").onSnapshot(function(snap){S.ctx=snap.exists?String(snap.data().text||""):"";var ta=$("#ctx-text");if(document.activeElement!==ta)ta.value=S.ctx},function(){});
   db.collection("treasure").onSnapshot(function(snap){var m={};snap.docs.forEach(function(doc){m[doc.id]=doc.data()});S.treasure=m;if(!$("#tab-treasure").hidden)renderTreasure()},function(){});
-  seedExamples();
+  if(!HH)seedExamples(); /* in Claude, wait until the saved list has arrived */
   db.doc("private/shopping").onSnapshot(function(snap){S.mnShop=snap.exists?String(snap.data().text||""):"";var t=$("#mn-shop");if(t&&document.activeElement!==t)t.value=S.mnShop},function(){});
   db.doc("private/menuprefs").onSnapshot(function(snap){S.mnKitchen=snap.exists?String(snap.data().text||""):"";var ta=$("#mn-kitchen");if(ta&&document.activeElement!==ta)ta.value=S.mnKitchen},function(){});
   db.doc("private/menus").onSnapshot(function(snap){var d=snap.exists?snap.data():null;S.menus=d&&d.plans&&typeof d.plans==="object"?d.plans:{};if(!$("#tab-menu").hidden)renderMenu();try{renderDay()}catch(e){}},function(){});
@@ -5136,26 +5182,28 @@ async function start(){
 }
 /* treasures */
 /* Example notes, added once. They are ordinary treasures: edit or delete them freely. */
-var TR_EXAMPLES=[{"id": "example-stephanie-estima", "n": 3, "title": "Dr. Stephanie Estima: Pilates alone won't protect your bones — Diary of a CEO", "url": "https://www.youtube.com/watch?v=HwVn3WMv5oI", "summary": ["Her thesis: women are taught to lose, and should be asking what they can gain — muscle, bone density, tendon and ligament capacity. \"When you're 65, you have osteoporosis, you haven't won. You've been tricked.\"", "The Pilates point is narrower than the title. She does Pilates twice a week and loves it. It trains endurance and the pelvic floor; it does not load bone or build enough muscle on its own.", "Four types: Overwhelmed Olivia (too much information, does nothing), Skinny-Fat Sophia (slim, under-muscled, afraid of weights and food), Exorcist Emily (trains hard, under-eats), Dialed-In Diana (trains, eats and recovers).", "The training target: 3–4 strength days a week, about 10 sets per muscle group per week, each set stopped 1–3 reps short of failure. It does not have to be heavy.", "Things people quit as they age and shouldn't: sprinting, jumping, getting up off the floor, and stopping quickly without falling.", "Her own story is the warning. On stage at 11% body fat she had no period, wasn't sleeping and was starving, and it was the most complimented she had ever been.", "Trust: the direction is right and the trials back it. Several numbers are loose, she is a chiropractor with a book coming, and the ketones on the table belong to a company the host co-owns."], "body": "Why I saved this: most health episodes are about what to take or what to measure. This one is about what the body needs to be built out of, and what being small costs later if nothing is built underneath it.\n\nDr. Stephanie Estima, 48. Chiropractor, 20 years in practice, undergraduate degree in neuroscience and psychology, former figure competitor, host of the podcast Better. Author of The Betty Body, with a second book, Nothing to Lose, on the way. On The Diary of a CEO with Steven Bartlett.\n\n1. Stop trying to lose\n\nHer opening line is a joke with a point: she wants women to stop being losers. Nearly every health goal women are handed is about getting smaller. She wants the question turned round: how much muscle, how much bone density, how much capacity in the joints, tendons and ligaments can you gain?\n\nShe is careful about what she is not saying. If you are obese, you are better off not being obese. Her target is the pursuit of skinny \"at the sacrificial altar of everything else\", because the person chasing it is less likely to lift anything challenging, less likely to eat enough, and less likely to have the bone she needs later.\n\n\"You're 40 and you can fit into a size whatever dress. But when you're 65, you have osteoporosis, you haven't won. You've been tricked.\"\n\n2. The competition story\n\nShe did everything by the book for a figure competition: lots of cardio, restricted calories, recovery treated as something to earn. She stepped on stage at 11% body fat, at the very bottom of the range she gives for essential fat in women.\n\nHer period had been gone for two or three months. It took a long time to come back. All the weight came back too, and she felt that she had failed.\n\nThe part worth remembering is what people said in the weeks before. She was starving, overworked and not sleeping, and everyone was telling her how amazing she looked.\n\n\"I was not the picture of health, but everybody was telling me how amazing I was.\"\n\nHer conclusion is that compliments measure size. They cannot see a missing period or a bone.\n\n3. The four types\n\nOverwhelmed Olivia: one post says plants are killing you, the next says eat more plants. She calls it infobesity. Olivia is afraid of failing again, so she does nothing. Her fix is one small win, 5,000 to 7,000 steps a day, and add from there.\n\nSkinny-Fat Sophia: thin outside, under-muscled inside. Some Pilates, some yoga, some walking, restricts food, afraid of weights. This is the most common woman she sees, and the one who is surprised to lose fat when she eats a little more and lifts a little heavier.\n\nExorcist Emily: no trouble getting to the gym, works very hard, and still eats like Sophia. The effort going out and the food coming in do not match. Estima was this woman through her divorce.\n\nDialed-In Diana: trains, eats to fuel the training and for pleasure, and lets herself recover.\n\nShe says you will move between them, and that this is normal.\n\n4. The myths\n\nCarbs: restricting them for a while can help with type 2 diabetes or PCOS. Staying there forever is like taking antibiotics for life because they once cleared an infection. She ties long-term very low carb to thyroid symptoms, low mood, poor sleep and worse training. The problem is too many total calories, not carbohydrate itself.\n\nGetting bulky: 97 to 98% of women do not have the hormones for it. Early on, muscle can feel swollen under the fat above it, and that is where many people quit.\n\nLong fasts: she used to believe in them. Now she stops eating two or three hours before bed, sleeps, and eats in the morning. The trap she describes is coffee first, food pushed to 11 or noon, and then not enough hours left to fit in enough calories, protein, carbs and fat.\n\nLifting has to be heavy: no. More reps, more sets or less rest also count, as long as the set is genuinely hard by the end.\n\nThe 15-minute protein window: largely false. Muscle keeps building for 10 to 72 hours. The day's total is what matters.\n\nTraining on empty: some protein and carbs first is better. She doesn't manage it on weekdays, and says her training is better every time she does.\n\n5. The actual training plan\n\nThree or four strength days a week, alternating upper and lower body. About 10 sets per muscle group per week. Two days still works if the sets are hard.\n\nHow to tell a set was hard enough: you stop one to three reps before you couldn't do another. The reps slow down on their own, your range starts to shrink, and a 10 lb weight feels like 20.\n\nHer five areas: side of the shoulders, upper back and lats, glutes, inner thighs, and the core with the pelvic floor. You cannot choose where fat comes off, but you can choose where muscle goes on.\n\n6. Why a squat may feel wrong\n\nA woman's pelvis is wider, so the thigh bone angles inward more and the knee tends to drift in. Standard cues (feet hip-width, toes forward) don't suit everyone. Try feet a little wider and toes turned out.\n\nThe knee moving in is not a fault by itself. It becomes a risk when you are tired and the side of the hip, the gluteus medius, isn't strong enough to control it.\n\n7. What Pilates does and doesn't do\n\nShe goes twice a week and says it makes her happy. It is excellent for the pelvic floor, posture and muscular endurance. High reps burn, and that burn is easy to mistake for building.\n\nHer warning is for people who do only Pilates: bones not loaded, muscle not built, tendons and ligaments left weak, and the bill arriving decades later.\n\n8. What not to stop doing\n\nSprinting: aerobic capacity falls about 10% a decade if you don't work on it. Her indoor version is the Norwegian 4x4: four minutes at 85 to 95% of maximum heart rate, three minutes easy, four times.\n\nJumping: it loads bone quickly, which is the signal bone responds to. The entry level is simply rising onto the toes and holding. Then small hops, then jumps.\n\nStopping: falls happen when you can't get a foot out in front and brake. Practise landing and holding still.\n\nGetting off the floor: sit cross-legged and stand up without using your hands, then again with the other leg in front.\n\nThe X plank: a side plank with the top arm and top leg lifted, for 30 seconds. From the knees if that is too much. If you can't do it, it becomes the exercise.\n\n9. Tendons, the forgotten part\n\nMuscle is Beyoncé and the connective tissue is the stage. If the stage is rotten there is no concert.\n\nTendons get stronger when they are stretched under load, so take the lowering half of each rep slowly. Stretching without load is not the same thing.\n\n10. Supplements and recovery\n\nMagnesium: glycinate, about 250 mg at lunch and again in the evening.\n\nOmega-3: 2 to 4 g a day, kept in the fridge.\n\nVitamin D3 with K2: she says 4,000 IU a day as a minimum. See section 12.\n\nCreatine: 3 to 5 g a day, 10 g after a bad night. It only helps if you are also lifting.\n\nCollagen: 10 to 15 g a day with vitamin C, for joints, tendons and ligaments. She agrees it is poor for building muscle.\n\nHer trick for remembering is to put each one beside something you already do. The magnesium lives next to the salt.\n\nSleep is the top of her recovery list by a long way. On GLP-1 drugs and hormones she says one useful thing: they will not lift the weights or build the plate for you.\n\n11. What applies to you\n\nThis is the part your own AI should write, using what you've logged. Good questions to give it:\n\nLoad: how many hard sets does each muscle group get in a week, and which ones get none?\n\nImpact: does anything in your week land on the ground? If you have bone, joint or pelvic floor problems, ask a doctor or physio before adding jumps.\n\nFood: is there enough energy left after exercise? The Training page shows this against a floor of 30.\n\nWarning signs: a missing period, weight that keeps falling, or bone pain you can point to with one finger. Take those to a doctor, not to an app.\n\nWorth asking your doctor: \"Given my history, should I have a bone density scan?\"\n\n12. How much to trust this\n\nThe main claim holds up. In a trial of 101 postmenopausal women with low bone mass, eight months of heavy lifting and impact twice a week raised spine density by 2.9%, while the low-intensity group lost 1.2%. A review of 11 studies of Pilates and yoga found no significant effect on bone density. That is the episode in two results.\n\nWhat the title overstates: \"you're going to end up with bone disease\" is a risk, not a forecast. Genes, hormones, vitamin D, body weight and food all count. The same review suggests that Pilates and yoga may help hold bone steady, so it isn't worthless either.\n\nNumbers to hold loosely:\n\nThe interval-training study: she describes women averaging 58 and an eight-week programme, then quotes gains of 69% in older people and 49% in younger ones. Those two figures match a Mayo Clinic study that ran 12 weeks, with men and women, the older group aged 65 to 80. She seems to have merged two studies. The finding is real and the details are not.\n\nVitamin D: 4,000 IU is the official upper limit for adults, not a minimum. The recommended amount is 600. If you take more, do it with a doctor checking your levels.\n\nFloor-sitting cultures having almost no falls: she gives no source. The exercise is still good.\n\n97% of women can't bulk: a figure of speech. The point behind it is right.\n\nUrolithin A clearing out zombie cells: that is not what it is mainly studied for, which is recycling worn-out mitochondria.\n\nWho she is: \"Dr.\" here is a chiropractor. She is strong on movement and training, and further from home on thyroid, hormones and supplement doses. Much of her evidence is patients she has seen.\n\nMoney: she has a book coming with the same message as the episode. The ketone drink on the table belongs to a company the host co-owns, which he says on air, and he is also an investor in the coffee he advertises.\n\nTo her credit, she says she used to be wrong about long fasts, admits she trains without eating on weekdays, says she does the Pilates she is criticising, and keeps the obesity caveat in.\n\nHow to use it: lift, add a little impact if it is safe for you, and eat enough on the days you train.\n\nSources checked for this section: Watson 2018 (LIFTMOR), the 2021 Pilates and yoga review, Tucker 2015 (jumping), Robinson 2017 (Mayo), the 2024 liraglutide and exercise trial in JAMA Network Open, and the NIH vitamin D fact sheet."}, {"id": "example-jill-bolte-taylor", "n": 2, "title": "Jill Bolte Taylor: Your 4 Brain Characters (Diary of a CEO)", "url": "https://www.youtube.com/watch?v=hQaN5w3YwtM", "summary": ["Your brain has 4 characters: 1 Left thinking (the doer), 2 Left emotion (past pain, alarms), 3 Right emotion (play, present), 4 Right thinking (peace, gratitude).", "Society runs almost only on Character 1, with 2 on autopilot. Balance is the goal, not getting rid of any part.", "90-second rule: an emotion's chemical wave passes in under 90 seconds. If it lasts longer, you're re-thinking the thought that restarts it.", "Don't fight your feelings. Feel them fully, thank them, and let them pass.", "Trauma is information, not a lifestyle. Hear it, thank it, then let Character 4 hold and soothe you.", "Brain care: sleep first, then real food (less sugar), movement, hydration, little alcohol, play and learning.", "Closing: your life is worth 30 seconds. Pause before you rush."], "body": "From Dr. Jill Bolte Taylor, Harvard-trained neuroanatomist, on The Diary of a CEO (Nov 2025, 1h36m). In 1996, at 37, a hemorrhage took out the left half of her brain; recovery took eight years. Quotes are lightly cleaned from the Apple Podcasts transcript.\n\nWhy I saved this: to practice it every day, not just remember it.\n\nHow to practice it:\n\nName your four characters. In this log, open 🧠 on the Daily page, then My four, and rename them.\n\nWhen something stings: tap 🧠 and run the huddle. Breathe, see who's talking, thank them, ask the others, and choose who drives.\n\nThe 90-second rule: feel it fully, but stop retelling the story, and the wave passes.\n\nEvery day: give your playful part some time, and let the calm, grateful part end the day.\n\nWatch for: the doer running nonstop, and old alarms reacting to the past instead of now.\n\n0. The big idea\n\nWe have four anatomically distinct parts of the brain. Each has its own skills, and together they show up as four personalities. You switch between them all day on automatic; the point is to choose on purpose.\n\n\"We can pick and choose who and how we want to be in any moment, when we know what our choices are.\"\n\nThe imbalance: Society values only the left thinking part, so the other three run unconsciously. That's where the burnout and the \"me, me, me\" comes from.\n\nNot anti-left-brain: She wants whole-brain living, not a right-brain takeover.\n\n1. What the stroke showed her\n\nAs the bleed grew, she drifted between hemispheres. In the right one there was no \"Jill\", no past, no future, only bliss and feeling as big as the universe. In the left one, she could plan, barely.\n\n911 didn't exist: Numbers live in the left brain. She matched the squiggles on her business card to the phone pad to call work, and could only make sounds when someone answered.\n\nAfter surgery she told her mother she was \"better\", meaning she still felt bright and alive.\n\n\"I did not die that day.\"\n\nShe now says she's glad it happened: it freed her from living by other people's expectations.\n\n2. The four characters\n\nCharacter 1, left thinking (she calls hers Helen): Logical, organized, detail- and rule-focused, the ego (\"I am Jill, this is where I live\"). The part that goes to work. Type A.\n\nCharacter 2, left emotion (hers is Abby): Holds pain from the past, trauma, cravings and addiction. Always scanning for a reason to react. It protects you, so be kind to it; it's rarely happy.\n\nCharacter 3, right emotion: Right here, right now. Playful, curious, sensory, young. Fun, but it doesn't think about consequences (the neighbor's pool at 3 a.m.).\n\nCharacter 4, right thinking: Wisdom, big picture, connection, peace, gratitude, awe. \"We are wired at the core of our being to feel peace.\"\n\nIn every relationship there are eight characters: your four and theirs.\n\n3. How to get to know yours\n\nObserve which character is talking: When am I organizing and controlling (1)? When do I want to growl at people (2)? When am I playing (3)? When do I feel calm and grateful (4)? Notice how each one feels in your body.\n\nGive them names. With practice you can switch in an instant.\n\nRight-brain moments are things like a massage where you go \"fuzzy\", the gym when you're just in your body, or feeling water on your skin.\n\nBeing vs. doing: The left brain is the push; the right brain is the pause. We're biological, not machines, so we need both.\n\nIf you rarely play: Give yourself more play. She had ER doctors hopscotch on a chalk grid outside the ER, and their glee came back for a moment.\n\nShoot hoops for 20 minutes even when Character 1 says there's no time. Character 3 refuels you and you come back more creative.\n\n4. The glasses demo\n\nShe had Steven wear blacked-out glasses and flip open one side at a time. Light from the outer field of one eye goes mainly to the opposite hemisphere.\n\nLeft hemisphere open: he felt focused, in host mode.\n\nRight hemisphere open: after about 20 seconds he felt like he was \"laying low in a sun lounger\".\n\nShe cites work at Harvard (Fredric Schiffer, Martin Teicher) using similar glasses. Treat it as a fun experiment rather than proven science.\n\n5. The 90-second rule\n\nWe do three things: think thoughts, feel emotions, and run body loops in response. Just observed, an emotion moves through like a reflex in under 90 seconds.\n\n\"If you simply observe it, it will loop right through, just like a muscle reflex.\"\n\nWhy it lasts longer: You keep re-thinking the thought, which restarts the emotion and the body response.\n\nHer twist: She doesn't try to stop feelings. She enjoys them, even anger and grief.\n\n\"I celebrate the fact that I'm capable of anger.\"\n\n\"I don't want to be a robot. I want to be a whole human with a whole brain.\"\n\n6. Healing trauma\n\nYou can't get rid of it, and that isn't the goal. Trauma is real, it's yours, and everyone has some.\n\n\"The trauma is supposed to be information. We get in trouble when we turn it into a lifestyle.\"\n\nThe more you run a circuit, the stronger and more automatic it gets, just like working nonstop strengthens Character 1.\n\nUse it, then check: Flinching from someone who looks like the person who hurt you is an appropriate response. Then open up with curiosity: \"You look like them, but you're not them. Who are you?\"\n\nHow she heals it: Acknowledge it, value it, thank it, then move your energy into the other parts. Let Character 4 soothe and hold you.\n\nWhat Character 4 says to it:\n\n\"You're loved, you're okay. Thank you for this information.\"\n\nTrauma needs to be heard and held; then it can turn into fuel, such as advocating for others.\n\n7. A healthy brain\n\nSleep is number one: The brain's cells eat and make waste all day, and sleep is when the cleanup happens.\n\nFood: Fresh fruit and vegetables, fewer preservatives and pesticides, less sugar. She keeps dark chocolate.\n\nMove: You're an organism, not a brain being carried around. Find a song that makes your body move (hers is disco: \"Hot Stuff\").\n\nHydrate, but don't overdo it.\n\nLearn: Character 1 learns the details (how to hold the racket), then practice hands it to Character 3 and it becomes fun. Her example is tennis.\n\nAlcohol: dehydrates and damages cells.\n\nCravings: Feeling behind on social media puts you in Character 2, where poor choices come from.\n\n\"Take responsibility for the energy you bring into a room.\"\n\n8. One-liners to remember\n\n\"Your life is worth 30 seconds.\"\n\n\"Are you being or are you doing?\"\n\n\"Joy lives in the present moment.\"\n\n\"Our number one job is to love one another.\"\n\nWhen life doesn't turn out as hoped: \"That option wasn't for me. Next.\""}, {"id": "example-david-eagleman", "n": 1, "title": "David Eagleman: why we dream — Diary of a CEO", "url": "https://www.youtube.com/watch?v=m-nnyNZ0TQ0", "summary": ["Why we dream, his theory: vision is the only sense that goes offline at night, so every 90 minutes the brain fires activity into the visual cortex to stop the other senses taking over the space.", "The evidence is good: a blindfold starts the takeover in 60 minutes, and across 25 primate species more adaptable brains get more dream sleep.", "He also says dreams are meaningless. That part is his opinion, not his research. See section 3.", "The Ulysses contract: willpower fails because a different you is in charge later. Set things up now so future you can't slip.", "Keep other people in your life. Nothing is as hard for the brain, or as good for it.", "With AI: hand over the busywork, keep the hard thinking, and ask it why your idea is wrong."], "body": "Why I saved this: it shows how to argue with a source instead of just copying it down. It is also useful if you log dreams with the 💭 tag in the diary.\n\nDr. David Eagleman, neuroscientist at Stanford, on The Diary of a CEO with Steven Bartlett. This is a shortened version of a longer note.\n\n1. Why we dream: the theory\n\nBrain territory goes to whoever uses it. Go blind, and the visual cortex gets taken over by hearing and touch.\n\nAt night you can still hear and feel. Only vision goes offline, for about eight hours, every night. So his theory is that every 90 minutes an old part of the midbrain fires random activity into the visual system, just to hold the territory.\n\nThe dream is a by-product. The brain is a storyteller, and it builds a story out of whatever it is given.\n\n2. The evidence\n\nThe 60-minute experiment: Colleagues at Harvard blindfolded people with normal sight. Within an hour, the visual cortex had started responding to sound and touch.\n\nAcross species: His lab compared 25 primate species. The more adaptable the brain, the more dream sleep it gets.\n\nAcross a lifetime: Infants spend about half their sleep dreaming. It falls with age, as adaptability falls.\n\n3. Where I'd argue with him\n\nHe says a dream is like opening a random book to a random sentence: any meaning is something you added.\n\nWhere he's right: Nobody is sending you a message, and a dream doesn't predict anything.\n\nWhere his own theory disagrees: He also says the brain builds the story from the connections that are still \"hot from the day\". So the noise is random, but the story isn't.\n\nA dream isn't a message. It's closer to a readout of what was already on your mind.\n\n4. The Ulysses contract\n\nYou are not one person. He calls the brain a parliament, where different parties are in charge at different times. The you who makes the promise is not the you who has to keep it.\n\nSo don't rely on willpower. Change the setup while you're thinking clearly. The first step isn't \"resist the drink\", it's clearing the alcohol out of the house.\n\n5. Other people are the best brain exercise\n\nSome nuns in a long-running study had full Alzheimer's damage at autopsy but had shown no symptoms. They had stayed busy with chores, games and arguments with each other until the end.\n\n\"Nothing is as hard for the brain as other people.\"\n\n6. Good friction and bad friction\n\nBad friction is busywork, like copying a spreadsheet. Hand it to AI without guilt.\n\nGood friction is the thinking itself: what's the right approach here? If you hand that over, you lose the learning.\n\nHis habit: propose an idea, then ask AI for the pros and cons and why it might be wrong.\n\n7. What applies to you\n\nThis is the part your own AI should write, using what you've logged. For example: which 💭 dreams came after which kind of day, and one Ulysses contract you could set up this week.\n\n8. How much to trust this\n\nStrong: the theory of why we dream. It's his own lab's work, and several kinds of evidence point the same way.\n\nOpinion: that dreams mean nothing. He calls it \"my own suspicion\".\n\nInterests: he has a book coming on the Ulysses contract, which also gets a lot of airtime. The show runs sponsor ads.\n\nThe title: the episode is called \"Can't Remember Your Dreams? Your Brain May Be Warning You!\" He never says that. Don't trust a title."}];
+var TR_EXAMPLES=[{"id": "example-abud-bakri", "n": 3, "title": "Dr. Abud Bakri: peptides, the science, uses and safety — Huberman Lab", "url": "https://www.youtube.com/watch?v=_DfqnpSbMfE", "summary": ["Ask which receptor it touches. \"Peptide\" only describes a molecule's shape. GLP-1 medicines have a known target and large trials; BPC-157 and TB-500 have neither.", "His picture for GLP-1 medicines is training wheels: the lowest dose that works, alongside real changes in food and exercise.", "Low mood on a GLP-1 can come with too high a dose, too little food, low electrolytes or low blood sugar. Eating less with other people counts too. Tell your prescriber if it happens to you.", "BPC-157: exciting in animals, mostly from one research group. The human studies are tiny, nobody knows the right dose, and the cancer question is open.", "Where it comes from matters. \"Research use only\" vials can be weaker, stronger or a different substance, and can change from batch to batch.", "Growth hormone boosters can raise blood sugar. Copper peptide belongs in a cream, not a needle.", "Trust: careful and honest about weak data, but he works in the field. One claim about where peptides are made is too strong, and the US rules have moved since."], "body": "Why I saved this: \"peptides\" gets used as if it were one thing. This episode is the clearest map I've found of which ones have solid evidence, which don't, and what can go wrong with where they come from.\n\nDr. Abud Bakri, a board-certified internal medicine physician, talking with Andrew Huberman on the Huberman Lab podcast, June 2026.\n\nThis is a summary of what was said, with notes where the facts looked different. It is not medical advice, and nothing here is a suggestion to take, stop or change anything.\n\n1. Ask which receptor it touches\n\nThis is the idea to keep if you forget the rest. \"Peptide\" only describes a molecule's shape. It says nothing about what it does or whether it is safe.\n\nGLP-1 medicines act on a known receptor. Their effects are strong and predictable, and large trials back them.\n\nBPC-157 and TB-500 have no agreed receptor. How they work is still a guess, so claims about them deserve much more doubt.\n\nSo \"peptides are good\" and \"peptides are bad\" are both empty sentences. Ask about the one in front of you.\n\n2. GLP-1 medicines as training wheels\n\nHe has prescribed these for years and is cautiously optimistic. His picture is training wheels: the lowest dose that works for that person, alongside real changes in food and exercise. Later, some people can take the wheels off with their doctor, and some need to keep them on.\n\nDone that way, he says, he rarely hears the low-mood stories that fill the internet. His possible reasons for those stories:\n\nToo high a dose: some people end the day having eaten one meal.\n\nToo little of the basics: not enough food, protein, vitamins or minerals.\n\nLow electrolytes, low blood pressure or low blood sugar: these can feel like low mood or exhaustion.\n\nEating is social: if you stop eating with people, you lose some connection too.\n\nThis is his experience, not a study, and he says a direct effect on the brain is possible. If your mood drops, tell your prescriber. Don't try to explain it away.\n\n3. BPC-157: a good story, thin evidence\n\nIt is a small piece of a protein found in stomach juice, described by a research group in Croatia in the early 1990s. In animals it seemed to speed the healing of tendons, wounds and the gut. That is where the excitement comes from.\n\nMost of the animal work comes from that one group. He says so again and again, which is to his credit.\n\nThe early human trials he describes were small, tested it as an enema for bowel disease, and were never published in full. That is very different from how people use it now.\n\nIt may not travel far when swallowed. In that work it couldn't be found in the blood, so it isn't clear that a capsule reaches a sore knee.\n\nNobody knows the right human dose. Numbers on forums don't come from proper human trials.\n\n4. The cancer question is still open\n\nBPC-157 seems to help new blood vessels grow. That could help a wound heal. A tumour needs new blood vessels too.\n\nAnimal studies haven't shown a cancer signal, and one cell study pointed the other way. But nobody has followed people for long enough to know.\n\nHe also mentions reports of bruises or bleeds under the skin getting worse. If you have had cancer, or have a bleeding problem, take this to your doctor before anything else.\n\n5. Where it comes from matters\n\nHe describes four tiers. The main difference is who checks what is in the vial.\n\nApproved medicines: tested, regulated, and the label matches what is inside.\n\nCompounding pharmacies: licensed, but quality varies. Compounded drugs are not reviewed by the FDA for safety or quality.\n\n\"For research use only\" websites: nobody has to check them for human use. It could be weaker, stronger or a different substance, and it can change from batch to batch.\n\nBlack market: no checks at all.\n\nThe story to remember: a man thought he had bought a weight-loss peptide. His skin kept getting darker. He had been injecting Melanotan II, a tanning drug.\n\n6. GHK-Cu, the copper peptide in skincare\n\nThe human research is on creams and serums, and it is modest. Both of them say not to inject it into your face.\n\nA blue colour doesn't prove it is real or well made. Loose copper is blue too.\n\nUse it along with sunscreen and the rest of your routine, not in place of them. The evidence for hair growth is weak.\n\n7. Growth hormone boosters\n\nThese include sermorelin and MK-677, which isn't a peptide at all. They push your body to make more growth hormone.\n\nThe appeal is sleep, recovery and muscle. The cost he describes is that they can raise blood sugar and make insulin work less well. They also make tissue grow in general, so there is an open question about feeding a tumour that is already there.\n\nHuberman tried one. His deep sleep went up, his dream sleep fell, and his prostate blood test (PSA) jumped. He stopped, and it came back down.\n\n8. The basics come first\n\nThey agree there is little point in adding peptides if the basics aren't in place: morning light, enough sleep, darkness at night, and mostly unprocessed food.\n\n9. What applies to you\n\nThis is the part your own AI should write, using what you've logged. Good questions to give it:\n\nFood: on low-appetite days, am I still eating enough protein and calories?\n\nTiming: what happens to my appetite, mood, sleep and energy in the days after a dose?\n\nBasics: which of sleep, light, food and movement is my weakest right now?\n\nWorth asking your prescriber: \"Is this the lowest dose that works for me? What is the long-term plan? Which blood tests should we watch?\"\n\nWorth asking a pharmacy or clinic: \"Is this an approved medicine or compounded? Who made it? Was this batch tested, and can I see the result?\"\n\n10. How much to trust this\n\nThe main frame holds up: judge each one by its target and its human evidence. He is careful, says when data comes from a single lab, and labels his own stories as stories.\n\nWhere the facts looked different:\n\nBPC-157 in people: there are a few published studies besides the ones he describes, but they are tiny: 16 people with knee pain, 12 with a bladder condition, and 2 healthy adults. A 2025 review concluded that it should not be recommended for muscle and joint problems until proper trials are done.\n\n\"Every peptide is made in China\": this is too strong. Novo Nordisk, for example, makes the semaglutide for Ozempic and Wegovy in Denmark and North Carolina. The point about testing still stands.\n\nThe rules changed after the episode: in October 2026 the US health department published a draft policy that would let pharmacies compound six peptides, including BPC-157, on prescription and under conditions. That is not FDA approval, and it can change. Check the current rules.\n\n\"Research use\" products: the FDA warns people not to buy them. It has received reports of harm, including deaths, involving unapproved retatrutide products.\n\nLeft out on purpose: doses, the Russian longevity peptides, and a blood-test ratio he likes. The evidence for these was too thin to pass on without a long list of warnings.\n\nWho is talking: he works in this field and uses some of these himself, so he leans towards \"how do we study this\" more than \"should anyone take this\". The podcast carries sponsor ads.\n\nSources checked for this section: the Huberman Lab episode page, a 2025 review of BPC-157 in Current Reviews in Musculoskeletal Medicine, the FDA's page on unapproved GLP-1 drugs, a November 2026 legal summary of the HHS draft policy, and Fortune's 2024 report on where semaglutide is made."}, {"id": "example-jill-bolte-taylor", "n": 2, "title": "Jill Bolte Taylor: Your 4 Brain Characters (Diary of a CEO)", "url": "https://www.youtube.com/watch?v=hQaN5w3YwtM", "summary": ["Your brain has 4 characters: 1 Left thinking (the doer), 2 Left emotion (past pain, alarms), 3 Right emotion (play, present), 4 Right thinking (peace, gratitude).", "Society runs almost only on Character 1, with 2 on autopilot. Balance is the goal, not getting rid of any part.", "90-second rule: an emotion's chemical wave passes in under 90 seconds. If it lasts longer, you're re-thinking the thought that restarts it.", "Don't fight your feelings. Feel them fully, thank them, and let them pass.", "Trauma is information, not a lifestyle. Hear it, thank it, then let Character 4 hold and soothe you.", "Brain care: sleep first, then real food (less sugar), movement, hydration, little alcohol, play and learning.", "Closing: your life is worth 30 seconds. Pause before you rush."], "body": "From Dr. Jill Bolte Taylor, Harvard-trained neuroanatomist, on The Diary of a CEO (Nov 2025, 1h36m). In 1996, at 37, a hemorrhage took out the left half of her brain; recovery took eight years. Quotes are lightly cleaned from the Apple Podcasts transcript.\n\nWhy I saved this: to practice it every day, not just remember it.\n\nHow to practice it:\n\nName your four characters. In this log, open 🧠 on the Daily page, then My four, and rename them.\n\nWhen something stings: tap 🧠 and run the huddle. Breathe, see who's talking, thank them, ask the others, and choose who drives.\n\nThe 90-second rule: feel it fully, but stop retelling the story, and the wave passes.\n\nEvery day: give your playful part some time, and let the calm, grateful part end the day.\n\nWatch for: the doer running nonstop, and old alarms reacting to the past instead of now.\n\n0. The big idea\n\nWe have four anatomically distinct parts of the brain. Each has its own skills, and together they show up as four personalities. You switch between them all day on automatic; the point is to choose on purpose.\n\n\"We can pick and choose who and how we want to be in any moment, when we know what our choices are.\"\n\nThe imbalance: Society values only the left thinking part, so the other three run unconsciously. That's where the burnout and the \"me, me, me\" comes from.\n\nNot anti-left-brain: She wants whole-brain living, not a right-brain takeover.\n\n1. What the stroke showed her\n\nAs the bleed grew, she drifted between hemispheres. In the right one there was no \"Jill\", no past, no future, only bliss and feeling as big as the universe. In the left one, she could plan, barely.\n\n911 didn't exist: Numbers live in the left brain. She matched the squiggles on her business card to the phone pad to call work, and could only make sounds when someone answered.\n\nAfter surgery she told her mother she was \"better\", meaning she still felt bright and alive.\n\n\"I did not die that day.\"\n\nShe now says she's glad it happened: it freed her from living by other people's expectations.\n\n2. The four characters\n\nCharacter 1, left thinking (she calls hers Helen): Logical, organized, detail- and rule-focused, the ego (\"I am Jill, this is where I live\"). The part that goes to work. Type A.\n\nCharacter 2, left emotion (hers is Abby): Holds pain from the past, trauma, cravings and addiction. Always scanning for a reason to react. It protects you, so be kind to it; it's rarely happy.\n\nCharacter 3, right emotion: Right here, right now. Playful, curious, sensory, young. Fun, but it doesn't think about consequences (the neighbor's pool at 3 a.m.).\n\nCharacter 4, right thinking: Wisdom, big picture, connection, peace, gratitude, awe. \"We are wired at the core of our being to feel peace.\"\n\nIn every relationship there are eight characters: your four and theirs.\n\n3. How to get to know yours\n\nObserve which character is talking: When am I organizing and controlling (1)? When do I want to growl at people (2)? When am I playing (3)? When do I feel calm and grateful (4)? Notice how each one feels in your body.\n\nGive them names. With practice you can switch in an instant.\n\nRight-brain moments are things like a massage where you go \"fuzzy\", the gym when you're just in your body, or feeling water on your skin.\n\nBeing vs. doing: The left brain is the push; the right brain is the pause. We're biological, not machines, so we need both.\n\nIf you rarely play: Give yourself more play. She had ER doctors hopscotch on a chalk grid outside the ER, and their glee came back for a moment.\n\nShoot hoops for 20 minutes even when Character 1 says there's no time. Character 3 refuels you and you come back more creative.\n\n4. The glasses demo\n\nShe had Steven wear blacked-out glasses and flip open one side at a time. Light from the outer field of one eye goes mainly to the opposite hemisphere.\n\nLeft hemisphere open: he felt focused, in host mode.\n\nRight hemisphere open: after about 20 seconds he felt like he was \"laying low in a sun lounger\".\n\nShe cites work at Harvard (Fredric Schiffer, Martin Teicher) using similar glasses. Treat it as a fun experiment rather than proven science.\n\n5. The 90-second rule\n\nWe do three things: think thoughts, feel emotions, and run body loops in response. Just observed, an emotion moves through like a reflex in under 90 seconds.\n\n\"If you simply observe it, it will loop right through, just like a muscle reflex.\"\n\nWhy it lasts longer: You keep re-thinking the thought, which restarts the emotion and the body response.\n\nHer twist: She doesn't try to stop feelings. She enjoys them, even anger and grief.\n\n\"I celebrate the fact that I'm capable of anger.\"\n\n\"I don't want to be a robot. I want to be a whole human with a whole brain.\"\n\n6. Healing trauma\n\nYou can't get rid of it, and that isn't the goal. Trauma is real, it's yours, and everyone has some.\n\n\"The trauma is supposed to be information. We get in trouble when we turn it into a lifestyle.\"\n\nThe more you run a circuit, the stronger and more automatic it gets, just like working nonstop strengthens Character 1.\n\nUse it, then check: Flinching from someone who looks like the person who hurt you is an appropriate response. Then open up with curiosity: \"You look like them, but you're not them. Who are you?\"\n\nHow she heals it: Acknowledge it, value it, thank it, then move your energy into the other parts. Let Character 4 soothe and hold you.\n\nWhat Character 4 says to it:\n\n\"You're loved, you're okay. Thank you for this information.\"\n\nTrauma needs to be heard and held; then it can turn into fuel, such as advocating for others.\n\n7. A healthy brain\n\nSleep is number one: The brain's cells eat and make waste all day, and sleep is when the cleanup happens.\n\nFood: Fresh fruit and vegetables, fewer preservatives and pesticides, less sugar. She keeps dark chocolate.\n\nMove: You're an organism, not a brain being carried around. Find a song that makes your body move (hers is disco: \"Hot Stuff\").\n\nHydrate, but don't overdo it.\n\nLearn: Character 1 learns the details (how to hold the racket), then practice hands it to Character 3 and it becomes fun. Her example is tennis.\n\nAlcohol: dehydrates and damages cells.\n\nCravings: Feeling behind on social media puts you in Character 2, where poor choices come from.\n\n\"Take responsibility for the energy you bring into a room.\"\n\n8. One-liners to remember\n\n\"Your life is worth 30 seconds.\"\n\n\"Are you being or are you doing?\"\n\n\"Joy lives in the present moment.\"\n\n\"Our number one job is to love one another.\"\n\nWhen life doesn't turn out as hoped: \"That option wasn't for me. Next.\""}, {"id": "example-stephanie-estima", "n": 1, "title": "Dr. Stephanie Estima: Pilates alone won't protect your bones — Diary of a CEO", "url": "https://www.youtube.com/watch?v=HwVn3WMv5oI", "summary": ["Her thesis: women are taught to lose, and should be asking what they can gain — muscle, bone density, tendon and ligament capacity. \"When you're 65, you have osteoporosis, you haven't won. You've been tricked.\"", "The Pilates point is narrower than the title. She does Pilates twice a week and loves it. It trains endurance and the pelvic floor; it does not load bone or build enough muscle on its own.", "Four types: Overwhelmed Olivia (too much information, does nothing), Skinny-Fat Sophia (slim, under-muscled, afraid of weights and food), Exorcist Emily (trains hard, under-eats), Dialed-In Diana (trains, eats and recovers).", "The training target: 3–4 strength days a week, about 10 sets per muscle group per week, each set stopped 1–3 reps short of failure. It does not have to be heavy.", "Things people quit as they age and shouldn't: sprinting, jumping, getting up off the floor, and stopping quickly without falling.", "Her own story is the warning. On stage at 11% body fat she had no period, wasn't sleeping and was starving, and it was the most complimented she had ever been.", "Trust: the direction is right and the trials back it. Several numbers are loose, she is a chiropractor with a book coming, and the ketones on the table belong to a company the host co-owns."], "body": "Why I saved this: most health episodes are about what to take or what to measure. This one is about what the body needs to be built out of, and what being small costs later if nothing is built underneath it.\n\nDr. Stephanie Estima, 48. Chiropractor, 20 years in practice, undergraduate degree in neuroscience and psychology, former figure competitor, host of the podcast Better. Author of The Betty Body, with a second book, Nothing to Lose, on the way. On The Diary of a CEO with Steven Bartlett.\n\n1. Stop trying to lose\n\nHer opening line is a joke with a point: she wants women to stop being losers. Nearly every health goal women are handed is about getting smaller. She wants the question turned round: how much muscle, how much bone density, how much capacity in the joints, tendons and ligaments can you gain?\n\nShe is careful about what she is not saying. If you are obese, you are better off not being obese. Her target is the pursuit of skinny \"at the sacrificial altar of everything else\", because the person chasing it is less likely to lift anything challenging, less likely to eat enough, and less likely to have the bone she needs later.\n\n\"You're 40 and you can fit into a size whatever dress. But when you're 65, you have osteoporosis, you haven't won. You've been tricked.\"\n\n2. The competition story\n\nShe did everything by the book for a figure competition: lots of cardio, restricted calories, recovery treated as something to earn. She stepped on stage at 11% body fat, at the very bottom of the range she gives for essential fat in women.\n\nHer period had been gone for two or three months. It took a long time to come back. All the weight came back too, and she felt that she had failed.\n\nThe part worth remembering is what people said in the weeks before. She was starving, overworked and not sleeping, and everyone was telling her how amazing she looked.\n\n\"I was not the picture of health, but everybody was telling me how amazing I was.\"\n\nHer conclusion is that compliments measure size. They cannot see a missing period or a bone.\n\n3. The four types\n\nOverwhelmed Olivia: one post says plants are killing you, the next says eat more plants. She calls it infobesity. Olivia is afraid of failing again, so she does nothing. Her fix is one small win, 5,000 to 7,000 steps a day, and add from there.\n\nSkinny-Fat Sophia: thin outside, under-muscled inside. Some Pilates, some yoga, some walking, restricts food, afraid of weights. This is the most common woman she sees, and the one who is surprised to lose fat when she eats a little more and lifts a little heavier.\n\nExorcist Emily: no trouble getting to the gym, works very hard, and still eats like Sophia. The effort going out and the food coming in do not match. Estima was this woman through her divorce.\n\nDialed-In Diana: trains, eats to fuel the training and for pleasure, and lets herself recover.\n\nShe says you will move between them, and that this is normal.\n\n4. The myths\n\nCarbs: restricting them for a while can help with type 2 diabetes or PCOS. Staying there forever is like taking antibiotics for life because they once cleared an infection. She ties long-term very low carb to thyroid symptoms, low mood, poor sleep and worse training. The problem is too many total calories, not carbohydrate itself.\n\nGetting bulky: 97 to 98% of women do not have the hormones for it. Early on, muscle can feel swollen under the fat above it, and that is where many people quit.\n\nLong fasts: she used to believe in them. Now she stops eating two or three hours before bed, sleeps, and eats in the morning. The trap she describes is coffee first, food pushed to 11 or noon, and then not enough hours left to fit in enough calories, protein, carbs and fat.\n\nLifting has to be heavy: no. More reps, more sets or less rest also count, as long as the set is genuinely hard by the end.\n\nThe 15-minute protein window: largely false. Muscle keeps building for 10 to 72 hours. The day's total is what matters.\n\nTraining on empty: some protein and carbs first is better. She doesn't manage it on weekdays, and says her training is better every time she does.\n\n5. The actual training plan\n\nThree or four strength days a week, alternating upper and lower body. About 10 sets per muscle group per week. Two days still works if the sets are hard.\n\nHow to tell a set was hard enough: you stop one to three reps before you couldn't do another. The reps slow down on their own, your range starts to shrink, and a 10 lb weight feels like 20.\n\nHer five areas: side of the shoulders, upper back and lats, glutes, inner thighs, and the core with the pelvic floor. You cannot choose where fat comes off, but you can choose where muscle goes on.\n\n6. Why a squat may feel wrong\n\nA woman's pelvis is wider, so the thigh bone angles inward more and the knee tends to drift in. Standard cues (feet hip-width, toes forward) don't suit everyone. Try feet a little wider and toes turned out.\n\nThe knee moving in is not a fault by itself. It becomes a risk when you are tired and the side of the hip, the gluteus medius, isn't strong enough to control it.\n\n7. What Pilates does and doesn't do\n\nShe goes twice a week and says it makes her happy. It is excellent for the pelvic floor, posture and muscular endurance. High reps burn, and that burn is easy to mistake for building.\n\nHer warning is for people who do only Pilates: bones not loaded, muscle not built, tendons and ligaments left weak, and the bill arriving decades later.\n\n8. What not to stop doing\n\nSprinting: aerobic capacity falls about 10% a decade if you don't work on it. Her indoor version is the Norwegian 4x4: four minutes at 85 to 95% of maximum heart rate, three minutes easy, four times.\n\nJumping: it loads bone quickly, which is the signal bone responds to. The entry level is simply rising onto the toes and holding. Then small hops, then jumps.\n\nStopping: falls happen when you can't get a foot out in front and brake. Practise landing and holding still.\n\nGetting off the floor: sit cross-legged and stand up without using your hands, then again with the other leg in front.\n\nThe X plank: a side plank with the top arm and top leg lifted, for 30 seconds. From the knees if that is too much. If you can't do it, it becomes the exercise.\n\n9. Tendons, the forgotten part\n\nMuscle is Beyoncé and the connective tissue is the stage. If the stage is rotten there is no concert.\n\nTendons get stronger when they are stretched under load, so take the lowering half of each rep slowly. Stretching without load is not the same thing.\n\n10. Supplements and recovery\n\nMagnesium: glycinate, about 250 mg at lunch and again in the evening.\n\nOmega-3: 2 to 4 g a day, kept in the fridge.\n\nVitamin D3 with K2: she says 4,000 IU a day as a minimum. See section 12.\n\nCreatine: 3 to 5 g a day, 10 g after a bad night. It only helps if you are also lifting.\n\nCollagen: 10 to 15 g a day with vitamin C, for joints, tendons and ligaments. She agrees it is poor for building muscle.\n\nHer trick for remembering is to put each one beside something you already do. The magnesium lives next to the salt.\n\nSleep is the top of her recovery list by a long way. On GLP-1 drugs and hormones she says one useful thing: they will not lift the weights or build the plate for you.\n\n11. What applies to you\n\nThis is the part your own AI should write, using what you've logged. Good questions to give it:\n\nLoad: how many hard sets does each muscle group get in a week, and which ones get none?\n\nImpact: does anything in your week land on the ground? If you have bone, joint or pelvic floor problems, ask a doctor or physio before adding jumps.\n\nFood: is there enough energy left after exercise? The Training page shows this against a floor of 30.\n\nWarning signs: a missing period, weight that keeps falling, or bone pain you can point to with one finger. Take those to a doctor, not to an app.\n\nWorth asking your doctor: \"Given my history, should I have a bone density scan?\"\n\n12. How much to trust this\n\nThe main claim holds up. In a trial of 101 postmenopausal women with low bone mass, eight months of heavy lifting and impact twice a week raised spine density by 2.9%, while the low-intensity group lost 1.2%. A review of 11 studies of Pilates and yoga found no significant effect on bone density. That is the episode in two results.\n\nWhat the title overstates: \"you're going to end up with bone disease\" is a risk, not a forecast. Genes, hormones, vitamin D, body weight and food all count. The same review suggests that Pilates and yoga may help hold bone steady, so it isn't worthless either.\n\nNumbers to hold loosely:\n\nThe interval-training study: she describes women averaging 58 and an eight-week programme, then quotes gains of 69% in older people and 49% in younger ones. Those two figures match a Mayo Clinic study that ran 12 weeks, with men and women, the older group aged 65 to 80. She seems to have merged two studies. The finding is real and the details are not.\n\nVitamin D: 4,000 IU is the official upper limit for adults, not a minimum. The recommended amount is 600. If you take more, do it with a doctor checking your levels.\n\nFloor-sitting cultures having almost no falls: she gives no source. The exercise is still good.\n\n97% of women can't bulk: a figure of speech. The point behind it is right.\n\nUrolithin A clearing out zombie cells: that is not what it is mainly studied for, which is recycling worn-out mitochondria.\n\nWho she is: \"Dr.\" here is a chiropractor. She is strong on movement and training, and further from home on thyroid, hormones and supplement doses. Much of her evidence is patients she has seen.\n\nMoney: she has a book coming with the same message as the episode. The ketone drink on the table belongs to a company the host co-owns, which he says on air, and he is also an investor in the coffee he advertises.\n\nTo her credit, she says she used to be wrong about long fasts, admits she trains without eating on weekdays, says she does the Pilates she is criticising, and keeps the obesity caveat in.\n\nHow to use it: lift, add a little impact if it is safe for you, and eat enough on the days you train.\n\nSources checked for this section: Watson 2018 (LIFTMOR), the 2021 Pilates and yoga review, Tucker 2015 (jumping), Robinson 2017 (Mayo), the 2024 liraglutide and exercise trial in JAMA Network Open, and the NIH vitamin D fact sheet."}];
 async function seedExamples(){
   try{
     if(document.body.classList.contains("ro"))return;
-    var f=await S.db.doc("private/examples").get(),had=f.exists;if(had&&f.data().v===2)return;
-    await S.db.doc("private/examples").set({added:today(),v:2});
-    if(had){ /* first release had a different third example: swap it unless it was edited */
-      var o=await S.db.doc("treasure/example-ethan-evans").get();
-      if(o.exists&&o.data().example&&!o.data().pinned)await S.db.doc("treasure/example-ethan-evans").delete();
-    }
-    for(var i=0;i<TR_EXAMPLES.length;i++){var x=TR_EXAMPLES[i];
-      if(had&&x.id!=="example-stephanie-estima")continue;
-      await S.db.doc("treasure/"+x.id).set({type:"vidpod",title:x.title,url:x.url,body:x.body,summary:x.summary,files:[],daily:false,doOn:"",pinned:false,hidden:false,done:{},example:true,created:x.n})}
+    var f=await S.db.doc("private/examples").get(),had=f.exists;if(f.metadata&&f.metadata.fromCache)return;var v=had?f.data().v||1:0;if(v>=3)return;
+    await S.db.doc("private/examples").set({added:today(),v:3});
+    /* the examples have changed since the first release: take out the old ones unless they were edited or pinned */
+    var old=had?["example-ethan-evans","example-david-eagleman"]:[];
+    for(var k=0;k<old.length;k++){var o=await S.db.doc("treasure/"+old[k]).get();
+      if(o.exists&&o.data().example&&!o.data().pinned)await S.db.doc("treasure/"+old[k]).delete()}
+    for(var i=0;i<TR_EXAMPLES.length;i++){var x=TR_EXAMPLES[i],p=S.db.doc("treasure/"+x.id);
+      /* already offered before: only fix its place in the list, and don't bring back one that was deleted */
+      if(had&&x.id!=="example-abud-bakri"&&!(v===1&&x.id==="example-stephanie-estima")){
+        var c=await p.get();if(c.exists&&c.data().example)await p.set(Object.assign({},c.data(),{created:x.n}));continue}
+      await p.set({type:"vidpod",title:x.title,url:x.url,body:x.body,summary:x.summary,files:[],daily:false,doOn:"",pinned:false,hidden:false,done:{},example:true,created:x.n})}
   }catch(e){}
 }
 var TR_NOTE_PROMPT='Turn the text at the end into a note for someone\'s personal treasure box: something they can practise and come back to, not a recap.\n\nHow to write it:\n1. Work out why it is worth saving. Open the note with "Why I saved this:" in one or two sentences, then one line on who is speaking, where, and when if known.\n2. Break the ideas into numbered sections, most useful first. Each section title is a line of its own like "1. The 90-second rule".\n3. Keep the practical parts: what to do daily, what to do when something goes wrong, exact phrases to say. Give each a short label, then a colon.\n4. Keep the best lines as short quotes, each in its own paragraph and in quotation marks. Copy them exactly. Never invent a quote, a number or a study.\n5. End with "What applies to you" (only what the text supports; if you know nothing about the reader, ask them two questions to answer) and "How much to trust this": what is well established, what is opinion, what the speaker sells or gains, and where the title oversells.\n6. Explain ideas in your own words and keep quotes brief. Plain, short sentences. Same language as the text.\n\nIf you were given only a link and cannot open it, say so and ask for the transcript instead of guessing.\n\nReply with only JSON: {"title": speaker and topic, under 14 words, "type": one of "vidpod","podcast","video","link","quote","note", "summary": [3 to 7 one-sentence key points the reader can act on], "body": the full note as plain text, no markdown, with \\n\\n between paragraphs and around every section title, under 12000 characters}. Inside strings, write quotation marks as \u201c and \u201d.\n\nText:\n\n';
 $("#ai-tr-copy").addEventListener("click",function(){
   var text=$("#tr-text").value.trim(),m=$("#ai-tr-msg");
   if(!text){aiErr(m,"Paste the transcript or text in the box above first.");$("#tr-text").focus();return}
-  aiCopy(TR_NOTE_PROMPT+text+AI_BLOCK,m,"Copied. Paste it into your AI, then paste the answer below.");
+  aiCopy(TR_NOTE_PROMPT+text+AI_BLOCK,m);
 });
 $("#ai-tr-fill").addEventListener("click",function(){
   var m=$("#ai-tr-msg"),r=aiParse($("#ai-tr-text").value);
@@ -5260,9 +5308,9 @@ $("#tr-sum").addEventListener("click",async function(){
   var text=$("#tr-text").value.trim(),msg=$("#tr-msg"),b=this,pend=(S.trPend||[]).map(function(p){return p.file});
   if(text.length<40&&!pend.length){msg.className="msg err";msg.textContent="Paste a longer text or attach a picture/PDF to summarize.";return}
   if(!S.sample){msg.className="msg err";msg.textContent="Summaries aren't available here.";return}
-  b.disabled=true;msg.className="msg";msg.textContent=(aiCfg?AIP[aiCfg.p].n:"Your AI")+" is reading it…";
+  b.disabled=true;msg.className="msg";msg.textContent=(aiCfg?aiCfg.n:"Your AI")+" is reading it…";
   try{var imgs=[];for(var i=0;i<pend.length&&imgs.length<6;i++){var f=pend[i];if(/^image\/(jpeg|png|gif|webp)$/.test(f.type))imgs.push(await shrinkImage(f));else if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){msg.textContent="Opening the PDF…";try{imgs=imgs.concat((await pdfToImages(f,6-imgs.length)).images)}catch(err){}}}
-    msg.textContent=(aiCfg?AIP[aiCfg.p].n:"Your AI")+" is reading it…";
+    msg.textContent=(aiCfg?aiCfg.n:"Your AI")+" is reading it…";
     var r=await S.sample.json((imgs.length?"The attached image(s) are part of what the user saved; read them too. ":"")+TR_PROMPT+(text||"(no text, only the attached images)").slice(0,30000),imgs.length?{images:imgs}:{modelTier:"quick"});
     S.trSum=Array.isArray(r.summary)?r.summary.slice(0,6).map(function(p){return String(p).slice(0,300)}):[];
     if(r.title&&!$("#tr-title").value)$("#tr-title").value=String(r.title).slice(0,120);

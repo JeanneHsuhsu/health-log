@@ -4,7 +4,9 @@ A free personal health log for weight, food, exercise, measurements, medicines a
 
 **[→ Open the log](https://jeannehsuhsu.github.io/health-log/)**
 
-Built with [Claude](https://claude.ai). It works with whichever AI you use, or none.
+**Do I need to send these files to my AI, or get my own link?** No. The link above is all you need. Send the files to an AI only if you want to [change how the log looks or works](#make-it-yours).
+
+This log was built with [Claude](https://claude.ai/) but it works with whichever AI you use, just tap **Ask** to use your own AI!
 
 ---
 
@@ -22,17 +24,57 @@ You don't need to be technical, and you don't need to know anything about AI.
 
 **Can other people see what I type?** No. Everyone opens the same empty page, and what you type is saved only in your own browser. I can't see it either. It leaves your device only if you choose to send something to an AI.
 
-**Will it show up on my phone and my laptop?** No. Each browser on each device keeps its own log. Pick one to use every day. To move, download a backup on the old one, then **Restore from a backup** on the Records page of the new one.
+**Will it show up on my phone and my laptop?** Not with this link. Each browser on each device keeps its own log. Pick one to use every day. To move, download a backup on the old one, then tap **💾 Back up** on the new one and choose **Restore from a backup**.
 
 **Can I lose my entries?** Yes, if you clear your browser data or use a private window. Safari can also clear a website you haven't used for a week. Backing up protects you.
 
-**Do I need AI?** No. You can type everything yourself. With AI, the log can fill in calories, write your analysis and read reports for you. See [Where your AI comes in](#where-your-ai-comes-in).
+**Do I need AI?** No. You can type everything yourself. If you already use ChatGPT, Claude, Gemini or another AI, the log can ask it for you: tap **Ask**, send the question, then tap **Paste the answer**. It uses your normal account, free or paid. There is nothing to set up. See [Where your AI comes in](#where-your-ai-comes-in).
 
-**What is an API key?** A long code, like a password, that lets this page use your own account with an AI company. The page shows you where to get one. It takes about two minutes, and Gemini has a free option.
+**Who is this README for?** You. One part, marked **For your AI**, tells an AI how to set up your own copy or change it.
 
-**Do I need to send these files to my AI, or get my own link?** No. The link above is all you need. Send the files to an AI only if you want to [change how the log looks or works](#make-it-yours).
+---
 
-**Who is this README for?** You. An AI can read it too, but it doesn't have to.
+## Get your own link in Claude
+
+This makes a private copy that belongs to you. Claude fills in calories, writes the analysis and reads reports by itself, using your own Claude account. There is nothing to copy.
+
+**You need a paid Claude plan (Pro or higher).** On the Free plan, Claude can make the page but it can't save your entries, so use [the free link](https://jeannehsuhsu.github.io/health-log/) instead.
+
+1. **Download two files** from this page: [`index.html`](index.html) and [`README.md`](README.md). Open each one and tap the download button.
+2. **Give both to Claude** and paste this message:
+
+> Please make the attached index.html into my own private artifact, exactly as it is. Follow "For your AI: publishing this log" in the README, and turn on the capabilities it lists, so it can save my entries and use Claude. Then give me the link.
+
+3. **Open the link and add something small,** then reload the page. If it is still there and the top says **Saved in your Claude account**, you're ready. Bookmark it.
+4. **The first time you use AI in it,** Claude asks for permission. Choose Allow.
+
+If Claude says the file is too long to publish from a chat, use Claude Code, which can publish it straight from the file.
+
+**If someone sends you a Claude link to this log,** you don't need the files. Open it, choose **Duplicate** or **Make your own** in Claude, and use your copy. You can't save in theirs, and your copy starts empty.
+
+**Already have entries in the free link?** Tap **💾 Back up** there and download a backup. In your Claude copy, tap **💾 Back up**, then **Restore from a backup**. The two logs don't share entries after that.
+
+**Who can see it?** Only you, unless you share it. If you do share the link, other people still can't read your entries through the page. Your entries are stored in your Claude account instead of only on your device. Files you upload don't have that second layer of protection, so don't share a copy that holds your reports. If a friend wants the log, send them [this page](https://github.com/JeanneHsuhsu/health-log) instead.
+
+### What about ChatGPT, Gemini and other AIs?
+
+Use [the free link](https://jeannehsuhsu.github.io/health-log/) with the **Ask** and **Paste the answer** buttons. ChatGPT and Gemini can also make web pages with their own links, but the built-in saving and AI in this file are made for Claude, and I haven't tested it in theirs. If another tool hosts the file unchanged, it should behave like the free link: entries stay in one browser, and you copy answers over. Don't put health details in a page until you've checked who can open it.
+
+### For your AI: publishing this log
+
+The person wants their own working copy of `index.html`. In Claude:
+
+- **Publish `index.html` as an HTML artifact, byte for byte, straight from the file.** It is about 750 KB, on purpose. Don't retype, shorten, reformat, split or rebuild it. If you can't publish a file without rewriting it, say so and point them to the free link or Claude Code.
+- **Title:** Health Log. **Keep it private.** Don't share it.
+- **Declare these capabilities,** and no database rules:
+
+```json
+{"db": {}, "user": {}, "assets": {}, "downloads": true, "sample": {"images": true}}
+```
+
+- **Nothing else is needed.** The page notices that Claude is hosting it and uses Claude's storage and AI. Each person's records are kept under `data/users/<their id>/lists/`, which only they can read. Don't add starter data.
+- **Then give them the link** and ask them to add an entry and reload. The top of the page should say "Saved in your Claude account". If it says it can't save, the usual causes are a Free plan or a missing capability.
+- **To update it later,** publish the new `index.html` to the same artifact with the same capabilities, so the entries stay.
 
 ---
 
@@ -53,9 +95,9 @@ That's my situation, not a recommendation. Yours will be different, so change th
 | **Measurements** | Seven body sites with a figure showing where to measure, and ratios checked against real thresholds. Switch between female and male |
 | **Training** | An example strength plan. Have your AI design your own from your weight and goal, or edit any exercise by hand. 🤖 *Uses your AI* |
 | **Review** | This week against last week, and a full analysis of your log. 🤖 *Uses your AI* |
-| **Records** | Backup, medications and supplements, lab reports, doctor visits, skincare routine, and questions for your next visit. 🤖 *Uses your AI* to read an uploaded file or a photo of your products |
+| **Records** | Medications and supplements, lab reports, doctor visits, skincare routine, and questions for your next visit. 🤖 *Uses your AI* to read an uploaded file or a photo of your products |
 | **Timeline** | Everything in one list, newest first |
-| **Treasure box** | Podcasts, videos and quotes worth keeping, as notes you can use. Three examples are included; delete them whenever you like. 🤖 *Uses your AI* |
+| **Treasure box** | Podcasts, videos and quotes worth keeping, as notes you can use. Three examples are included: peptides, the brain and stress, and muscle and bone. Delete them whenever you like. 🤖 *Uses your AI* |
 | **Diary** | Free-text entries with tags, searchable |
 
 ---
@@ -98,38 +140,33 @@ Her supplement doses and a few of her statistics are left out because they could
 
 **Check with a professional before you start lifting or jumping** if you have osteoporosis, a past fracture, an injury, a heart condition, or are pregnant. **Call your prescriber promptly** about severe or lasting stomach pain, vomiting that won't stop, fainting, or thoughts of harming yourself.
 
+### Also in the Treasure box: what peptides are, and which have evidence
+
+A note on [the Huberman Lab episode with Dr. Abud Bakri](https://www.youtube.com/watch?v=_DfqnpSbMfE). It covers why GLP-1 medicines and BPC-157 shouldn't be judged together, why the source of a vial matters, and what to ask your prescriber. It gives no doses, and it ends with how much to trust it.
+
 ---
 
 ## Where your AI comes in
 
-The page has no AI inside, so it uses yours. There are two ways, and you can switch any time.
+The page has no AI inside, so it uses yours. In [your own Claude copy](#get-your-own-link-in-claude), Claude answers by itself and you can skip this part.
 
-### Connect it once (recommended)
+### Ask, then paste
 
-Tap **🤖 Connect my AI** at the top. Pick Gemini, Claude, ChatGPT, Grok, DeepSeek or Kimi, follow the two steps to get a key, and paste it in. Every section that uses AI has the same button, and you only do it once. After that:
+Nothing to set up. It uses the AI account you already have.
 
-- Type your food and tap **Add**. The calories and protein fill in by themselves. Exercise works the same way.
-- The analysis, training plan and Treasure box notes each take one tap.
-- Reports and skincare photos are read as soon as you choose them.
+1. **Tap Ask.** The first time, the log asks which AI you use: ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi or another one. It remembers, on every page. Your AI then opens with the question copied for you. If its box is empty, paste. Then send.
+2. **Copy the answer.** Use the copy button under it, so you get all of it.
+3. **Come back and tap Paste the answer.** The log fills itself in. If your browser asks for permission to paste, allow it.
 
-Good to know:
+For a report or a photo of your skincare, attach the file in your AI before you send.
 
-- **It needs an API key, not your normal login.** This page can't sign in to your ChatGPT, Claude or other subscription.
-- **Cost:** Gemini has a free tier with daily limits. The others are paid as you go, separately from any subscription. A meal costs very little; a full analysis costs more, usually some cents.
-- **Privacy:** what you ask goes straight from the page to the company you picked. On Gemini's free tier, Google may use it to improve its products. DeepSeek's policy says data is stored in China and may be used to train its models. Read your company's policy, and think before you send a diary, meds or reports.
-- **The key works like a password.** It is saved only in your browser and is never part of a backup. Don't add one on a shared computer. Tap **Disconnect** to remove it.
+You never have to write the question yourself. The methods below are what the page asks for, in case you or your AI want to change them.
 
-### Or copy and paste, with no setup
-
-1. Open **Or copy and paste, with no setup** and tap **Copy for my AI**. This copies the instructions together with your entry.
-2. Paste it into ChatGPT, Claude or whichever you use.
-3. Paste its answer back into the page. The log fills itself in.
-
-You don't have to write a prompt either way. The methods below are what the page asks for, in case you or your AI want to change them.
+**Privacy:** nothing leaves your device until you tap **Ask** or paste. For a meal or a workout, the question goes to ChatGPT or Claude inside the link that opens, so it can appear in your browser history. Everything else is only copied, and goes to your AI when you paste it. That company's privacy rules then apply, so think before you send a diary, meds or reports.
 
 ### 1. Calories and protein (Daily page)
 
-Type what you ate, such as "2 eggs, toast with butter, latte", leave kcal blank and tap **Add**.
+Type what you ate, such as "2 eggs, toast with butter, latte", then tap **Ask**. Exercise works the same way.
 
 The method:
 
@@ -174,7 +211,7 @@ Check the plan with your doctor or trainer, especially if you are pregnant, inju
 
 ### Optional: reports, skincare and Treasure box notes
 
-On the Records page, choose a photo or PDF. With your AI connected, it is read and filed as a report, treatment or doctor visit. Without it, copy the instructions, give them to your AI with the file, and paste the answer back. Either way, check it against the original.
+On the Records page, choose a photo or PDF. Tap **Ask**, attach the same file in your AI, and paste the answer back. It is filed as a report, treatment or doctor visit. Check it against the original.
 
 The Skincare box works the same way. Tap **+ Add a photo or product**, then type a product or choose a photo of your shelf. The photo is only read, not kept.
 
@@ -199,9 +236,9 @@ You only need this if you want the log itself to be different. To just use it, [
 1. **Back up first.** In your log, tap **💾 Back up**, then **Download a full backup**.
 2. **Download two files** from this page: [`index.html`](index.html), which is the log, and [`README.md`](README.md). Open each one and tap the download button.
 3. **Give both to your AI** and say what you want. There's an example below.
-4. **Ask for the finished `index.html` as a file to download,** not a preview or a link. Saving may not work inside an AI's preview.
+4. **Ask for the finished `index.html` as a file to download,** not a preview or a link. Saving may not work inside an AI's preview. The exception is [your own link in Claude](#get-your-own-link-in-claude): there, ask Claude to change that same page and keep its saved entries.
 5. **Open the new file on your computer** by double-clicking it. This is now your own copy.
-6. **Bring your entries over.** On the Records page, choose **Restore from a backup**. If you connected an AI, connect it again.
+6. **Bring your entries over.** Tap **💾 Back up** at the top, then **Restore from a backup**, and choose the zip file.
 
 From then on, use your new file instead of the link. It is a separate log, and the two don't share entries. Keep the file in the same place with the same name.
 
@@ -211,11 +248,13 @@ What to say to your AI, for example:
 
 The file is long. If your AI says it is too big, try a tool made for editing files, such as Claude Code.
 
-**For your AI:** each page is a `<section id="tab-…">`, a link in `<nav id="nav">`, and a name in the `TABS` list. Take out all three to remove a page, along with any code that still refers to its elements. The AI connection is the block that starts with `var AIP=`; it asks each company which models your key can use, so there are no model names to update.
+**For your AI:** each page is a `<section id="tab-…">`, a link in `<nav id="nav">`, and a name in the `TABS` list. Take out all three to remove a page, along with any code that still refers to its elements. The list of AIs behind the Ask buttons is the line that starts with `var AIW=`.
 
 ---
 
 ## Your data stays on your machine
+
+This is about the free link and any copy you open from your own computer. [Your own Claude copy](#get-your-own-link-in-claude) keeps entries in your Claude account instead.
 
 This is the part worth checking rather than believing.
 
@@ -223,19 +262,18 @@ For the technically curious: the page makes **one** network request: fetching th
 
 Open your browser's developer tools, go to the Network tab, and reload. You'll see it. Or read the source: it's one file, in this repository.
 
-Three exceptions:
+Two exceptions:
 
-- **When you connect your AI,** what you ask it goes straight to that company. Nothing is sent until you add a key.
-- **When you paste into your AI,** that text, and any file you attach, goes to your AI company and its privacy rules apply. The page never sends it by itself. The diary is left out of the analysis unless you tick it.
+- **When you tap Ask or paste into your AI,** that text, and any file you attach, goes to your AI company and its privacy rules apply. The page never sends it by itself. The diary is left out of the analysis unless you tick it.
 - **When you preview a PDF** inside the app, it loads a PDF library from the internet. Your file is not sent anywhere.
 
 ---
 
 ## Back it up
 
-Tap **💾 Back up** at the top of any page, then **Download a full backup**. It saves every entry and uploaded file, plus a readable index, into one zip you keep. The button turns orange if it has been more than two weeks.
+Tap **💾 Back up** at the top of any page, then **Download a full backup**. It saves the whole log, not just the page you are on: every entry and uploaded file, plus a readable index, in one zip you keep. The button turns orange if it has been more than two weeks.
 
-Please do this. Your entries exist only in this one browser, and clearing your browser data deletes them. If you use Safari and don't open the log for a week, Safari may clear it too. To move to a new computer or browser, use **Restore from a backup** on the Records page.
+Please do this. With the free link, your entries exist only in this one browser, and clearing your browser data deletes them. If you use Safari and don't open the log for a week, Safari may clear it too. To move to a new computer or browser, open the log there, tap **💾 Back up**, and choose **Restore from a backup**.
 
 ---
 
