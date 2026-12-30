@@ -4145,10 +4145,11 @@ $("#f-measure").addEventListener("submit",function(e){
 /* ---------- diary ---------- */
 function dyDay(d){var f=Object.keys(S.diary).sort()[0];if(!f)return null;var n=dayNum(d)-dayNum(f)+1;return n>=1?n:null}
 var DYTAGS={"💭":"t-dream","💡":"t-idea","✨":"t-spark","🏆":"t-win","🙏":"t-thanks","🛍":"t-shop","🐱":"t-pet","🧸":"t-toy","🎾":"t-tennis","👟":"t-move","🍽":"t-dine","💼":"t-job","🍳":"t-cook","🛁":"t-bath","✈":"t-trip","🧠":"t-brain","💕":"t-date","🧊":"t-ice","🔥":"t-hot"},DYTAG=/^\s*(?:[-*•]\s+)?(💭|💡|✨|🏆|🙏|🛍|🐱|🧸|🎾|👟|🍽|💼|🍳|🛁|✈|🧠|💕|🧊|🔥)\uFE0F?\s*(.*)$/u,DYPRE=/^\s*(?:[-*]\s*\[[ xX]\]\s*|[-*•]\s+|(?:💭|💡|✨|🏆|🙏|🛍|🐱|🧸|🎾|👟|🍽|💼|🍳|🛁|✈|🧠|💕|🧊|🔥)\uFE0F?\s*)?$/u;
-function dyLines(text,q){
+function dyLines(text,q,keep){
   var out=[],para=[];
   function flush(){if(para.length){out.push("<p>"+hl(para.join("\n"),q)+"</p>");para=[]}}
   String(text||"").split("\n").forEach(function(line,i){
+    if(keep&&!keep(line))return;
     var m=line.match(/^\s*[-*]\s*\[( |x|X)\]\s*(.*)$/);
     if(m){flush();if(m[2].trim())out.push('<button type="button" class="ck'+(m[1]===" "?"":" done")+'" data-ln="'+i+'"><i></i><span>'+hl(m[2],q)+"</span></button>");return}
     var b=line.match(/^\s*(?:•\s*|[-*]\s+|\d+[.)]\s+)(.*)$/);
@@ -4185,14 +4186,17 @@ function renderDiary(keepText,force){
   var c=dyCtx(d);$("#dy-ctx").innerHTML=c?'<span class="sub">That day:</span>'+c:"";
   renderDiaryList();
 }
-var DYFILT=[["☑","To-do"],["🏆","Small win"],["🙏","Grateful"],["✨","Inspired"],["💭","Dream"],["👟","Exercise"],["🎾","Sport"],["💼","Work"],["🍽","Dine out"],["💕","Dating"],["✈","Travel"],["🧠","Brain huddle"],["🍳","Cooking"],["🐱","Pet"],["🛍","Shopping"]];
+var DYFILT=[["☑","To-do"],["☐","Still open"],["🏆","Small win"],["🙏","Grateful"],["✨","Inspired"],["💭","Dream"],["👟","Exercise"],["🎾","Sport"],["💼","Work"],["🍽","Dine out"],["💕","Dating"],["✈","Travel"],["🧠","Brain huddle"],["🍳","Cooking"],["🐱","Pet"],["🛍","Shopping"]];
 function dyTagRe(e){return new RegExp("^\\s*(?:[-*•]\\s+)?"+e+"\\uFE0F?","u")}
 var DYTODO_RE=/^\s*(?:[-*•]\s*)?\[[ xX]\]/;
-function dyMatchRe(e){return e==="\u2611"?DYTODO_RE:dyTagRe(e)}
-function dyTagLines(text,e){var re=dyMatchRe(e);return String(text||"").split("\n").filter(function(l){return re.test(l)}).join("\n")}
+var DYOPEN_RE=/^\s*[-*]\s*\[ \]\s*\S/;
+function dyMatchRe(e){return e==="\u2611"?DYTODO_RE:e==="\u2610"?DYOPEN_RE:dyTagRe(e)}
+/* in "Still open", a to-do ticked just now stays in view (crossed out) until the filter changes, so it can be undone */
+function dyShow(k,e){var re=dyMatchRe(e);return function(l){return re.test(l)||(e==="\u2610"&&!!(S.dyJust||{})[k+"|"+l])}}
+function dyHas(k,fn){return String(S.diary[k].text||"").split("\n").some(fn)}
 function renderDyFilt(){
   var sel=$("#dy-filt");if(!sel)return;var all=Object.keys(S.diary);
-  var h='<option value="">All tags</option>'+DYFILT.map(function(f){var re=dyMatchRe(f[0]),n=all.filter(function(k){return String(S.diary[k].text||"").split("\n").some(function(l){return re.test(l)})}).length;if(!n&&f[0]!=="\u2611")return "";
+  var h='<option value="">All tags</option>'+DYFILT.map(function(f){var re=dyMatchRe(f[0]),n=all.filter(function(k){return String(S.diary[k].text||"").split("\n").some(function(l){return re.test(l)})}).length;if(!n&&f[0]!=="\u2611"&&f[0]!=="\u2610")return "";
     return '<option value="'+f[0]+'"'+(S.dtag===f[0]?" selected":"")+">"+f[0]+"\uFE0F "+f[1]+" ("+n+")</option>"}).join("");
   if(sel.innerHTML!==h)sel.innerHTML=h;sel.value=S.dtag||"";
 }
@@ -4200,17 +4204,18 @@ function renderDiaryList(){
   renderDyFilt();
   var q=S.dq.trim(),keys=Object.keys(S.diary).sort().reverse(),tg=S.dtag;
   if(q){var lq=q.toLowerCase();keys=keys.filter(function(k){return (S.diary[k].text||"").toLowerCase().indexOf(lq)>=0})}
-  if(tg)keys=keys.filter(function(k){return dyTagLines(S.diary[k].text,tg)});
+  if(tg)keys=keys.filter(function(k){return dyHas(k,dyShow(k,tg))});
+  var nd=tg?keys.filter(function(k){return dyHas(k,function(l){return dyMatchRe(tg).test(l)})}).length:0;
   var lab=tg?(DYFILT.filter(function(f){return f[0]===tg})[0]||[tg,""]):null;
-  $("#dy-count").textContent=tg?tg+"\uFE0F "+lab[1]+": "+keys.length+" day"+(keys.length===1?"":"s")+(q?" matching “"+q+"”":"")+". Showing just those lines; tap Edit to see the whole day.":q?keys.length+" matching “"+q+"”":keys.length?"Newest first. Scroll inside a day to read it all.":"";
-  if(!keys.length){$("#dy-list").innerHTML='<p class="sub">'+(q?"Nothing matches.":"No entries yet. Write the first one above.")+"</p>";return}
+  $("#dy-count").textContent=tg?tg+"\uFE0F "+lab[1]+": "+nd+" day"+(nd===1?"":"s")+(q?" matching “"+q+"”":"")+". Showing just those lines; tap Edit to see the whole day.":q?keys.length+" matching “"+q+"”":keys.length?"Newest first. Scroll inside a day to read it all.":"";
+  if(!keys.length){$("#dy-list").innerHTML='<p class="sub">'+(q?"Nothing matches.":tg==="\u2610"?"Nothing open. All your to-dos are done.":tg?"Nothing with this tag yet.":"No entries yet. Write the first one above.")+"</p>";return}
   var last="",h="",cnt={};
   keys.forEach(function(k){cnt[k.slice(0,7)]=(cnt[k.slice(0,7)]||0)+1});
   keys.forEach(function(k){
     var dt=parse(k),mon=k.slice(0,7),n=dyDay(k);
     if(mon!==last){h+='<div class="dymon">'+dt.toLocaleDateString("en-US",{month:"long",year:"numeric"})+"<small>"+cnt[mon]+" entr"+(cnt[mon]>1?"ies":"y")+"</small></div>";last=mon}
     h+='<article class="dent" data-dd="'+k+'"><div class="dh"><b>'+dt.getDate()+'</b><div class="dw"><span>'+dt.toLocaleDateString("en-US",{weekday:"long"})+"</span><small>"+dt.toLocaleDateString("en-US",{month:"short",year:"numeric"})+"</small></div>"+
-      (n?'<span class="dn">Day '+n+"</span>":"")+'<button type="button" class="quiet dedit" data-act="dy-edit" aria-label="Edit '+fmt(k)+'">Edit</button></div><div class="dbody">'+dyLines(tg?dyTagLines(S.diary[k].text,tg):S.diary[k].text,q)+"</div></article>";
+      (n?'<span class="dn">Day '+n+"</span>":"")+'<button type="button" class="quiet dedit" data-act="dy-edit" aria-label="Edit '+fmt(k)+'">Edit</button></div><div class="dbody">'+dyLines(S.diary[k].text,q,tg?dyShow(k,tg):null)+"</div></article>";
   });
   h='<div class="dygrid'+(tg?" compact":"")+'">'+h+"</div>";
   $("#dy-list").innerHTML=h;
@@ -4221,7 +4226,7 @@ function dySave(d,text){
   S.diary=Object.assign({},S.diary);
   if(t)S.diary[d]={text:t,updated:new Date().toISOString()};else delete S.diary[d];
   var body=S.diary[d];
-  $("#dy-msg").textContent="Saving…";
+  if(S.ddate===d)$("#dy-msg").textContent="Saving…";
   var seq=dySeq;
   queue("diary"+d,function(){return t?S.db.doc("diary/"+d).set(body):S.db.doc("diary/"+d).delete()}).then(function(){if(S.ddate===d){$("#dy-msg").textContent="Saved";if(seq===dySeq&&!dyTimer)dyDirty=false}});
   renderDiary(true);
@@ -4253,7 +4258,7 @@ function dyInsert(pre){var ta=$("#dy-text"),p=ta.selectionStart,v=ta.value,ls=v.
   ta.focus();ta.dispatchEvent(new Event("input"))}
 $("#dy-date").addEventListener("change",function(){dyGo(this.value)});
 $("#dy-q").addEventListener("input",function(){S.dq=this.value;renderDiaryList()});
-$("#dy-filt").addEventListener("change",function(){S.dtag=this.value;renderDiaryList()});
+$("#dy-filt").addEventListener("change",function(){S.dtag=this.value;S.dyJust={};renderDiaryList()});
 $("#tab-diary").addEventListener("click",function(e){
   var b=e.target.closest("[data-act]");
   if(b){var a=b.dataset.act;
@@ -4267,6 +4272,7 @@ $("#tab-diary").addEventListener("click",function(e){
   var ck=e.target.closest(".ck");
   if(ck){var k=ck.closest("[data-dd]").dataset.dd,lines=S.diary[k].text.split("\n"),i=+ck.dataset.ln;
     lines[i]=lines[i].replace(/\[( |x|X)\]/,function(_,c){return c===" "?"[x]":"[ ]"});
+    S.dyJust=S.dyJust||{};S.dyJust[k+"|"+dyDots(lines[i])]=1;
     if(k===S.ddate)$("#dy-text").value=dyDots(lines.join("\n"));
     dySave(k,lines.join("\n"))}
 });
