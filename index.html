@@ -1327,7 +1327,7 @@ body.host.ro .aibox,body.host.ro .aiez,body.host.ro .bkpill{display:none !import
       </div>
     </div>
     <div class="card dyed">
-      <textarea id="dy-text" placeholder="What happened today… Write anything. It saves as you type.&#10;&#10;Each line starts as a bullet. Tap a tag below to mark a line as a to-do, a dream, exercise and so on."></textarea>
+      <textarea id="dy-text" readonly placeholder="What happened today… Write anything. It saves as you type.&#10;&#10;Each line starts as a bullet. Tap a tag below to mark a line as a to-do, a dream, exercise and so on."></textarea>
       <div class="dytools">
         <div class="dytags" role="group" aria-label="Line type">
           <button type="button" class="tg" data-act="dy-todo"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 8.3l2.3 2.3 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>To-do</button>
@@ -1351,7 +1351,7 @@ body.host.ro .aibox,body.host.ro .aiez,body.host.ro .bkpill{display:none !import
           <button type="button" class="tg t-shop" data-act="dy-tag" data-tag="🛍️"><em>🛍️</em>Shopping</button>
         </div>
         <div class="dyctx" id="dy-ctx"></div>
-        <span class="msg" id="dy-msg"></span>
+        <span class="msg" id="dy-msg">Loading your diary…</span>
       </div>
     </div>
     <div class="card">
@@ -4220,7 +4220,11 @@ function renderDiaryList(){
   h='<div class="dygrid'+(tg?" compact":"")+'">'+h+"</div>";
   $("#dy-list").innerHTML=h;
 }
+/* the box stays locked until the saved diary has arrived, so nothing can be saved over a day that has not loaded yet */
+var DYWAIT="Your diary is still loading. Try again in a moment.";
+function dyLoaded(){if(S.dyReady)return;S.dyReady=true;$("#dy-text").readOnly=false;$("#dy-msg").textContent="";if($("#banner").textContent===DYWAIT)banner("");renderDiary(false,true)}
 function dySave(d,text){
+  if(S.db&&!S.dyReady){$("#dy-msg").textContent=DYWAIT;return}
   if(!S.db){$("#dy-msg").textContent="Saving is not available in this view.";return}
   var t=dyDots(text.replace(/\s+$/,""));if(/^[\s\-*•]*$/.test(t))t="";
   S.diary=Object.assign({},S.diary);
@@ -4232,12 +4236,12 @@ function dySave(d,text){
   renderDiary(true);
 }
 function dyFlush(){if(dyTimer){clearTimeout(dyTimer);dyTimer=null;dySave(S.ddate,$("#dy-text").value)}}
-function dyGo(d){if(!valid(d))return;dyFlush();dyDirty=false;S.ddate=d;$("#dy-msg").textContent="";renderDiary(false,true)}
+function dyGo(d){if(!valid(d))return;dyFlush();dyDirty=false;S.ddate=d;if(S.dyReady)$("#dy-msg").textContent="";renderDiary(false,true)}
 function dySched(){dyDirty=true;dySeq++;$("#dy-msg").textContent="";clearTimeout(dyTimer);var d=S.ddate,ta=$("#dy-text");dyTimer=setTimeout(function(){dyTimer=null;if(S.dyComp){dySched();return}dySave(d,ta.value)},1200)}
 $("#dy-text").addEventListener("input",dySched);
 $("#dy-text").addEventListener("compositionstart",function(){S.dyComp=true});
 $("#dy-text").addEventListener("compositionend",function(){S.dyComp=false;dySched()});
-$("#dy-text").addEventListener("focus",function(){if(!this.value){this.value="• ";this.setSelectionRange(2,2)}});
+$("#dy-text").addEventListener("focus",function(){if(!this.value&&!this.readOnly){this.value="• ";this.setSelectionRange(2,2)}});
 $("#dy-text").addEventListener("paste",function(){if(this.value==="• ")this.value=""});
 $("#dy-text").addEventListener("blur",function(){if(/^[\s\-*•]*$/.test(this.value))this.value="";dyFlush()});
 window.addEventListener("pagehide",dyFlush);
@@ -4252,7 +4256,7 @@ $("#dy-text").addEventListener("keydown",function(e){
   if(!m[2].trim()){ta.setRangeText("",ls,p,"end")}else{ta.setRangeText("\n"+pre,p,ta.selectionEnd,"end")}
   ta.dispatchEvent(new Event("input"));
 });
-function dyInsert(pre){var ta=$("#dy-text"),p=ta.selectionStart,v=ta.value,ls=v.lastIndexOf("\n",p-1)+1;
+function dyInsert(pre){if(!S.dyReady)return;var ta=$("#dy-text"),p=ta.selectionStart,v=ta.value,ls=v.lastIndexOf("\n",p-1)+1;
   var le=v.indexOf("\n",p);if(le<0)le=v.length;var whole=v.slice(ls,le);
   if(DYPRE.test(whole))ta.setRangeText(pre,ls,le,"end");else if(v.slice(ls,p).trim())ta.setRangeText("\n"+pre,p,ta.selectionEnd,"end");else ta.setRangeText(pre,ls,p,"end");
   ta.focus();ta.dispatchEvent(new Event("input"))}
@@ -5179,7 +5183,7 @@ async function start(){
   db.doc("private/backup").onSnapshot(function(snap){S.backup=snap.exists?snap.data():null;renderBackup()},function(){});
   db.doc("private/training").onSnapshot(function(snap){S.train=snap.exists?snap.data():null;if(!$("#tab-train").hidden)renderTrain()},function(){});
   db.doc("private/trlock").onSnapshot(function(snap){S.trLock=snap.exists?snap.data():null;if(!$("#tab-treasure").hidden)renderTreasure()},function(){});
-  db.collection("diary").onSnapshot(function(snap){var m={};snap.docs.forEach(function(doc){if(valid(doc.id))m[doc.id]=doc.data()});S.diary=m;if(!$("#tab-diary").hidden)renderDiary()},function(){});
+  db.collection("diary").onSnapshot(function(snap){var m={};snap.docs.forEach(function(doc){if(valid(doc.id))m[doc.id]=doc.data()});S.diary=m;if(!(snap.metadata&&snap.metadata.fromCache))dyLoaded();if(!$("#tab-diary").hidden)renderDiary()},function(){if(!S.dyReady)$("#dy-msg").textContent="Your diary could not be loaded. Reload the page to try again."});
   db.collection("reviews").onSnapshot(function(snap){S.reviews=snap.docs.map(function(doc){return doc.data()});renderWeekly()},function(){});
   ["reports","meds","visits"].forEach(function(coll){
     db.collection(coll).onSnapshot(function(snap){
@@ -5631,7 +5635,7 @@ $("#br").addEventListener("click",function(e){
   if(x=t.closest("[data-bbgo]")){brStop();b.bstep=+x.dataset.bbgo;renderBr();$("#br-panel").scrollTop=0;return}
   if(x=t.closest("[data-bbline]")){b.bline=Math.min(BEDLINES.length,(b.bline||1)+1);renderBr();return}
   if(x=t.closest("[data-bbrem]")){var bd=b.bed,txt=(bd.next||"").trim()||(bd.worry||"").trim();if(!txt)return;S.rem=(S.rem||[]).concat([{id:uid(),text:("🌙 "+txt).slice(0,200),done:false,created:Date.now()}]);remSave();try{renderRem()}catch(e){}bd.remSaved=true;renderBr();return}
-  if(x=t.closest("[data-bbdiary]")){var g=b.bed,items=[g.g1,g.g2,g.g3].map(function(v){return (v||"").trim()}).filter(Boolean);if(!items.length)return;var d=today();dyFlush();var cur=S.diary[d]&&S.diary[d].text||"";dySave(d,(cur?cur.replace(/\s+$/,"")+"\n":"")+"🙏 Three good things: "+items.join("; "));if(S.ddate===d&&document.activeElement!==$("#dy-text"))renderDiary(false,true);g.diarySaved=true;renderBr();return}
+  if(x=t.closest("[data-bbdiary]")){var g=b.bed,items=[g.g1,g.g2,g.g3].map(function(v){return (v||"").trim()}).filter(Boolean);if(!items.length)return;if(!S.dyReady){banner(DYWAIT);return}var d=today();dyFlush();var cur=S.diary[d]&&S.diary[d].text||"";dySave(d,(cur?cur.replace(/\s+$/,"")+"\n":"")+"🙏 Three good things: "+items.join("; "));if(S.ddate===d&&document.activeElement!==$("#dy-text"))renderDiary(false,true);g.diarySaved=true;renderBr();return}
   if(t.closest("[data-bbnight]")){brClose();return}
   if(x=t.closest("[data-bbwho]")){brStop();b.bwho=x.dataset.bbwho||"";b.bstep=0;renderBr();$("#br-panel").scrollTop=0;return}
   if(t.closest("[data-bbideas]")){var lines=(b.bed.ideas||"").split(/\n+/).map(function(v){return v.replace(/^[\s•\-*]+/,"").trim()}).filter(Boolean);if(!lines.length)return;S.rem=(S.rem||[]).concat(lines.map(function(v){return {id:uid(),text:("💡 "+v).slice(0,200),done:false,created:Date.now()}}));remSave();try{renderRem()}catch(e){}b.bed.ideasSaved=true;renderBr();return}
@@ -5646,6 +5650,7 @@ $("#br").addEventListener("click",function(e){
   if(t.closest("[data-breset]")){brStop();S.br=Object.assign(S.br,{step:0,t:0,what:"",who:[],drive:"",notes:"",next:""});renderBr();return}
   if(x=t.closest("[data-bsave]")){
     if(x.disabled)return;
+    if(!S.dyReady){$("#br-msg").textContent=DYWAIT;return}
     var d=today(),names=b.who.map(function(k){return brC(k).n}).join(" + "),line="• 🧠 Brain huddle"+(b.what?": "+b.what.trim():"")+(names?" · "+names+" spoke":"")+" → "+brC(b.drive).n+" drives"+(b.next.trim()?". Next: "+b.next.trim():"")+(b.notes.trim()?" ("+b.notes.trim().replace(/\s*\n\s*/g,"; ")+")":"");
     dyFlush();var cur=S.diary[d]&&S.diary[d].text||"";
     dySave(d,(cur?cur.replace(/\s+$/,"")+"\n":"")+line);
