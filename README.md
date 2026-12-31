@@ -233,7 +233,7 @@ Please do this. With the free link, your entries exist only in this one browser,
 
 ---
 
-## If you're on a peptide
+## If you take a GLP-1
 
 This part is for people taking a GLP-1 or similar medicine for weight. It is not medical advice, and your prescriber has the last word.
 

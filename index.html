@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Log</title>
+<!-- link preview: only read by the app where someone shares the link, never loaded by this page -->
+<meta name="description" content="A free, private log for weight, food, training and body measurements. No account needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Health Log">
+<meta property="og:description" content="A free, private log for weight, food, training and body measurements. No account needed.">
+<meta property="og:url" content="https://jeannehsuhsu.github.io/health-log/">
+<meta property="og:image" content="https://jeannehsuhsu.github.io/health-log/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Health Log. One place for weight, food, training and measurements. Free, private, no account needed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Health Log">
+<meta name="twitter:description" content="A free, private log for weight, food, training and body measurements. No account needed.">
+<meta name="twitter:image" content="https://jeannehsuhsu.github.io/health-log/preview.png">
 <meta name="claude:search" content="Personal health log: weight, food, calories, protein, exercise, body measurements, training plan, medicines, reports and diary, private to each person who has a copy.">
 
 <!-- no webfonts: this copy makes no network requests at all -->
@@ -52,6 +66,11 @@ nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 nav a .n{opacity:.7;font-size:12px;margin-left:4px}
 .banner{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14px}
 .banner[hidden]{display:none}
+.fromx{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--accent-soft);border-radius:10px;padding:10px 8px 10px 14px;font-size:14px}
+.fromx[hidden],body.host .fromx{display:none}
+.fromx button{flex:none;background:none;border:0;color:var(--ink);font:inherit;line-height:1.5;padding:0 8px;cursor:pointer}
+.foot{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+.foot a{color:var(--accent);font-weight:600}
 section[hidden]{display:none}
 section{display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -1081,6 +1100,8 @@ body.host.ro .aibox,body.host.ro .aiez,body.host.ro .bkpill{display:none !import
 </head>
 <body>
 <div class="wrap">
+  <div class="fromx" id="fromx"><p>Came from X? Open this page in Safari or Chrome before you type. Your entries stay in the browser where you start.</p><button type="button" id="fromx-x" aria-label="Hide this note">✕</button></div>
+  <script>(function(){var b=document.getElementById("fromx");try{if(localStorage.getItem("hl.fromx")==="1")b.hidden=true}catch(e){}document.getElementById("fromx-x").addEventListener("click",function(){b.hidden=true;try{localStorage.setItem("hl.fromx","1")}catch(e){}})})();</script>
   <header>
     <h1>Health Log</h1>
     <div class="hdr"><div class="sub" id="status">Loading your data…</div><button type="button" class="bkpill" id="ai-pill" data-aiconn="🤖 Choose my AI">🤖 Choose my AI</button><button type="button" class="bkpill" id="bk-pill" aria-haspopup="dialog">💾 Back up</button></div>
@@ -1883,6 +1904,8 @@ body.host.ro .aibox,body.host.ro .aiez,body.host.ro .bkpill{display:none !import
     
     
   </section>
+  <!-- feedback link: to send people somewhere else, change the href -->
+  <footer class="foot"><a id="fb-link" href="https://x.com/JeanneHsuHsu" target="_blank" rel="noopener noreferrer">Tell me what’s missing</a> · Opens my page on X. Replies there are public, so leave out your health details.</footer>
 </div>
 
 
